@@ -57,7 +57,6 @@ export class TitleScene extends Phaser.Scene {
         saveProgress('damascus', newProgress())
         this.scene.restart()
       }, 250)
-      erase.setScale(0.8)
     }
     if (!this.sys.game.device.input.touch) label(this, width / 2, 344, t('titleHelp'), 10)
   }
