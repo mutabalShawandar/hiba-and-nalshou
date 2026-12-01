@@ -1,0 +1,623 @@
+[
+  {
+    "recoveryId": "959d6924-179e-4a90-adc2-2d450fcfe050",
+    "inputRevision": "4ec9cc1f105055924fad84dcf24e14a364f0d61545e817bbeecee6b110bad24d",
+    "id": "67190ef7-452a-49ef-9752-54cdb90ae99d",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:31.053Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-ui"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "1c331fe8-23ea-4752-b0a5-18792484b05f",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:29.535Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "217adf29-1b47-45e0-840f-9bfa9fa9353e"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "a191bd1a-0ef2-49b7-8388-5bb6f7d89bf5",
+    "inputRevision": "dd37a423940e658ff0ffde2cc29c98d144fdd0f1aa0c1537b4dce05a8a5f8eca",
+    "id": "25b1a2e2-9f59-4e18-ae31-d9e78f461b87",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:30.602Z",
+    "status": "succeeded",
+    "title": "Detailed pixel art, crisp square pixels. A perfectly top-down square lid of a Damascene inlaid wooden box filling the entire square image edge to edge: walnut wood with geometric marquetry of mother-o",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-mosaic"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "cc2ca5c5-2670-4609-a1ed-55d0133fd3d9",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:38.562Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "ab14e0e0-3d28-40cc-8bf7-a50c3690f628"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "ba1d620f-3cd8-4b9e-b176-29f7145effd9",
+    "inputRevision": "772579c78bc6507f7d77ebe60a966fb6abf1c10603073501b6bc4014eafe35de",
+    "id": "9e8fae09-cf5a-4de3-bfe6-e785a162a911",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:30.410Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-bg-souq"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "627150b2-2795-46ce-96f8-f7d31ce88aed",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:17.594Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "c211e76e-52fb-420a-92ba-fccd99a72031"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "672f58b3-c963-4b55-9ade-5eb7683643c4",
+    "inputRevision": "55947410add32f1402ea2d9ef53f191d8244c4288412f577da96178f6fb84df6",
+    "id": "6e1e29d0-c5d0-4a56-be4e-9a6bc9f2e194",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:30.271Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-bg-courtyard"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "9a4cff2d-8343-4da0-aaba-47b82207aa08",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:33.814Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "6219a1d5-14b3-40ac-9a79-7f3e18840bd6"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "3f1167a2-9d01-4b93-963d-b2f708793738",
+    "inputRevision": "3e54d93f5ee03709efbf777d914cfb843dcd1608ac21d002d348d629d81a5e01",
+    "id": "b72196a2-9a56-4aaf-923c-0fa4d15b8a76",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:30.010Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-bg-city"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "6defb7bb-474e-407c-a223-e34f0a5f4fcf",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:11.349Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "21c20b1a-6e59-4070-8ea1-319948b8058c"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "57195f43-6e39-43d9-a36b-fcb6f534dcda",
+    "inputRevision": "725d0a1d6fe54a3984f874d1b272b1f835558b8a1a298099b8142567c1e25850",
+    "id": "a3046272-5863-43a4-ab49-0d88723a4cc0",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:29.912Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-bg-sky"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "1b58800d-5abb-4343-9f4e-b5664ac98e2d",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:14.440Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "eafbd006-b729-42f0-b715-2a9e7a0f51ac"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "63633eab-1ca4-49c1-8dfa-f65c53930219",
+    "inputRevision": "24a4981d6afc5ea9fe99e8188349ab93b26189c5644c87013f10e211474a3d24",
+    "id": "19a56bd3-01e8-4c2f-8954-3091150e9fdf",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:29.798Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-props"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "ec41a99f-5556-452b-bb79-4f389ea6aeff",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:34.781Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "a950ef58-fdce-41df-aa73-84046e863cd1"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "5d28d22c-8471-4e1c-9cb1-94ecc9054473",
+    "inputRevision": "1761f6d42daf6c07d2d76dbe6e59bea572fc565b7d0dc6431033d39e86563a2a",
+    "id": "37e50654-89f6-47f6-81e9-69d81e791169",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:04:29.745Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-tiles"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "71baf10d-2acf-4d88-8931-619575c9593e",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:05:13.682Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "70865c6d-2f60-4e00-b04d-370ccf87e93e"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "32a81101-ecb0-4821-a1df-38c5ef8a8318",
+    "inputRevision": "fd70ac20836bbb450acec6cd75a2b6b32cc48614fd8b2553750d326a1108cd97",
+    "id": "120bb4ab-590d-466b-ac5a-8d02b08974bb",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:03:47.109Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-umm-karim"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "6ad3eda4-1387-4f3d-851f-0961d33fbed6",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:04:22.769Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "da0739fb-0ff2-4c23-8fef-2cecc389bf1e"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "4e940e68-9ec5-48ab-aaca-0a82717926f5",
+    "inputRevision": "af8331ed9e575f5fb701ddebbf2f9127bf58f006d50468f6e7e2b64ec24d56ca",
+    "id": "5dccdf22-eb72-417d-ad47-d7c92e9f0929",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:03:47.042Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-nalshou-actions"
+    },
+    "upstream": {
+      "dm-nalshou-move": "asset:105324c5-ac34-4553-90a3-7fee10e14a46"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "50a2677b-d1ab-4c07-8681-f54f075175a8",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:04:20.501Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "e5ab59e1-da11-481f-bf7a-d70774e9c13d"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "622dfa35-5c8a-4bfe-b6b7-38e28c984bea",
+    "inputRevision": "43a31db239b4cdf21781a8654eb262b46a6f0c30a6d7290dec843efe0584c485",
+    "id": "1a1e1d4b-5df5-4056-b73a-29aefb59b701",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:03:46.994Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-hiba-actions"
+    },
+    "upstream": {
+      "dm-hiba-move": "asset:f2669bca-7ff2-4ce9-886f-504b6d1c7b21"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "f0d9002d-4373-4dd6-baed-0a4bde0f839b",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:04:28.880Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "818c17d5-3e82-45d3-a50a-aa4bfb2a68ac"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "3bb4020a-7af6-43b9-81c1-69b68591a6e7",
+    "inputRevision": "b1305bdaf8b575ee28c0f04337ee707ec778f13a0fb4823e00bb555aaf1a34b1",
+    "id": "f6b78709-939b-4a24-9708-ae6bae9d16d0",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:02:55.714Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-nalshou-move"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "a3a2efaa-9bdc-4055-89b3-7861e80c8dbb",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:03:36.162Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "105324c5-ac34-4553-90a3-7fee10e14a46"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "bf3af453-a0c1-47c2-8f39-30d5542f10c5",
+    "inputRevision": "265407c6bb3e9b5692bd89d473ba0f882c10dc0e8009b818b3c932f5b00c73d2",
+    "id": "36582a65-518f-49ce-a79e-511a1766858c",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-01T00:02:55.638Z",
+    "status": "succeeded",
+    "title": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "dm-hiba-move"
+    },
+    "upstream": {
+      "style-pixel": "asset:39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "553a41a9-feb4-4214-bd3f-a51261934c9c",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:03:34.792Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "f2669bca-7ff2-4ce9-886f-504b6d1c7b21"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "26283ce6-f29e-4489-bca7-e5287dca4e3e",
+    "inputRevision": "3f2e8eab0c330c91cfbbe2df87ff9dc654bac46df4c6e02c88916fb522ec5ec7",
+    "id": "24161a42-9122-41ae-8cfe-c83425f5f776",
+    "toolId": "generate-image",
+    "createdAt": "2026-11-30T23:59:40.714Z",
+    "status": "succeeded",
+    "title": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at gold",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "style-ink"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "4bec260a-83da-4b97-bdb9-f7e53d549a29",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:00:39.994Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "7d5d86ba-ad16-4602-a257-10f579efa287"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "d42de857-364f-40cd-a214-c7dc47c7f35b",
+    "inputRevision": "afd3b54cd5e999bf65035c8fd8cba541f92f5128a06b71a38afd9cef9a8399a3",
+    "id": "d21ee015-25a2-4ad1-b3a3-3718e0e0b876",
+    "toolId": "generate-image",
+    "createdAt": "2026-11-30T23:59:40.686Z",
+    "status": "succeeded",
+    "title": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at gold",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "style-pixel"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "b5e717df-bbd2-4b22-b43f-1f7a17460811",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:00:33.606Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "39f6d946-5ef5-4b0b-bc56-9dae99b719a8"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "146b8c5e-48ea-4828-b753-745a159753b8",
+    "inputRevision": "e890a68a8d95d8464504505cd00e35bba56580122795a0c90a9a891ad7af0124",
+    "id": "a64cdf28-ff20-48f8-8163-7018a96fb873",
+    "toolId": "generate-image",
+    "createdAt": "2026-11-30T23:59:40.663Z",
+    "status": "succeeded",
+    "title": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at gold",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "style-flat"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "0691203f-50ec-479b-9e42-481ac97c7794",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:00:32.831Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "a88b1d90-9f6c-4b4d-aa7b-9fe6440bd342"
+        }
+      ]
+    }
+  },
+  {
+    "recoveryId": "bf6a8b7a-405f-4f77-b50e-6578905ff0de",
+    "inputRevision": "f00ff01d7e5cd8fcacad7d0b2a16a8d8dd4689d0f446e6a824531c63b99106d8",
+    "id": "ba84d274-de15-49c0-a3f2-3ae821d07c5b",
+    "toolId": "generate-image",
+    "createdAt": "2026-11-30T23:59:40.638Z",
+    "status": "succeeded",
+    "title": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at gold",
+    "context": {
+      "projectId": "af4a81d3-7bad-43dc-90fe-22f160ccd6dc",
+      "boardId": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "nodeId": "style-storybook"
+    },
+    "upstream": {},
+    "model": {
+      "provider": "codex-cli",
+      "id": "codex-image"
+    },
+    "run": {
+      "id": "bad0f018-e962-4fe4-abb9-6e9399c30f6e",
+      "toolId": "generate-image",
+      "model": {
+        "provider": "codex-cli",
+        "id": "codex-image"
+      },
+      "createdAt": "2026-12-01T00:00:22.857Z",
+      "files": [
+        {
+          "name": "output.png",
+          "mediaType": "image/png",
+          "assetId": "fbff3ab6-93a3-4915-8627-444bb89ea37e"
+        }
+      ]
+    }
+  }
+]

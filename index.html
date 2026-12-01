@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Hiba &amp; Nalshou</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1210; }
+      body { touch-action: none; user-select: none; -webkit-user-select: none; }
+      #game {
+        position: fixed;
+        top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
+        left: env(safe-area-inset-left); right: env(safe-area-inset-right);
+      }
+      canvas { image-rendering: pixelated; }
+      #rotate {
+        display: none; position: fixed; inset: 0; z-index: 2; background: #1a1210; color: #f6e2b8;
+        font: 20px monospace; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      }
+      @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">Turn your phone sideways to play.</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

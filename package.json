@@ -1,0 +1,23 @@
+{
+  "name": "hiba-and-nalshou",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build",
+    "android:sync": "npm run build && node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "assets": "node tools/build-assets.mjs && node tools/build-audio.mjs && node tools/build-music.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "phaser": "^4.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

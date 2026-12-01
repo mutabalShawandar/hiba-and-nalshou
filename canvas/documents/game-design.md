@@ -1,0 +1,345 @@
+# Hiba & Nalshou — Game Design Document
+
+Version 0.6, 1 December 2026: Phaser with Capacitor chosen; playable Damascus prototype
+
+**How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
+
+## 1. Overview
+
+### Established
+
+- A 2D platformer with mini games about the adventures of Hiba and Nalshou.
+- It is an **Android game**.
+- **Hiba** is a girl with curly hair and glasses. **Nalshou** is Hiba's Golden Retriever.
+- They travel around the world, starting in Damascus and finally settling in Malta.
+- During the story they are separated. Some levels are played as Hiba and some as Nalshou, until they reunite and continue together.
+- They lose each other in **Germany**, shown as a very grey and depressing place.
+- In each level, Hiba meets a **friend** who helps along the way.
+- The art style is **pixel art**.
+
+### Proposed
+
+| Item | Proposal |
+| --- | --- |
+| Genre | Narrative 2D platformer with one mini game per chapter |
+| Pitch | A girl and her dog lose each other on the way to a new home, and cross the world to find each other again |
+| Tone | Warm, adventurous, gently funny; emotional without being grim |
+| Audience | All ages, readable for players about 8 and up, charming for adults |
+| Players | Single player |
+| Devices | Android phones and tablets, landscape only, playable offline |
+| Length | 2–3 hours; 11 chapters of 10–20 minutes |
+
+## 2. Design pillars
+
+1. **Better together.** The game teaches what each character does alone, takes one away, then rewards the player for combining them.
+2. **Every place feels like a place.** Each chapter has its own look, music, obstacle and mini game, drawn from everyday life in that city.
+3. **Two ways to move.** Hiba and Nalshou must feel different within seconds of taking control.
+4. **Kind challenge.** No lives, no game over, frequent checkpoints. Tension comes from the story and the timing, not from punishment.
+5. **Help is everywhere.** Even in the hardest place, Hiba finds a friend, and each friendship moves the journey forward.
+
+## 3. Characters
+
+### Hiba
+
+Curly hair and glasses: the two features that must read clearly in silhouette and at small size. Proposed personality: curious, stubborn, a collector of postcards, talks to Nalshou as if every word is understood.
+
+| Ability (proposed) | Use |
+| --- | --- |
+| Jump and ledge grab | Reach high platforms |
+| Push and pull | Move crates and carts to build a path |
+| Leash swing | Swing from hooks, lamp arms and ropes |
+| Focus (adjusts her glasses) | Highlights hidden clues and fragile platforms for a few seconds |
+
+### Nalshou
+
+A Golden Retriever. Proposed personality: loyal, food-motivated, brave about everything except baths.
+
+| Ability (proposed) | Use |
+| --- | --- |
+| Sprint and long jump | Cross wide gaps with a running start |
+| Low crawl | Pass through gaps too small for Hiba |
+| Bark | Startle birds off platforms, trigger sound switches, call for help |
+| Sniff | Shows a scent trail to the next objective or a buried item |
+| Fetch and dig | Carry one object; uncover paths and collectibles |
+
+### Together (proposed)
+
+- The player controls one character and swaps at any time; the other follows and waits safely when told to.
+- **Boost:** Nalshou stands against a wall as a step, or Hiba throws a ball to send Nalshou across to a switch.
+- **Leash anchor:** one holds while the other swings or climbs down.
+- Puzzles in the joined chapters need both ability sets.
+
+## 4. Story and chapter structure
+
+**Premise (proposed).** Hiba leaves Damascus with Nalshou to look for a new home. Along the way she keeps a postcard from every stop, and Nalshou keeps hold of her old yellow scarf.
+
+**The separation.** They lose each other in Germany (established). *Proposed:* at a rain-soaked Hamburg rail station in November, a loose luggage tag sends Nalshou's travel crate onto a freight train bound for the harbour, and then onto a ship. Hiba is left alone on the platform. With help from friends, Hiba follows shipping records and stories about a golden dog; Nalshou follows scents, kind strangers and ships heading the right way. Their chapters alternate, and each leaves a trace that the other finds later.
+
+**Germany's mood.** A very grey and depressing place (established). *Proposed:* low skies, drizzle, concrete, hurrying crowds with lowered heads, announcements Hiba cannot follow and a sparse, slow score. It is the low point of the story. The first colour returns when Hiba meets Frau Weber.
+
+**The reunion (proposed).** In Venice, Hiba hears a bark she knows across a foggy canal. The player briefly controls both on opposite banks and builds a way to each other.
+
+**The ending (proposed).** They arrive in Malta. The last level is a relaxed walk through Valletta to a door that becomes theirs, and the postcards go up on the wall. Letters and visits from the friends fill the final scene.
+
+### Route (proposed)
+
+| # | Chapter | Played as | Setting and obstacles | New idea | Mini game |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Damascus | Together | Old city rooftops, courtyards, covered souq | Movement, swapping | **Mosaic:** assemble an inlaid wooden keepsake box |
+| 2 | Germany (Hamburg) | Together, then Hiba | Grey rail station, wet rooftops, freight yard | Boost and leash anchor | **Lost property:** match tags and clues to trace the crate |
+| 3 | Istanbul | Hiba | Ferries, market awnings, tram roofs | Leash swing | **Tea tray:** balance glasses on a rocking ferry |
+| 4 | Alexandria | Nalshou | Harbour, fish market, library gardens | Sprint, bark | **Scent trail:** pick the right smell among decoys |
+| 5 | Kyoto | Hiba | Temple steps, bamboo, lantern streets | Focus | **Origami:** repeat a folding sequence |
+| 6 | Marrakech | Nalshou | Rooftops, dye yards, narrow lanes | Crawl, dig | **Treasure dig:** find buried items with limited tries |
+| 7 | Rio de Janeiro | Hiba | Hillside stairs, cable cars, wind | Gliding on gusts | **Kite flight:** steer through rings to send a message |
+| 8 | Lisbon | Nalshou | Steep streets, trams, docks | Fetch under time pressure | **Fetch:** catch and deliver along a busy street |
+| 9 | Venice | Hiba and Nalshou, reunion | Canals, bridges, fog | Cooperation across distance | **Call and answer:** match each other's rhythm |
+| 10 | Sicily | Together | Lemon groves, hill towns, volcano paths | All abilities combined | **Lemon catch:** Hiba shakes, Nalshou catches |
+| 11 | Malta | Together | Valletta stairs, balconies, harbour, village feast | Finale | **New home:** decorate it with souvenirs collected on the way |
+
+The route favours variety over a realistic itinerary; transition scenes show the journey on an illustrated map.
+
+### Hiba's friends
+
+Hiba meets a new friend in each level they play (established). The names and roles below are proposed. Nalshou's solo chapters (4, 6 and 8) take place away from Hiba.
+
+| Chapter | Friend | Who they are | How they help | Keepsake |
+| --- | --- | --- | --- | --- |
+| 1 Damascus | Umm Karim | A neighbourhood baker | Shows the rooftop way and teaches the first jumps | Wooden keepsake box |
+| 2 Germany | Frau Weber | A quiet clerk at the lost-property office | Finds where the crate was sent | Bright red umbrella |
+| 3 Istanbul | Deniz | A tea seller on the ferries | Teaches the leash swing and gets Hiba across the water | Tea glass |
+| 5 Kyoto | Aiko | A paper-craft student | Helps Hiba notice small clues with Focus | Paper crane |
+| 7 Rio de Janeiro | Bia | A young kite maker | Teaches gliding and sends word across the hills | Small kite |
+| 9 Venice | Marco | A boat builder | Guides Hiba through the fog towards a familiar bark | Carved oar charm |
+| 10 Sicily | Nonna Rosa | A lemon grower | Shelters the pair and opens the hill route | Lemon-painted tile |
+| 11 Malta | Karmen | A neighbour who paints balconies | Helps find the door that becomes home | Door key |
+
+- Each friend appears early, joins in at least one level moment (holding a platform, giving a ride or pointing out a path) and shares the mini game where it fits.
+- Friends never take over the controls or solve the whole puzzle.
+- Every goodbye gives a keepsake that later decorates the Malta home.
+
+## 5. Gameplay
+
+### Core loop
+
+Explore a level → use movement and abilities to pass obstacles → in Hiba's levels, meet a friend and help each other (as Nalshou, help a local character) → play the chapter's mini game → receive a postcard and a friend's keepsake (Hiba) or a paw-print stamp (Nalshou) → travel on the map.
+
+### Controls
+
+Touch is the main input. Mini games use taps, drags and swipes.
+
+| Action | Touch | Gamepad (optional) |
+| --- | --- | --- |
+| Move | Left and right buttons, lower left | Stick or D-pad |
+| Crouch or crawl | Down button, lower left | Stick or D-pad down |
+| Jump | Large button, lower right | A |
+| Ability (bark, focus) | Button beside Jump | X |
+| Interact (push, swing, fetch, dig) | Context button, shown only when usable | B |
+| Swap character (together only) | Partner portrait, top corner | Y |
+| Pause | Pause button or the Android back gesture | Start |
+
+- Movement and jump work at the same time, and a thumb can slide between left and right without lifting.
+- Buttons can be resized, moved and faded in Settings.
+- Controls stay clear of screen cutouts, rounded corners and system gesture areas.
+- Because touch is less precise than keys, ledges are forgiving and no jump demands pixel accuracy.
+
+### Movement feel (starting values to tune)
+
+| Value | Hiba | Nalshou |
+| --- | --- | --- |
+| Top speed | Medium | About 25% faster |
+| Jump height | About 3 tiles | About 2 tiles |
+| Running jump distance | About 4 tiles | About 6 tiles |
+| Acceleration | Quick, precise | Slight build-up, more momentum |
+
+Both get coyote time of about 0.1 s, jump buffering and variable jump height.
+
+### Hazards and failure
+
+Gaps, water, moving vehicles, rolling goods, gulls, wind and slippery surfaces. No combat and no injury shown: a mistake returns the character to the last checkpoint with a short animation.
+
+### Mini games
+
+- 1–3 minutes each, with controls taught on screen in one sentence.
+- Can be retried freely, and skipped after three failed attempts so the story never stalls.
+- Completed mini games can be replayed from the map for a better score.
+
+### Collectibles and progression
+
+- **Postcard pieces** (Hiba) and **paw tags** (Nalshou): three hidden per chapter.
+- Found pieces fill a travel album and unlock extra decorations for the Malta home, alongside the friends' keepsakes.
+- Abilities arrive through the story; there is no skill tree or currency.
+- Progress saves automatically on the device at checkpoints and chapter ends, and when the app goes to the background.
+
+## 6. Level design
+
+- Teach each new idea safely, develop it, combine it with an earlier one, then give a short finale.
+- Hiba's levels lean towards height, puzzles and clues; Nalshou's towards speed, scent and tight spaces.
+- Nalshou's levels use a lower camera so the world looks bigger. People speak in tones and pictures, not text.
+- Each separated chapter contains one visible trace of the other character, such as a paw print or a dropped hairpin.
+- Optional collectibles reward exploration without blocking the main path.
+
+## 7. Art direction
+
+**Pixel art (established).** Chosen over painted storybook, flat vector and ink and watercolour.
+
+![Chosen style mock-up](../../.ohmygame/media/imported/Concept-mock-up-screenshot-of-a-2D-side-3.png)
+
+### Rules
+
+- Both characters read instantly against every background; walkable surfaces are distinct from decoration.
+- Each city has its own palette; cultural details are checked against real references.
+- Germany is nearly colourless by design: greys and cold blues, with colour kept for Hiba, Nalshou, hazards, interactive objects and Frau Weber's red umbrella. Test the style on this scene before producing chapter 2.
+
+### Pixel specification
+
+| Item | Value |
+| --- | --- |
+| Design resolution | 640 x 360, scaled with nearest-neighbour filtering; wider screens show more scenery |
+| Tile size | 32 px; each terrain material is a 64 x 64 repeat block |
+| Hiba | About 64 px tall, 64 x 80 frame |
+| Nalshou | About 36 px tall, 64 x 48 frame |
+| Friends | Up to about 76 px tall, 64 x 80 frame |
+| Sprite anchor | Bottom centre; sprites face right and are mirrored for left |
+| Interface | 64 px buttons and portraits |
+
+### Damascus asset list
+
+Files are in `assets/damascus/`; frame ranges, sizes and scroll factors are in `manifest.json` there. They are produced from the canvas source images by `node tools/build-assets.mjs`.
+
+| Asset | Contents | Use | Status |
+| --- | --- | --- | --- |
+| `characters/hiba.png` | Idle, run, jump, fall, hang, climb, push, crouch, focus | Playable | Made |
+| `characters/nalshou.png` | Idle, run, jump, fall, sit, bark, sniff, dig, crawl, happy | Playable | Made |
+| `characters/umm-karim.png` | Idle, wave | Friend | Made |
+| `tiles/terrain.png` | Rooftop ledge, striped wall, limestone wall, paving, planks, lattice, awning, souq brick | Level geometry | Made |
+| `props/` | Crate, cart, pots, lanterns, fountain, lemon tree, jasmine, balcony, door, basket, pigeon | Scenery, pushing, checkpoints, hazard | Made |
+| `props/` | Postcard piece, paw tag, keepsake box | Collectibles and keepsake | Made |
+| `backgrounds/` | Sky, city, courtyard, souq | Parallax layers | Made |
+| `minigame/mosaic-lid.png` | Inlaid box lid | Mosaic puzzle | Made |
+| `ui/controls.png` | Movement and action buttons, pause, portraits, map, album | Touch interface | Made |
+| `assets/audio/nalshou-bark-1.wav` to `-4.wav` | Four short barks, mono; play one at random | Nalshou's bark ability | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
+| `assets/audio/damascus-music-loop.wav` | 16 s seamless loop, stereo; compress before release | Level music | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
+| `assets/audio/jump-1.wav` to `-3.wav` | Three short jump sounds, mono; play one at random | Jumping | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
+| `assets/audio/dog-sniff.mp3` | Dog sniffing, 9.1 s stereo; play a short part or trim | Nalshou's sniff ability | Added, not trimmed; see `CREDITS.md` |
+| `assets/audio/victory-chime.mp3` | One shared success chime, 10.1 s stereo | Puzzle solved, collectible, checkpoint, level solved, any achievement | Added; see `CREDITS.md` |
+| Rolling goods and water surface | Moving hazards | Level hazards | Not made |
+| Story scenes, map and title art | Opening, travel map, title screen | Presentation | Not made |
+
+![Assembled test screen](../../assets/damascus/previews/scene.png)
+
+### Victory chime playback
+
+The same chime marks every success (established). Proposed lengths, so that it never gets in the way:
+
+| Event | Playback |
+| --- | --- |
+| Collectible, checkpoint | First 1 s with a short fade, quieter |
+| Puzzle solved, achievement | First 3 s with a fade |
+| Level solved | Full chime, with the level music lowered |
+
+A new success sound replaces one that is still playing.
+
+## 8. Audio and presentation
+
+- One music theme for the pair, split into a Hiba instrument and a Nalshou instrument that only play together after the reunion.
+- Regional colour per chapter, such as oud in Damascus and Portuguese guitar in Lisbon.
+- Sound cues for jumps, barks, sniffing, checkpoints and collectibles; every important cue also has a visual.
+- Story told in short illustrated scenes with brief dialogue, always skippable.
+
+### Interface
+
+Minimal HUD: active character portrait, collectible count and a context prompt, placed so thumbs never cover the action. Touch targets are at least 48 dp and text stays readable on a 6-inch screen. Layouts adapt from wide phones to tablets, showing extra scenery instead of stretching. Menus: Title, Continue, New journey, Map, Album, Settings.
+
+### Languages and accessibility
+
+- English and Arabic at launch, with right-to-left layout planned from the start; Maltese as a candidate third language.
+- Adjustable touch controls, optional vibration, adjustable text size, separate music and effects volume, reduced screen shake, optional extra jump forgiveness and mini game skip.
+
+## 9. Technical direction
+
+**Target (established):** Android.
+
+### Stack (established)
+
+Phaser 4, TypeScript and Vite, packaged as an Android app with Capacitor 8. The game previews in a browser during development and builds as an APK for device testing; an AAB is needed for Google Play. Level layout is currently data in `src/game/level.ts`; the Tiled map editor remains an option for later chapters.
+
+| Task | Command |
+| --- | --- |
+| Preview in a browser | `npm run dev` |
+| Check and build | `npm run build` |
+| Copy the build into the Android project | `npm run android:sync` |
+| Build a test APK | In `android/`, run `gradlew assembleDebug` with the JDK bundled with Android Studio, or open the folder in Android Studio |
+
+Project scripts call tools through `node` because the `&` in the folder name breaks the usual Windows command shortcuts.
+
+### Requirements
+
+| Area | Proposed target |
+| --- | --- |
+| Frame rate | 60 fps on a mid-range phone, never below 30 fps on the oldest supported one |
+| Android version | Android 8.0 or later |
+| Download size | Under 150 MB |
+| Network | None needed to play |
+| Interruptions | Calls, app switching and screen lock pause the game and sound, and resume without lost progress |
+| Permissions and data | No sensitive permissions and no personal data collected |
+
+- Character abilities as separate, reusable behaviours so both characters share one movement base.
+- Each mini game as a self-contained scene with a common start, finish and skip contract.
+- All text in language files, never drawn into artwork.
+- Test on real devices from the first prototype, including a low-end phone and a tablet.
+
+### Google Play release
+
+- Signed app bundle meeting the target API level Google Play requires at release time.
+- Store listing: icon, feature graphic, screenshots and descriptions in the launch languages.
+- Privacy policy, data safety form and content rating.
+- An audience that includes children brings Google Play's Families requirements, which also limit ads and tracking.
+
+## 10. Chapter 1 prototype
+
+### What is playable
+
+| Part | Contents |
+| --- | --- |
+| Courtyard | Umm Karim's greeting, movement and jumping, first postcard |
+| Rooftops | Gaps; Nalshou crawls to a floor latch that opens a gate; Hiba pushes a crate so Nalshou can climb a wall |
+| Pigeon crossing | Nalshou barks to clear a blocked awning, then sniffs and digs up a paw tag |
+| Souq | High awning route for Nalshou; Hiba's Focus reveals a hidden ledge and postcard |
+| Ending | Both reach Umm Karim, mend the box lid in a 3 x 3 mosaic puzzle, and receive the keepsake |
+
+Also in place: swapping, a following partner that can be told to wait, ledge grab, six lanterns as checkpoints, six collectibles, automatic saving, touch and keyboard controls, pause menu with music, sound and button size settings.
+
+### Not yet in the prototype
+
+Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, map and album screens, story scenes, replaying mini games, rolling goods and water hazards, and an app icon. Boost and leash anchor belong to chapter 2.
+
+### Verification on 1 December 2026
+
+- An automated run completed the chapter in the browser using the game's input actions, including every puzzle and all six collectibles.
+- The debug app installed and ran on an Android emulator: title, level, holding a touch button and the back gesture worked.
+- Not verified: a physical phone, frame rate, multi-finger touch, sound by ear, and play by a person.
+
+## 11. Scope and milestones
+
+| Milestone | Contents | Done when |
+| --- | --- | --- |
+| 1. Greybox prototype | Both characters, touch controls, swapping, one test level, installable test build | Moving each character on a real phone is fun without art |
+| 2. Art test | Pixel art chosen; test it on the Germany scene | Germany reads clearly |
+| 3. Vertical slice | Full Damascus chapter with art, sound and mosaic mini game | Playtesters finish it unaided |
+| 4. Separation arc | Chapters 2–4 | Both solo play styles hold up |
+| 5. Full game | Chapters 5–11 | Playable from Damascus to Malta |
+| 6. Polish and release | Languages, accessibility, device testing, store listing, closed test on Google Play | Published on Google Play |
+
+If the scope needs to shrink, cut chapters 7 and 8 first, then 5 and 6, keeping the solo chapters balanced between the two characters.
+
+## 12. Open questions
+
+1. Is the proposed route right? Are there places with personal meaning to add?
+2. Is Hamburg the right German setting, and should the separation be the luggage tag mix-up? How much should the story say about why Hiba leaves Damascus?
+3. How old is Hiba, and is anyone else travelling with or waiting for Hiba? Do any friends return later in the story?
+4. What are Nalshou's pronouns?
+5. Beyond Damascus, Germany and Malta, which stops are required? Should Nalshou also have a friend in each solo level?
+6. Is the game single player only, as proposed?
+7. Is it paid, free, or free with a one-time unlock? Which languages at launch?
+8. What is the intended length and release goal?

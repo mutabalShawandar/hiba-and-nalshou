@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "nodes": {
+    "game-design-doc": {
+      "x": 96,
+      "y": 96
+    },
+    "style-storybook": {
+      "x": 656,
+      "y": 96
+    },
+    "style-flat": {
+      "x": 656,
+      "y": 576
+    },
+    "style-pixel": {
+      "x": 656,
+      "y": 1056
+    },
+    "style-ink": {
+      "x": 1216,
+      "y": 96
+    },
+    "dm-hiba-move": {
+      "x": 1776,
+      "y": 96
+    },
+    "dm-nalshou-move": {
+      "x": 1776,
+      "y": 576
+    },
+    "dm-hiba-actions": {
+      "x": 2336,
+      "y": 96
+    },
+    "dm-nalshou-actions": {
+      "x": 2336,
+      "y": 576
+    },
+    "dm-umm-karim": {
+      "x": 2336,
+      "y": 1056
+    },
+    "dm-tiles": {
+      "x": 2896,
+      "y": 96
+    },
+    "dm-props": {
+      "x": 2896,
+      "y": 576
+    },
+    "dm-bg-sky": {
+      "x": 2896,
+      "y": 1056
+    },
+    "dm-bg-city": {
+      "x": 3456,
+      "y": 96
+    },
+    "dm-bg-courtyard": {
+      "x": 3456,
+      "y": 576
+    },
+    "dm-bg-souq": {
+      "x": 3456,
+      "y": 1056
+    },
+    "dm-mosaic": {
+      "x": 4016,
+      "y": 96
+    },
+    "dm-ui": {
+      "x": 4016,
+      "y": 576
+    },
+    "damascus-scene-preview": {
+      "x": 4576,
+      "y": 96
+    },
+    "damascus-characters-preview": {
+      "x": 4576,
+      "y": 576
+    },
+    "damascus-props-ui-preview": {
+      "x": 4576,
+      "y": 1056
+    },
+    "damascus-hiba": {
+      "x": 5136,
+      "y": 96
+    },
+    "damascus-nalshou": {
+      "x": 5136,
+      "y": 576
+    },
+    "damascus-umm-karim": {
+      "x": 5136,
+      "y": 1056
+    },
+    "damascus-terrain": {
+      "x": 5696,
+      "y": 96
+    },
+    "damascus-bg-sky": {
+      "x": 5696,
+      "y": 576
+    },
+    "damascus-bg-city": {
+      "x": 5696,
+      "y": 1056
+    },
+    "damascus-bg-courtyard": {
+      "x": 6256,
+      "y": 96
+    },
+    "damascus-bg-souq": {
+      "x": 6256,
+      "y": 576
+    },
+    "damascus-mosaic-lid": {
+      "x": 6256,
+      "y": 1056
+    },
+    "damascus-controls": {
+      "x": 6816,
+      "y": 96
+    },
+    "damascus-folder": {
+      "x": 6816,
+      "y": 576
+    },
+    "nalshou-bark-1": {
+      "x": 6816,
+      "y": 1056
+    },
+    "nalshou-bark-2": {
+      "x": 7376,
+      "y": 96
+    },
+    "nalshou-bark-3": {
+      "x": 7376,
+      "y": 576
+    },
+    "nalshou-bark-4": {
+      "x": 7376,
+      "y": 1056
+    },
+    "damascus-music-loop": {
+      "x": 7936,
+      "y": 96
+    },
+    "jump-1": {
+      "x": 7936,
+      "y": 576
+    },
+    "jump-2": {
+      "x": 7936,
+      "y": 1056
+    },
+    "jump-3": {
+      "x": 8496,
+      "y": 96
+    },
+    "nalshou-sniff": {
+      "x": 8496,
+      "y": 576
+    },
+    "victory-chime": {
+      "x": 8496,
+      "y": 1056
+    }
+  },
+  "viewport": {
+    "x": -4121.301364717368,
+    "y": 35.43441687690165,
+    "zoom": 0.522331087569241
+  },
+  "view": "canvas"
+}

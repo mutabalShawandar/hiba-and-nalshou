@@ -1,0 +1,476 @@
+{
+  "level": "damascus",
+  "designResolution": [
+    640,
+    360
+  ],
+  "tileSize": 32,
+  "characters": {
+    "hiba": {
+      "file": "characters/hiba.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 8,
+      "frameCount": 16,
+      "facing": "right",
+      "anchor": [
+        32,
+        79
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2,
+          "loop": true
+        },
+        "run": {
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 10,
+          "loop": true
+        },
+        "jump": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "fall": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "hang": {
+          "frames": [
+            10
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "climb": {
+          "frames": [
+            11
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "push": {
+          "frames": [
+            12,
+            13
+          ],
+          "fps": 4,
+          "loop": true
+        },
+        "crouch": {
+          "frames": [
+            14
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "focus": {
+          "frames": [
+            15
+          ],
+          "fps": 1,
+          "loop": false
+        }
+      }
+    },
+    "nalshou": {
+      "file": "characters/nalshou.png",
+      "frameWidth": 64,
+      "frameHeight": 48,
+      "columns": 8,
+      "frameCount": 16,
+      "facing": "right",
+      "anchor": [
+        32,
+        47
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 3,
+          "loop": true
+        },
+        "run": {
+          "frames": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 12,
+          "loop": true
+        },
+        "jump": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "fall": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "sit": {
+          "frames": [
+            10
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "bark": {
+          "frames": [
+            11,
+            0
+          ],
+          "fps": 6,
+          "loop": false
+        },
+        "sniff": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "dig": {
+          "frames": [
+            13,
+            12
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "crawl": {
+          "frames": [
+            14
+          ],
+          "fps": 1,
+          "loop": false
+        },
+        "happy": {
+          "frames": [
+            15,
+            0
+          ],
+          "fps": 4,
+          "loop": true
+        }
+      }
+    },
+    "umm-karim": {
+      "file": "characters/umm-karim.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 8,
+      "frameCount": 4,
+      "facing": "right",
+      "anchor": [
+        32,
+        79
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2,
+          "loop": true
+        },
+        "wave": {
+          "frames": [
+            2,
+            3
+          ],
+          "fps": 4,
+          "loop": true
+        }
+      }
+    }
+  },
+  "tiles": {
+    "rooftop-ledge": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 64,
+      "repeat": "x"
+    },
+    "ablaq-wall": {
+      "x": 64,
+      "y": 0,
+      "width": 64,
+      "height": 64,
+      "repeat": "xy"
+    },
+    "limestone-wall": {
+      "x": 128,
+      "y": 0,
+      "width": 64,
+      "height": 64,
+      "repeat": "xy"
+    },
+    "courtyard-paving": {
+      "x": 192,
+      "y": 0,
+      "width": 64,
+      "height": 64,
+      "repeat": "x"
+    },
+    "wood-planks": {
+      "x": 0,
+      "y": 64,
+      "width": 64,
+      "height": 64,
+      "repeat": "xy"
+    },
+    "wood-lattice": {
+      "x": 64,
+      "y": 64,
+      "width": 64,
+      "height": 64,
+      "repeat": "xy"
+    },
+    "awning": {
+      "x": 128,
+      "y": 64,
+      "width": 64,
+      "height": 64,
+      "repeat": "x"
+    },
+    "souq-brick": {
+      "x": 192,
+      "y": 64,
+      "width": 64,
+      "height": 64,
+      "repeat": "xy"
+    }
+  },
+  "props": {
+    "crate": {
+      "file": "props/crate.png",
+      "width": 40,
+      "height": 36
+    },
+    "hand-cart": {
+      "file": "props/hand-cart.png",
+      "width": 78,
+      "height": 46
+    },
+    "terracotta-pot": {
+      "file": "props/terracotta-pot.png",
+      "width": 43,
+      "height": 44
+    },
+    "jasmine-pot": {
+      "file": "props/jasmine-pot.png",
+      "width": 45,
+      "height": 44
+    },
+    "lantern-off": {
+      "file": "props/lantern-off.png",
+      "width": 18,
+      "height": 40
+    },
+    "lantern-on": {
+      "file": "props/lantern-on.png",
+      "width": 18,
+      "height": 40
+    },
+    "fountain": {
+      "file": "props/fountain.png",
+      "width": 76,
+      "height": 60
+    },
+    "lemon-tree": {
+      "file": "props/lemon-tree.png",
+      "width": 97,
+      "height": 88
+    },
+    "jasmine-vine": {
+      "file": "props/jasmine-vine.png",
+      "width": 61,
+      "height": 52
+    },
+    "lattice-balcony": {
+      "file": "props/lattice-balcony.png",
+      "width": 95,
+      "height": 96
+    },
+    "arched-door": {
+      "file": "props/arched-door.png",
+      "width": 95,
+      "height": 104
+    },
+    "orange-basket": {
+      "file": "props/orange-basket.png",
+      "width": 39,
+      "height": 32
+    },
+    "postcard-piece": {
+      "file": "props/postcard-piece.png",
+      "width": 33,
+      "height": 26
+    },
+    "paw-tag": {
+      "file": "props/paw-tag.png",
+      "width": 20,
+      "height": 24
+    },
+    "keepsake-box": {
+      "file": "props/keepsake-box.png",
+      "width": 37,
+      "height": 28
+    },
+    "pigeon": {
+      "file": "props/pigeon.png",
+      "width": 28,
+      "height": 24
+    }
+  },
+  "backgrounds": {
+    "sky": {
+      "file": "backgrounds/sky.png",
+      "width": 1280,
+      "height": 360,
+      "repeatX": true,
+      "scrollFactor": 0.1
+    },
+    "city": {
+      "file": "backgrounds/city.png",
+      "width": 1280,
+      "height": 360,
+      "repeatX": true,
+      "scrollFactor": 0.3
+    },
+    "courtyard": {
+      "file": "backgrounds/courtyard.png",
+      "width": 1280,
+      "height": 360,
+      "repeatX": true,
+      "scrollFactor": 0.6
+    },
+    "souq": {
+      "file": "backgrounds/souq.png",
+      "width": 1280,
+      "height": 360,
+      "repeatX": true,
+      "scrollFactor": 0.6
+    }
+  },
+  "minigame": {
+    "mosaic": {
+      "file": "minigame/mosaic-lid.png",
+      "size": 240,
+      "grids": [
+        3,
+        4
+      ]
+    }
+  },
+  "ui": {
+    "left": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "right": {
+      "x": 64,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "down": {
+      "x": 128,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "jump": {
+      "x": 192,
+      "y": 0,
+      "width": 64,
+      "height": 64
+    },
+    "bark": {
+      "x": 0,
+      "y": 64,
+      "width": 64,
+      "height": 64
+    },
+    "focus": {
+      "x": 64,
+      "y": 64,
+      "width": 64,
+      "height": 64
+    },
+    "interact": {
+      "x": 128,
+      "y": 64,
+      "width": 64,
+      "height": 64
+    },
+    "pause": {
+      "x": 192,
+      "y": 64,
+      "width": 64,
+      "height": 64
+    },
+    "portrait-hiba": {
+      "x": 0,
+      "y": 128,
+      "width": 64,
+      "height": 64
+    },
+    "portrait-nalshou": {
+      "x": 64,
+      "y": 128,
+      "width": 64,
+      "height": 64
+    },
+    "map": {
+      "x": 128,
+      "y": 128,
+      "width": 64,
+      "height": 64
+    },
+    "album": {
+      "x": 192,
+      "y": 128,
+      "width": 64,
+      "height": 64
+    }
+  },
+  "tileset": {
+    "file": "tiles/terrain.png",
+    "note": "Each material is a 64x64 repeat block made of four 32px tiles."
+  },
+  "uiSheet": "ui/controls.png"
+}

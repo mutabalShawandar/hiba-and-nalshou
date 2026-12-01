@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.ohmygame/local/
+
+# Build outputs and signing keys
+builds/
+*.apk
+*.aab
+*.jks
+*.keystore
+.env*

@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "assets": {
+    "fbff3ab6-93a3-4915-8627-444bb89ea37e": {
+      "name": "Concept-mock-up-screenshot-of-a-2D-side.png",
+      "path": ".ohmygame/media/imported/Concept-mock-up-screenshot-of-a-2D-side.png",
+      "libraryAssetId": "fbff3ab6-93a3-4915-8627-444bb89ea37e",
+      "prompt": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at golden afternoon, striped black-and-white stone arches, wooden latticed balconies, jasmine, a lemon tree, domes and a minaret far behind. Characters: Hiba, a girl about ten years old with voluminous curly dark hair, round glasses, a yellow scarf, teal jacket and sturdy shoes, mid-jump between two rooftops; Nalshou, her Golden Retriever, running just behind her. Characters are medium-small in frame, as in real gameplay, and read clearly against the background. No text, no logos, no user interface. Art style: hand-painted gouache storybook illustration, soft brush textures, visible paper grain, warm light, gentle rounded shapes."
+    },
+    "a88b1d90-9f6c-4b4d-aa7b-9fe6440bd342": {
+      "name": "Concept-mock-up-screenshot-of-a-2D-side.png",
+      "path": ".ohmygame/media/imported/Concept-mock-up-screenshot-of-a-2D-side-2.png",
+      "libraryAssetId": "a88b1d90-9f6c-4b4d-aa7b-9fe6440bd342",
+      "prompt": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at golden afternoon, striped black-and-white stone arches, wooden latticed balconies, jasmine, a lemon tree, domes and a minaret far behind. Characters: Hiba, a girl about ten years old with voluminous curly dark hair, round glasses, a yellow scarf, teal jacket and sturdy shoes, mid-jump between two rooftops; Nalshou, her Golden Retriever, running just behind her. Characters are medium-small in frame, as in real gameplay, and read clearly against the background. No text, no logos, no user interface. Art style: flat vector art, bold simple geometric shapes, limited harmonious palette, crisp edges, minimal shading, suited to cut-out animation."
+    },
+    "39f6d946-5ef5-4b0b-bc56-9dae99b719a8": {
+      "name": "Concept-mock-up-screenshot-of-a-2D-side.png",
+      "path": ".ohmygame/media/imported/Concept-mock-up-screenshot-of-a-2D-side-3.png",
+      "libraryAssetId": "39f6d946-5ef5-4b0b-bc56-9dae99b719a8",
+      "prompt": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at golden afternoon, striped black-and-white stone arches, wooden latticed balconies, jasmine, a lemon tree, domes and a minaret far behind. Characters: Hiba, a girl about ten years old with voluminous curly dark hair, round glasses, a yellow scarf, teal jacket and sturdy shoes, mid-jump between two rooftops; Nalshou, her Golden Retriever, running just behind her. Characters are medium-small in frame, as in real gameplay, and read clearly against the background. No text, no logos, no user interface. Art style: modern detailed pixel art, crisp square pixels with no blur, characters about 48 pixels tall, rich limited palette, layered parallax background."
+    },
+    "7d5d86ba-ad16-4602-a257-10f579efa287": {
+      "name": "Concept-mock-up-screenshot-of-a-2D-side.png",
+      "path": ".ohmygame/media/imported/Concept-mock-up-screenshot-of-a-2D-side-4.png",
+      "libraryAssetId": "7d5d86ba-ad16-4602-a257-10f579efa287",
+      "prompt": "Concept mock-up screenshot of a 2D side-view platformer for Android, wide 16:9 landscape. Strict side view with clear flat walkable platforms. Setting: rooftops and a courtyard of old Damascus at golden afternoon, striped black-and-white stone arches, wooden latticed balconies, jasmine, a lemon tree, domes and a minaret far behind. Characters: Hiba, a girl about ten years old with voluminous curly dark hair, round glasses, a yellow scarf, teal jacket and sturdy shoes, mid-jump between two rooftops; Nalshou, her Golden Retriever, running just behind her. Characters are medium-small in frame, as in real gameplay, and read clearly against the background. No text, no logos, no user interface. Art style: expressive hand-drawn ink outlines with loose transparent watercolour washes, travel-sketchbook feeling, white paper showing in the sky, characters with firmer linework than the background."
+    },
+    "f2669bca-7ff2-4ce9-886f-504b6d1c7b21": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "libraryAssetId": "f2669bca-7ff2-4ce9-886f-504b6d1c7b21",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Hiba, a girl about ten years old with big voluminous curly dark brown hair, large round glasses, mustard yellow scarf, teal jacket over a white shirt, olive brown trousers, brown boots, small brown satchel. Same character, same size and same proportions in every cell, strict side view facing right, feet on the same baseline in each row. Top row, left to right: standing idle breathing in, standing idle breathing out, run frame 1 contact, run frame 2 down. Bottom row: run frame 3 passing, run frame 4 up, run frame 5 contact with the other leg, run frame 6 passing with the other leg. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "105324c5-ac34-4553-90a3-7fee10e14a46": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-2.png",
+      "libraryAssetId": "105324c5-ac34-4553-90a3-7fee10e14a46",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Nalshou, a fluffy light golden Golden Retriever with a red collar and a small gold tag. Same character, same size and same proportions in every cell, strict side view facing right, feet on the same baseline in each row. Top row, left to right: standing idle tail up, standing idle tail mid wag, gallop frame 1, gallop frame 2. Bottom row: gallop frame 3, gallop frame 4, gallop frame 5, gallop frame 6. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "e5ab59e1-da11-481f-bf7a-d70774e9c13d": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-3.png",
+      "libraryAssetId": "e5ab59e1-da11-481f-bf7a-d70774e9c13d",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Nalshou, a fluffy light golden Golden Retriever with a red collar and a small gold tag. Exactly the same dog design and pixel scale as the reference sheet. Same character, same size and same proportions in every cell, strict side view facing right, feet on the same baseline in each row. Top row, left to right: leaping upward, descending with front paws reaching down, sitting, barking with mouth open and head raised. Bottom row: sniffing with nose to the ground, digging with front paws, crawling flat on the belly, happy with paws bouncing and tongue out. Draw only the dog, no dirt, sound lines or objects. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "da0739fb-0ff2-4c23-8fef-2cecc389bf1e": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-4.png",
+      "libraryAssetId": "da0739fb-0ff2-4c23-8fef-2cecc389bf1e",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 1 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Umm Karim, a warm friendly older Damascene neighbourhood baker woman, plum-brown long dress, cream apron dusted with flour, soft sage green headscarf. Same character, same size and same proportions in every cell, strict side view facing right, feet on the same baseline in each row. Left to right: standing idle holding a round flatbread, idle breathing, waving with a raised hand, waving with hand tilted. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "818c17d5-3e82-45d3-a50a-aa4bfb2a68ac": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-5.png",
+      "libraryAssetId": "818c17d5-3e82-45d3-a50a-aa4bfb2a68ac",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Hiba, a girl about ten years old with big voluminous curly dark brown hair, large round glasses, mustard yellow scarf, teal jacket over a white shirt, olive brown trousers, brown boots, small brown satchel. Exactly the same character design and pixel scale as the reference sheet. Same character, same size and same proportions in every cell, strict side view facing right, feet on the same baseline in each row. Top row, left to right: jumping upward with knees tucked, falling with arms out, hanging by both hands with arms stretched overhead, pulling herself up onto a ledge. Bottom row: pushing with both arms leaning forward step 1, pushing step 2, crouching low, adjusting her glasses with one hand while looking closely. Draw only the character, no walls, ledges or crates. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "21c20b1a-6e59-4070-8ea1-319948b8058c": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-6.png",
+      "libraryAssetId": "21c20b1a-6e59-4070-8ea1-319948b8058c",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:9 parallax background layer: a distant skyline of old Damascus, dense flat-roofed pale stone houses, a few grey domes, slender minarets and cypress trees, hazy, soft and low contrast so foreground characters stand out. The city occupies the lower 60 percent and reaches the bottom edge. Everything above the skyline is one perfectly flat solid magenta #FF00FF. No characters, no text."
+    },
+    "70865c6d-2f60-4e00-b04d-370ccf87e93e": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-7.png",
+      "libraryAssetId": "70865c6d-2f60-4e00-b04d-370ccf87e93e",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Eight square terrain tile textures for old Damascus, each a perfectly square block that completely fills its square, drawn flat front-on with no perspective and designed to repeat seamlessly side by side. Top row: pale limestone rooftop ledge with a lighter cap stone along the top edge; wall of alternating horizontal bands of cream and dark basalt stone; plain cream limestone block wall; courtyard stone paving with a flat top edge. Bottom row: horizontal wooden beam planks; dark carved wooden lattice panel; red and cream striped fabric market awning; old souq brick wall in warm shadow. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "eafbd006-b729-42f0-b715-2a9e7a0f51ac": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-8.png",
+      "libraryAssetId": "eafbd006-b729-42f0-b715-2a9e7a0f51ac",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:9 parallax background layer: only a golden afternoon sky with soft peach clouds and a distant violet-brown mountain ridge across the lower third, hazy and low contrast. No buildings, no characters, no text. The left and right edges match in height and colour."
+    },
+    "c211e76e-52fb-420a-92ba-fccd99a72031": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-9.png",
+      "libraryAssetId": "c211e76e-52fb-420a-92ba-fccd99a72031",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:9 full background: interior of a covered Damascus souq seen straight from the side, a tall arched corrugated metal roof pierced with small holes letting in beams of light, rows of shop fronts with fabrics, spices, copper pots and lamps, dim warm and muted so foreground characters stand out. No people, no readable signs, no text."
+    },
+    "217adf29-1b47-45e0-840f-9bfa9fa9353e": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-10.png",
+      "libraryAssetId": "217adf29-1b47-45e0-840f-9bfa9fa9353e",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 3 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Twelve game interface elements, all the same size. Buttons are round dark walnut discs with a brass rim and one cream icon. Row 1: left arrow button; right arrow button; down arrow button; jump button with an upward double chevron. Row 2: bark button with a sound wave icon; focus button with round glasses icon; interact button with an open hand icon; pause button. Row 3: round brass framed portrait of Hiba's face (curly dark hair, round glasses); round brass framed portrait of a Golden Retriever's face; map button with a folded map icon; album button with a postcard icon. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "6219a1d5-14b3-40ac-9a79-7f3e18840bd6": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-11.png",
+      "libraryAssetId": "6219a1d5-14b3-40ac-9a79-7f3e18840bd6",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. Wide 16:9 parallax background layer: a Damascene courtyard arcade seen straight from the side, a continuous row of pointed arches with alternating cream and dark stone, slim columns, hanging lamps and citrus trees, muted and slightly shaded. It occupies the lower 55 percent and reaches the bottom edge. Everything above the roofline is one perfectly flat solid magenta #FF00FF. No characters, no text."
+    },
+    "a950ef58-fdce-41df-aa73-84046e863cd1": {
+      "name": "Modern-detailed-16-bit-pixel-art-for-a-2.png",
+      "path": ".ohmygame/media/imported/Modern-detailed-16-bit-pixel-art-for-a-2-12.png",
+      "libraryAssetId": "a950ef58-fdce-41df-aa73-84046e863cd1",
+      "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, limited warm palette matching the reference image, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 4 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Sixteen separate game objects from old Damascus, side view, each complete and isolated. Row 1: wooden crate; wooden market hand cart; terracotta pot with a green plant; blue and white ceramic pot with jasmine. Row 2: unlit hanging brass lantern; the same brass lantern glowing brightly; small stone courtyard fountain; small lemon tree in a stone planter. Row 3: trailing jasmine vine cluster; wooden latticed bay window balcony; arched wooden door; woven basket of oranges. Row 4: torn piece of an illustrated postcard; golden round tag with a paw print; inlaid mother-of-pearl wooden keepsake box; grey pigeon standing. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects."
+    },
+    "ab14e0e0-3d28-40cc-8bf7-a50c3690f628": {
+      "name": "Detailed-pixel-art-crisp-square-pixels-A.png",
+      "path": ".ohmygame/media/imported/Detailed-pixel-art-crisp-square-pixels-A.png",
+      "libraryAssetId": "ab14e0e0-3d28-40cc-8bf7-a50c3690f628",
+      "prompt": "Detailed pixel art, crisp square pixels. A perfectly top-down square lid of a Damascene inlaid wooden box filling the entire square image edge to edge: walnut wood with geometric marquetry of mother-of-pearl, bone and coloured woods, a central eight-pointed star, four different corner motifs in teal, red, ochre and ivory so that every region is distinguishable as a puzzle piece. Square 1:1 image, no perspective, no background, no text."
+    },
+    "damascus-scene-preview": {
+      "name": "Damascus: assembled test screen (preview)",
+      "path": "assets/damascus/previews/scene.png",
+      "description": "Static composition built from the final assets to check scale. Not a playable screenshot."
+    },
+    "damascus-characters-preview": {
+      "name": "Damascus: all character frames (preview)",
+      "path": "assets/damascus/previews/characters.png",
+      "description": "Review sheet of Hiba, Nalshou and Umm Karim frames. Not shipped."
+    },
+    "damascus-props-ui-preview": {
+      "name": "Damascus: props and controls (preview)",
+      "path": "assets/damascus/previews/props-ui.png",
+      "description": "Review sheet. Not shipped."
+    },
+    "damascus-hiba": {
+      "name": "Hiba sprite sheet",
+      "path": "assets/damascus/characters/hiba.png",
+      "description": "Production: playable character, 64x80 frames."
+    },
+    "damascus-nalshou": {
+      "name": "Nalshou sprite sheet",
+      "path": "assets/damascus/characters/nalshou.png",
+      "description": "Production: playable character, 64x48 frames."
+    },
+    "damascus-umm-karim": {
+      "name": "Umm Karim sprite sheet",
+      "path": "assets/damascus/characters/umm-karim.png",
+      "description": "Production: friend character, 64x80 frames."
+    },
+    "damascus-terrain": {
+      "name": "Damascus terrain tiles",
+      "path": "assets/damascus/tiles/terrain.png",
+      "description": "Production: level geometry, 32px tiles."
+    },
+    "damascus-bg-sky": {
+      "name": "Background: sky and mountain",
+      "path": "assets/damascus/backgrounds/sky.png",
+      "description": "Production: farthest parallax layer."
+    },
+    "damascus-bg-city": {
+      "name": "Background: old city",
+      "path": "assets/damascus/backgrounds/city.png",
+      "description": "Production: distant parallax layer."
+    },
+    "damascus-bg-courtyard": {
+      "name": "Background: courtyard arcade",
+      "path": "assets/damascus/backgrounds/courtyard.png",
+      "description": "Production: near layer for rooftops and courtyards."
+    },
+    "damascus-bg-souq": {
+      "name": "Background: covered souq",
+      "path": "assets/damascus/backgrounds/souq.png",
+      "description": "Production: souq section background."
+    },
+    "damascus-mosaic-lid": {
+      "name": "Mosaic mini game lid",
+      "path": "assets/damascus/minigame/mosaic-lid.png",
+      "description": "Production: puzzle image, cut into 3x3 or 4x4 pieces."
+    },
+    "damascus-controls": {
+      "name": "Touch controls and portraits",
+      "path": "assets/damascus/ui/controls.png",
+      "description": "Production: interface, 64px cells."
+    },
+    "nalshou-bark-1": {
+      "name": "Nalshou bark 1",
+      "path": "assets/audio/nalshou-bark-1.wav",
+      "description": "Production sound effect for Nalshou's bark ability. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "nalshou-bark-2": {
+      "name": "Nalshou bark 2",
+      "path": "assets/audio/nalshou-bark-2.wav",
+      "description": "Production sound effect for Nalshou's bark ability. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "nalshou-bark-3": {
+      "name": "Nalshou bark 3",
+      "path": "assets/audio/nalshou-bark-3.wav",
+      "description": "Production sound effect for Nalshou's bark ability. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "nalshou-bark-4": {
+      "name": "Nalshou bark 4",
+      "path": "assets/audio/nalshou-bark-4.wav",
+      "description": "Production sound effect for Nalshou's bark ability. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "damascus-music-loop": {
+      "name": "Damascus level music (16 s loop)",
+      "path": "assets/audio/damascus-music-loop.wav",
+      "description": "Production music for chapter 1, played on repeat. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "jump-1": {
+      "name": "Jump sound 1",
+      "path": "assets/audio/jump-1.wav",
+      "description": "Production jump sound effect. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "jump-2": {
+      "name": "Jump sound 2",
+      "path": "assets/audio/jump-2.wav",
+      "description": "Production jump sound effect. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "jump-3": {
+      "name": "Jump sound 3",
+      "path": "assets/audio/jump-3.wav",
+      "description": "Production jump sound effect. Cut from an AI-generated Stable Audio clip supplied by the project owner."
+    },
+    "nalshou-sniff": {
+      "name": "Nalshou sniff (untrimmed, 9.1 s)",
+      "path": "assets/audio/dog-sniff.mp3",
+      "description": "Sound for Nalshou's sniff ability, supplied by the project owner. Not yet trimmed. Source and licence notes in CREDITS.md."
+    },
+    "victory-chime": {
+      "name": "Victory chime (all achievements)",
+      "path": "assets/audio/victory-chime.mp3",
+      "description": "Shared success sound: puzzle solved, collectible, checkpoint, level complete and any achievement. Supplied by the project owner; see CREDITS.md."
+    }
+  }
+}

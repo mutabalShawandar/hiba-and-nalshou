@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mainDocumentId": "game-design",
+  "boards": [
+    {
+      "id": "a2b904fd-b77d-45ab-ae8f-ba612407ecc5",
+      "name": "Chaos"
+    }
+  ],
+  "documents": [
+    {
+      "id": "game-design",
+      "title": "Hiba & Nalshou — Game Design Document"
+    }
+  ]
+}

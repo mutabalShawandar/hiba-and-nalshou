@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hiba &amp; Nalshou</string>
+    <string name="title_activity_main">Hiba &amp; Nalshou</string>
+    <string name="package_name">com.hibanalshou.game</string>
+    <string name="custom_url_scheme">com.hibanalshou.game</string>
+</resources>
