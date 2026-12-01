@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import { preloadAll, prepareAll } from '../game/assets'
+import { needsStory } from '../game/save'
 
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot') }
@@ -13,6 +14,10 @@ export class BootScene extends Phaser.Scene {
 
   create() {
     prepareAll(this)
-    this.scene.start('title')
+    // Development shortcuts such as ?autoplay start from the title.
+    const shortcut = import.meta.env.DEV && /[?&](autoplay|mosaic|story)/.test(location.search)
+    // The very first launch opens with the story, which leads into the tutorial.
+    if (needsStory() && !shortcut) this.scene.start('story', { next: 'tutorial' })
+    else this.scene.start('title')
   }
 }

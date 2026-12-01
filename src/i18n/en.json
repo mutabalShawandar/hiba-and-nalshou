@@ -14,6 +14,34 @@
   "buttonsLarge": "Buttons: large",
   "quit": "Quit to title",
   "next": "tap to continue",
+  "story1": [
+    "In a courtyard in old Damascus, Teta kept a story for every evening.",
+    "Stories of ferries and lighthouses, and of cities by the sea. Hiba never tired of them."
+  ],
+  "story2": [
+    "This spring, Teta’s seat by the fountain stayed empty.",
+    "The house grew quiet. Even Nalshou stopped chasing the pigeons."
+  ],
+  "story3": [
+    "Then Nalshou sniffed out an old tin under Teta’s bed.",
+    "It was full of postcards: places Teta had loved, and places she had always meant to see."
+  ],
+  "story4": [
+    "The last card had no city, no postmark and no address. Only a little blue door.",
+    "Teta had been looking for that door all her life. She never said where it was."
+  ],
+  "story5": [
+    "“We don’t know where this ends, Nalshou. It could be very far.”",
+    "“But if we stay, we will never know where she was trying to go.”",
+    "Woof!"
+  ],
+  "story6": [
+    "So they would follow the cards, one city at a time, until one felt like home.",
+    "First, a morning to practise. Then a last visit to Umm Karim, who is keeping something for Hiba."
+  ],
+  "cardWords": "“Home is where you will know to stop.”",
+  "cardSigned": "Teta",
+  "musicCredit": "Music: “under the stars loop” by ShadyDave (freesound.org/s/325108), CC BY 4.0",
   "hiba": "Hiba",
   "nalshou": "Nalshou",
   "karim": "Umm Karim",
@@ -51,12 +79,12 @@
   "mosaicDone": "Beautiful! The box is yours.",
   "skip": "Skip",
   "complete": "Chapter 1 complete!",
-  "keepsake": "Keepsake: Umm Karim's wooden box",
+  "keepsake": "Keepsake: Teta's wooden box",
   "postcards": "Postcard pieces",
   "tags": "Paw tags",
   "playAgain": "Play again",
   "toTitle": "Title",
-  "subtitle": "A girl, her dog, and the long way home",
+  "subtitle": "Two friends, one tin of postcards, and the long way home",
   "tutorialTag": "TUTORIAL",
   "tutorialTitle": "Tutorial: A Morning in the Courtyard",
   "tutorialSub": "Practice the moves. The journey starts after this.",
@@ -79,7 +107,7 @@
   "tutorialNext": "Next, Chapter 1: harder jumps, moving platforms, rolling barrels, and no hand-holding.",
   "dmIntro": [
     "Your last evening in Damascus, my dears. Come to the north gate before you go.",
-    "My grandmother’s box is waiting there for you. Mind the old roofs!"
+    "Your Teta left her old box with me, for the day you set out. Mind the old roofs!"
   ],
   "dmPlanks": "Loose planks! They give way a moment after you step on them. Keep moving.",
   "dmBarrels": "Barrels from the cooper’s yard! Jump over them, or climb onto an awning.",
@@ -93,7 +121,7 @@
   "dmDark": "The lane has fallen away. Barking and Focus, from here, will show the way across.",
   "dmSwifts": "Ride the lift up. The swifts are diving for home: Nalshou ducks under most, and a bark scatters them.",
   "dmEnding": [
-    "There you are, under the stars! I saved this box for you.",
+    "There you are, under the stars! Teta asked me to keep this safe for you.",
     "Its lid came apart. Put the pattern back, and take a piece of home with you."
   ]
 }

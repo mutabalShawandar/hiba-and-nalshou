@@ -26,9 +26,11 @@ class AudioDirector {
     game.events.on(Phaser.Core.Events.STEP, (_: number, delta: number) => this.update(delta / 1000))
   }
 
-  startMusic() {
+  /** Loops a track, replacing a different one; the same track carries on uninterrupted. */
+  startMusic(key: 'music' | 'storyMusic' = 'music') {
+    if (this.music && this.music.key !== key) this.stopMusic()
     if (!this.music) {
-      this.music = this.game.sound.add('music', { loop: true, volume: 0 }) as Voice
+      this.music = this.game.sound.add(key, { loop: true, volume: 0 }) as Voice
       this.music.play()
     }
     this.duck = 1

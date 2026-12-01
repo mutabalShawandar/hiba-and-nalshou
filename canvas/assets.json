@@ -252,6 +252,11 @@
       "name": "Evening: lamp glow",
       "path": "assets/damascus/evening/glow.png",
       "description": "Production: additive light around lamps."
+    },
+    "story-music": {
+      "name": "Cinematic music: under the stars loop",
+      "path": "assets/audio/story-under-the-stars.mp3",
+      "description": "Production music for the opening cinematic. “under the stars loop.mp3” by ShadyDave, https://freesound.org/s/325108/, CC BY 4.0; credit required. See CREDITS.md."
     }
   }
 }

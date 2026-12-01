@@ -1,6 +1,6 @@
 # Hiba & Nalshou — Game Design Document
 
-Version 0.7, 1 December 2026: the first level is now the tutorial; chapter 1 is a new, harder Damascus evening
+Version 0.8, 1 December 2026: the reason for the journey is decided and an opening cinematic tells it
 
 **How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
 
@@ -16,13 +16,15 @@ Version 0.7, 1 December 2026: the first level is now the tutorial; chapter 1 is 
 - They lose each other in **Germany**, shown as a very grey and depressing place.
 - In each level, Hiba meets a **friend** who helps along the way.
 - The art style is **pixel art**.
+- Hiba is a **young adult**.
+- The journey starts with **postcards from Hiba's late grandmother**.
 
 ### Proposed
 
 | Item | Proposal |
 | --- | --- |
 | Genre | Narrative 2D platformer with one mini game per chapter |
-| Pitch | A girl and her dog lose each other on the way to a new home, and cross the world to find each other again |
+| Pitch | A young woman follows her grandmother's postcards with her dog, loses the dog on the way, and crosses the world until they find each other and a home |
 | Tone | Warm, adventurous, gently funny; emotional without being grim |
 | Audience | All ages, readable for players about 8 and up, charming for adults |
 | Players | Single player |
@@ -71,7 +73,24 @@ A Golden Retriever. Proposed personality: loyal, food-motivated, brave about eve
 
 ## 4. Story and chapter structure
 
-**Premise (proposed).** Hiba leaves Damascus with Nalshou to look for a new home. Along the way she keeps a postcard from every stop, and Nalshou keeps hold of her old yellow scarf.
+**Why they leave (established).** Hiba's grandmother dies and leaves a tin of postcards. Hiba, a young adult, follows them with Nalshou without knowing where the journey ends.
+
+**Details (proposed).** The grandmother is called Teta. The cards show places she had loved or had always meant to see. The last has no city, postmark or address, only a drawing of a blue door by the sea and the words "Home is where you will know to stop." Teta had been looking for that door all her life. Umm Karim keeps Teta's wooden box for Hiba. Along the way Hiba keeps a postcard from every stop, and Nalshou keeps hold of Hiba's old yellow scarf.
+
+### Opening cinematic
+
+Plays on the first launch, before the title screen, and leads straight into the tutorial. It is not a menu option (established). Each caption is advanced by tapping, and **Skip** (or Pause) ends it. Erasing progress starts it again. More cinematics will come later in the story (established).
+
+| Shot | Picture | Beat |
+| --- | --- | --- |
+| 1 | Courtyard by day: Teta with Hiba and Nalshou | Teta's evening stories |
+| 2 | Courtyard by night: lamp and tea glass on the empty bench | Teta is gone |
+| 3 | Open tin, postcards rising from it | Nalshou finds the cards |
+| 4 | The last card: blue door and Teta's words | The unanswered question |
+| 5 | Night rooftop | Hiba decides to go |
+| 6 | Dawn over the city, title | Setting out; leads to the tutorial |
+
+The shots are staged in the game from the Damascus art, with the tin and cards drawn in code (`src/game/storyShots.ts`) and Teta recoloured from Umm Karim's sprite as a stand-in. Captions are in `src/i18n/en.json`. Prompts for painted replacements are on the canvas (Story 1 to 6); image generation was unavailable, and their description of Teta needs matching to the final design.
 
 **The separation.** They lose each other in Germany (established). *Proposed:* at a rain-soaked Hamburg rail station in November, a loose luggage tag sends Nalshou's travel crate onto a freight train bound for the harbour, and then onto a ship. Hiba is left alone on the platform. With help from friends, Hiba follows shipping records and stories about a golden dog; Nalshou follows scents, kind strangers and ships heading the right way. Their chapters alternate, and each leaves a trace that the other finds later.
 
@@ -79,7 +98,7 @@ A Golden Retriever. Proposed personality: loyal, food-motivated, brave about eve
 
 **The reunion (proposed).** In Venice, Hiba hears a bark she knows across a foggy canal. The player briefly controls both on opposite banks and builds a way to each other.
 
-**The ending (proposed).** They arrive in Malta. The last level is a relaxed walk through Valletta to a door that becomes theirs, and the postcards go up on the wall. Letters and visits from the friends fill the final scene.
+**The ending (proposed).** They arrive in Malta. The last level is a relaxed walk through Valletta to the blue door from Teta's last card, which becomes theirs, and the postcards go up on the wall. Letters and visits from the friends fill the final scene.
 
 ### Route (proposed)
 
@@ -221,10 +240,12 @@ Files are in `assets/damascus/`; frame ranges, sizes and scroll factors are in `
 | `assets/audio/nalshou-bark-1.wav` to `-4.wav` | Four short barks, mono; play one at random | Nalshou's bark ability | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
 | `assets/audio/damascus-music-loop.wav` | 16 s seamless loop, stereo; compress before release | Level music | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
 | `assets/audio/jump-1.wav` to `-3.wav` | Three short jump sounds, mono; play one at random | Jumping | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
+| `assets/audio/story-under-the-stars.mp3` | “under the stars loop” by ShadyDave, CC BY 4.0 | Opening cinematic music, looped; credit shown on screen | Added; see `CREDITS.md` |
 | `assets/audio/dog-sniff.mp3` | Dog sniffing, 9.1 s stereo; play a short part or trim | Nalshou's sniff ability | Added, not trimmed; see `CREDITS.md` |
 | `assets/audio/victory-chime.mp3` | One shared success chime, 10.1 s stereo | Puzzle solved, collectible, checkpoint, level solved, any achievement | Added; see `CREDITS.md` |
 | `evening/` | Night layers, barrel, swift, lamp glow | Chapter 1 scenery and hazards | Made by script; water is drawn in code |
-| Story scenes, map and title art | Opening, travel map, title screen | Presentation | Not made |
+| Opening cinematic | Six staged shots | Presentation | Made in code; painted art and Teta's own sprite not made |
+| Map and title art | Travel map, title screen | Presentation | Not made |
 
 ![Assembled test screen](../../assets/damascus/previews/scene.png)
 
@@ -328,7 +349,7 @@ Evening art is in `assets/damascus/evening/`, made by `tools/build-evening.mjs` 
 
 ### Not yet made
 
-Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, map and album screens, story scenes, replaying mini games, its own chapter 1 music, and an app icon. Boost and leash anchor belong to chapter 2.
+Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, map and album screens, story scenes after the opening, replaying mini games, its own chapter 1 music, and an app icon. Boost and leash anchor belong to chapter 2.
 
 ### Verification on 1 December 2026
 
@@ -349,11 +370,15 @@ Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, m
 
 If the scope needs to shrink, cut chapters 7 and 8 first, then 5 and 6, keeping the solo chapters balanced between the two characters.
 
+### Opening cinematic check, 1 December 2026
+
+In the browser, every shot was viewed and Skip led into the tutorial. Not verified: tapping through all captions to the end, the final title fade-in, sound by ear and a physical phone.
+
 ## 12. Open questions
 
 1. Is the proposed route right? Are there places with personal meaning to add?
-2. Is Hamburg the right German setting, and should the separation be the luggage tag mix-up? How much should the story say about why Hiba leaves Damascus?
-3. How old is Hiba, and is anyone else travelling with or waiting for Hiba? Do any friends return later in the story?
+2. Is Hamburg the right German setting, and should the separation be the luggage tag mix-up?
+3. Should the grandmother keep the name Teta? Is anyone else travelling with or waiting for Hiba? Do any friends return later in the story?
 4. What are Nalshou's pronouns?
 5. Beyond Damascus, Germany and Malta, which stops are required? Should Nalshou also have a friend in each solo level?
 6. Is the game single player only, as proposed?

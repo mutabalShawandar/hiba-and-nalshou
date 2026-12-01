@@ -3,10 +3,11 @@ import Phaser from 'phaser'
 import type { Who } from '../game/actor'
 import { Action, controls } from '../game/input'
 import { LevelId, LEVELS, TILE } from '../game/level'
-import { newProgress, saveProgress } from '../game/save'
+import { markStorySeen, newProgress, saveProgress } from '../game/save'
 import type { HudScene } from '../scenes/HudScene'
 import type { LevelScene } from '../scenes/LevelScene'
 import type { MosaicScene } from '../scenes/MosaicScene'
+import type { StoryScene } from '../scenes/StoryScene'
 
 type Step = (level: LevelScene, held: Set<Action>, time: number) => boolean
 
@@ -132,9 +133,10 @@ export function install(game: Phaser.Game) {
       snapshot: () => ({
         scenes: game.scene.getScenes(true).map(s => s.scene.key),
         autoplay: { status, step: steps[0]?.[0], log },
+        story: game.scene.isActive('story') ? (({ shot, line }) => ({ shot, line }))(game.scene.getScene('story') as StoryScene) : null,
         level: game.scene.isActive('level') || game.scene.isPaused('level') ? level().snapshot() : null,
       }),
-      reset: () => { saveProgress('tutorial', newProgress()); saveProgress('damascus', newProgress()); game.scene.stop('hud'); game.scene.stop('mosaic'); game.scene.stop('level'); game.scene.start('title') },
+      reset: () => { saveProgress('tutorial', newProgress()); saveProgress('damascus', newProgress()); markStorySeen(false); game.scene.stop('story'); game.scene.stop('hud'); game.scene.stop('mosaic'); game.scene.stop('level'); game.scene.start('title') },
     },
   })
   // ?mosaic opens the mini game directly for visual checks.
@@ -143,6 +145,14 @@ export function install(game: Phaser.Game) {
       if (!game.scene.isActive('title')) return
       game.events.off(Phaser.Core.Events.PRE_STEP, open)
       game.scene.getScene('title').scene.start('mosaic')
+    })
+  }
+  // ?story=<shot> opens the cinematic at one shot for visual checks.
+  if (params.has('story')) {
+    game.events.on(Phaser.Core.Events.PRE_STEP, function open() {
+      if (!game.scene.isActive('title')) return
+      game.events.off(Phaser.Core.Events.PRE_STEP, open)
+      game.scene.getScene('title').scene.start('story', { shot: Number(params.get('story')) })
     })
   }
   if (!params.has('autoplay')) return
