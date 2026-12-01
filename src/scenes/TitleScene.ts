@@ -2,7 +2,7 @@ import Phaser from 'phaser'
 import { audio } from '../game/audio'
 import { controls } from '../game/input'
 import { LevelId } from '../game/level'
-import { inProgress, loadProgress, newProgress, saveProgress } from '../game/save'
+import { inProgress, loadProgress, markStorySeen, newProgress, saveProgress } from '../game/save'
 import { button, label, t } from '../game/text'
 
 export class TitleScene extends Phaser.Scene {
@@ -55,20 +55,26 @@ export class TitleScene extends Phaser.Scene {
         }
         saveProgress('tutorial', newProgress())
         saveProgress('damascus', newProgress())
-        this.scene.restart()
+        markStorySeen(false)
+        // A new journey opens with the story again.
+        this.leave(() => this.scene.start('story', { next: 'tutorial' }))
       }, 250)
     }
     if (!this.sys.game.device.input.touch) label(this, width / 2, 344, t('titleHelp'), 10)
   }
 
   private play(id: LevelId) {
-    if (this.leaving) return
-    this.leaving = true
-    this.cameras.main.fadeOut(350, 18, 10, 14)
-    this.cameras.main.once('camerafadeoutcomplete', () => {
+    this.leave(() => {
       this.scene.start('level', { id })
       this.scene.launch('hud')
     })
+  }
+
+  private leave(then: () => void) {
+    if (this.leaving) return
+    this.leaving = true
+    this.cameras.main.fadeOut(350, 18, 10, 14)
+    this.cameras.main.once('camerafadeoutcomplete', then)
   }
 
   update() {

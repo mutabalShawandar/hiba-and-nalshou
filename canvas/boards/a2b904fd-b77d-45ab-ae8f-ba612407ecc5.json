@@ -773,6 +773,182 @@
       },
       "title": "Evening: lamp glow",
       "description": "Production: additive light around lamps."
+    },
+    {
+      "id": "story-1",
+      "type": "image",
+      "title": "Story 1: Teta and the postcards",
+      "description": "Optional painted replacement for shot 1 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: A golden afternoon in a courtyard house of old Damascus: striped black-and-white stone arches, a small fountain, a lemon tree, jasmine. Teta, a warm elderly grandmother with silver hair in a loose bun, small gold earrings, a plum-red dress and a mustard yellow scarf, sits on a cushioned bench showing a picture postcard to her granddaughter, a little girl about 7 with curly dark auburn hair and round glasses. A Golden Retriever puppy sleeps at their feet.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "style-pixel"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-hiba-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-2",
+      "type": "image",
+      "title": "Story 2: The quiet house",
+      "description": "Optional painted replacement for shot 2 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: The same courtyard as the first scene on a cool blue evening, many years later. The cushioned bench is empty; Teta's mustard yellow scarf lies folded on it beside one lit oil lamp. Hiba is a young woman of about 22 with voluminous curly dark auburn hair, round glasses, a mustard yellow scarf, a teal-green jacket, brown trousers, brown boots and a satchel, matching the character reference. In this scene she is not wearing a scarf; she stands quietly looking at the empty bench. Nalshou is a fluffy Golden Retriever with a thin red collar, matching the dog reference. He sits leaning against her leg. Gentle, tender, quiet; fallen jasmine petals.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "story-1"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-hiba-move"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-nalshou-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-3",
+      "type": "image",
+      "title": "Story 3: The tin of postcards",
+      "description": "Optional painted replacement for shot 3 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: Warm lamplight in an old Damascus bedroom. Hiba is a young woman of about 22 with voluminous curly dark auburn hair, round glasses, a mustard yellow scarf, a teal-green jacket, brown trousers, brown boots and a satchel, matching the character reference. She kneels on a patterned rug and opens an old painted tin box full of picture postcards; several spread on the rug show a bridge with ferries, a harbour, a temple among bamboo, canals with boats, an island town of honey-coloured stone. Her face glows with surprise. Nalshou is a fluffy Golden Retriever with a thin red collar, matching the dog reference. He sniffs the postcards.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "story-1"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-hiba-move"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-nalshou-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-4",
+      "type": "image",
+      "title": "Story 4: The last card",
+      "description": "Optional painted replacement for shot 4 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: Close-up of two hands holding one old cream postcard in warm lamplight, seen from above. The card has no photograph and no writing: only a small simple hand-drawn pencil and blue-ink sketch of a blue wooden arched door beside a wavy line of sea. A golden retriever nose peeks in from the side. A mustard yellow scarf sleeve edge and the patterned rug in the background.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "story-3"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-nalshou-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-5",
+      "type": "image",
+      "title": "Story 5: The decision",
+      "description": "Optional painted replacement for shot 5 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: Night on a flat rooftop in old Damascus under stars, domes, a minaret and mountain lights beyond. Hiba is a young woman of about 22 with voluminous curly dark auburn hair, round glasses, a mustard yellow scarf, a teal-green jacket, brown trousers, brown boots and a satchel, matching the character reference. She sits on the roof edge wall holding the postcard, looking toward the far horizon. Nalshou is a fluffy Golden Retriever with a thin red collar, matching the dog reference. He sits beside her holding the end of a leather lead in his mouth, tail raised, eager to go.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "dm-bg-city"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-hiba-move"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-nalshou-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-6",
+      "type": "image",
+      "title": "Story 6: Setting out",
+      "description": "Optional painted replacement for shot 6 of the opening cinematic. Not yet generated or used; the game stages the shot in src/game/storyShots.ts.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art story cutscene illustration for a game, wide 16:9 landscape, chunky crisp square pixels, no blur, rich warm limited palette, cinematic lighting, one clear focal point. Keep faces and important things in the upper three quarters; the bottom quarter is calm, darker scenery where a caption will be placed. Full-bleed art with no border, no text, no letters, no numbers, no logos, no user interface.\nScene: Dawn over old Damascus, pink and gold sky. Hiba is a young woman of about 22 with voluminous curly dark auburn hair, round glasses, a mustard yellow scarf, a teal-green jacket, brown trousers, brown boots and a satchel, matching the character reference. She stands on a rooftop seen from behind in three-quarter view, a travel backpack on her back, the scarf fluttering. Nalshou is a fluffy Golden Retriever with a thin red collar, matching the dog reference. He stands next to her. Beyond the domes and mountain a long road winds away toward a bright unknown horizon, birds flying that way. Hopeful, open, adventurous.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "story-5"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-hiba-move"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-nalshou-move"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-music",
+      "type": "asset",
+      "data": {
+        "assetId": "story-music",
+        "mediaType": "audio"
+      },
+      "title": "Cinematic music: under the stars loop",
+      "description": "Production music for the opening cinematic. “under the stars loop.mp3” by ShadyDave, https://freesound.org/s/325108/, CC BY 4.0; credit required. See CREDITS.md."
     }
   ],
   "edges": [],

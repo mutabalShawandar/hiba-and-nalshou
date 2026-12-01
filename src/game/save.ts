@@ -23,6 +23,7 @@ const PROGRESS: Record<LevelId, string> = {
   damascus: 'hiba-nalshou.damascus.v1',
 }
 const SETTINGS = 'hiba-nalshou.settings.v1'
+const STORY = 'hiba-nalshou.story.v1'
 
 export const newProgress = (): Progress => ({
   checkpoint: -1, collected: [], gates: [], flocks: [], dug: [], crates: [], seen: [], completed: false,
@@ -63,6 +64,14 @@ export function loadProgress(id: LevelId): Progress | null {
 export const saveProgress = (id: LevelId, p: Progress) => write(PROGRESS[id], p)
 /** True when there is something to continue. */
 export const inProgress = (p: Progress | null) => !!p && !p.completed && (p.checkpoint >= 0 || p.collected.length > 0)
+
+const storySeen = () => !!read(STORY, { seen: false })?.seen
+export const markStorySeen = (seen: boolean) => write(STORY, { seen })
+/** True until the opening story has been watched or skipped, unless a journey is already under way. */
+export const needsStory = () => !storySeen() && (Object.keys(PROGRESS) as LevelId[]).every(id => {
+  const p = loadProgress(id)
+  return !p || (!p.completed && !inProgress(p))
+})
 
 export const settings: Settings = read<Settings>(SETTINGS, { music: true, sound: true, largeButtons: false })
   ?? { music: true, sound: true, largeButtons: false }

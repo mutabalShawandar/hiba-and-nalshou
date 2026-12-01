@@ -23,6 +23,7 @@ const art2 = (file: string) => url(evening, `../../assets/damascus/evening/${fil
 
 export const SOUND_FILES = {
   music: 'damascus-music-loop.wav', sniff: 'dog-sniff.mp3', chime: 'victory-chime.mp3',
+  storyMusic: 'story-under-the-stars.mp3',
   jump1: 'jump-1.wav', jump2: 'jump-2.wav', jump3: 'jump-3.wav',
   bark1: 'nalshou-bark-1.wav', bark2: 'nalshou-bark-2.wav', bark3: 'nalshou-bark-3.wav', bark4: 'nalshou-bark-4.wav',
 }
