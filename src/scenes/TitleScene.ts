@@ -1,48 +1,78 @@
 import Phaser from 'phaser'
 import { audio } from '../game/audio'
 import { controls } from '../game/input'
-import { loadProgress, newProgress, saveProgress } from '../game/save'
+import { LevelId } from '../game/level'
+import { inProgress, loadProgress, newProgress, saveProgress } from '../game/save'
 import { button, label, t } from '../game/text'
 
 export class TitleScene extends Phaser.Scene {
+  /** The level Enter starts: the one in progress, otherwise the next one to play. */
+  private suggested: LevelId = 'tutorial'
+  private leaving = false
+
   constructor() { super('title') }
 
   create() {
     const { width } = this.scale
     audio.stopMusic()
     controls.clear()
-    this.add.image(width / 2, 0, 'bg-sky').setOrigin(0.5, 0)
-    this.add.image(width / 2, -20, 'bg-city').setOrigin(0.5, 0)
-    this.add.tileSprite(0, 304, width, 56, 'tile-rooftop-ledge').setOrigin(0)
+    this.leaving = false
+    this.cameras.main.fadeIn(500, 18, 10, 14)
+    this.add.image(0, 0, 'ev-sky').setOrigin(0, 0)
+    this.add.image(width / 2, -20, 'ev-city').setOrigin(0.5, 0)
+    this.add.tileSprite(0, 304, width, 56, 'tile-rooftop-ledge').setOrigin(0).setTint(0xb8aedc)
+    for (const x of [-258, 258]) {
+      this.add.image(width / 2 + x, 285, 'glow').setScale(1.8).setBlendMode(Phaser.BlendModes.ADD)
+      this.add.image(width / 2 + x, 305, 'lantern-on').setOrigin(0.5, 1)
+    }
     this.add.sprite(width / 2 - 190, 305, 'hiba').setOrigin(0.5, 1).setScale(2).play('hiba-idle')
     this.add.sprite(width / 2 + 190, 305, 'nalshou').setOrigin(0.5, 1).setScale(2).setFlipX(true).play('nalshou-idle')
 
-    label(this, width / 2, 56, t('title'), 38, '#ffe9a8')
-    label(this, width / 2, 92, t('subtitle'), 15)
+    label(this, width / 2, 52, t('title'), 38, '#ffe9a8')
+    label(this, width / 2, 88, t('subtitle'), 13)
 
-    const saved = loadProgress()
-    const canContinue = !!saved && !saved.completed && (saved.checkpoint >= 0 || saved.collected.length > 0)
-    const play = () => { this.scene.start('level'); this.scene.launch('hud') }
-    let confirmed = !canContinue
-    if (canContinue) button(this, width / 2, 150, t('continue'), play)
-    const fresh = button(this, width / 2, canContinue ? 190 : 170, t('newJourney'), () => {
-      if (!confirmed) {
-        confirmed = true
-        ;(fresh.getData('caption') as Phaser.GameObjects.Text).setText(t('confirmNew'))
-        return
-      }
-      saveProgress(newProgress())
-      play()
-    }, 260)
-    if (!this.sys.game.device.input.touch) label(this, width / 2, 340, t('titleHelp'), 10)
+    const tutorial = loadProgress('tutorial'), chapter = loadProgress('damascus')
+    const tutorialDone = !!tutorial?.completed, started = inProgress(chapter)
+    this.suggested = started || tutorialDone ? 'damascus' : 'tutorial'
+
+    const tutorialText = t(tutorialDone ? 'replayTutorial' : inProgress(tutorial) ? 'continueTutorial' : 'startTutorial')
+    const chapterText = t(started ? 'continueChapter' : chapter?.completed ? 'replayChapter' : tutorialDone ? 'startChapter' : 'skipToChapter')
+    // The suggested level is listed first.
+    const order: [LevelId, string][] = [['tutorial', tutorialText], ['damascus', chapterText]]
+    if (this.suggested === 'damascus') order.reverse()
+    order.forEach(([id, text], i) => {
+      const b = button(this, width / 2, 140 + i * 42, text, () => this.play(id), 250)
+      if (i === 0) (b.list[0] as Phaser.GameObjects.Rectangle).setStrokeStyle(3, 0xffe9a8)
+    })
+
+    if (tutorial || chapter) {
+      let confirmed = false
+      const erase = button(this, width / 2, 240, t('newJourney'), () => {
+        if (!confirmed) {
+          confirmed = true
+          ;(erase.getData('caption') as Phaser.GameObjects.Text).setText(t('confirmNew'))
+          return
+        }
+        saveProgress('tutorial', newProgress())
+        saveProgress('damascus', newProgress())
+        this.scene.restart()
+      }, 250)
+    }
+    if (!this.sys.game.device.input.touch) label(this, width / 2, 344, t('titleHelp'), 10)
+  }
+
+  private play(id: LevelId) {
+    if (this.leaving) return
+    this.leaving = true
+    this.cameras.main.fadeOut(350, 18, 10, 14)
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.start('level', { id })
+      this.scene.launch('hud')
+    })
   }
 
   update() {
     // Enter starts or resumes from the keyboard.
-    if (controls.pressed('interact')) {
-      if (!loadProgress() || loadProgress()?.completed) saveProgress(newProgress())
-      this.scene.start('level')
-      this.scene.launch('hud')
-    }
+    if (controls.pressed('interact')) this.play(this.suggested)
   }
 }

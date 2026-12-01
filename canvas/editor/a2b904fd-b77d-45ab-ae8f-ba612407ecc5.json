@@ -168,6 +168,50 @@
     "victory-chime": {
       "x": 8496,
       "y": 1056
+    },
+    "dm-ev-sky": {
+      "x": 6256,
+      "y": 96
+    },
+    "dm-ev-city": {
+      "x": 6256,
+      "y": 576
+    },
+    "dm-ev-souq": {
+      "x": 6256,
+      "y": 1056
+    },
+    "dm-ev-props": {
+      "x": 6256,
+      "y": 1536
+    },
+    "damascus-evening-sky": {
+      "x": 9056,
+      "y": 96
+    },
+    "damascus-evening-city": {
+      "x": 9056,
+      "y": 576
+    },
+    "damascus-evening-courtyard": {
+      "x": 9056,
+      "y": 1056
+    },
+    "damascus-evening-souq": {
+      "x": 9616,
+      "y": 96
+    },
+    "damascus-evening-barrel": {
+      "x": 9616,
+      "y": 576
+    },
+    "damascus-evening-swift": {
+      "x": 9616,
+      "y": 1056
+    },
+    "damascus-evening-glow": {
+      "x": 10176,
+      "y": 96
     }
   },
   "viewport": {

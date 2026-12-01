@@ -19,6 +19,7 @@ class AudioDirector {
   private duck = 1
   private clips: { voice: Voice; left: number; volume: number }[] = []
   private sniffStart: number | null = null
+  private noise?: AudioBuffer
 
   attach(game: Phaser.Game) {
     this.game = game
@@ -77,6 +78,52 @@ class AudioDirector {
       return false
     })
   }
+
+  // ---------- synthesised effects and evening ambience ----------
+
+  /** A burst of filtered noise or a tone, made on the spot so it needs no sound file. */
+  private synth(kind: 'noise' | OscillatorType, frequency: number, seconds: number, volume: number, to = frequency, delay = 0) {
+    const context = (this.game.sound as Phaser.Sound.WebAudioSoundManager).context
+    if (!settings.sound || !context || context.state !== 'running') return
+    const at = context.currentTime + delay
+    const gain = context.createGain()
+    gain.gain.setValueAtTime(0.0001, at)
+    gain.gain.exponentialRampToValueAtTime(volume, at + Math.min(0.03, seconds / 4))
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + seconds)
+    gain.connect(context.destination)
+    if (kind === 'noise') {
+      if (!this.noise) {
+        this.noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate)
+        const data = this.noise.getChannelData(0)
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+      }
+      const source = context.createBufferSource(), filter = context.createBiquadFilter()
+      source.buffer = this.noise
+      filter.type = 'bandpass'
+      filter.frequency.setValueAtTime(frequency, at)
+      filter.frequency.exponentialRampToValueAtTime(to, at + seconds)
+      source.connect(filter).connect(gain)
+      source.start(at)
+      source.stop(at + seconds)
+    } else {
+      const source = context.createOscillator()
+      source.type = kind
+      source.frequency.setValueAtTime(frequency, at)
+      source.frequency.exponentialRampToValueAtTime(to, at + seconds)
+      source.connect(gain)
+      source.start(at)
+      source.stop(at + seconds)
+    }
+  }
+
+  land(volume = 0.12) { this.synth('noise', 320, 0.12, volume, 140) }
+  splash() { this.synth('noise', 1400, 0.55, 0.3, 280) }
+  crack() { this.synth('square', 180, 0.09, 0.08, 70); this.synth('noise', 900, 0.2, 0.18, 300, 0.05) }
+  rumble(volume: number) { this.synth('noise', 120, 0.5, volume, 90) }
+  chirp(volume: number) { this.synth('sine', 2900, 0.09, volume, 2500); this.synth('sine', 3100, 0.09, volume, 2600, 0.14) }
+  thump() { this.synth('triangle', 150, 0.22, 0.3, 55) }
+  cricket(volume: number) { for (let i = 0; i < 4; i++) this.synth('sine', 4300, 0.035, volume, 4200, i * 0.055) }
+  water(volume: number) { this.synth('noise', 600 + Math.random() * 500, 0.9, volume, 400) }
 
   /** Skips quiet lead-in so a short excerpt starts on the actual sniffing. */
   private firstSound(key: string): number {

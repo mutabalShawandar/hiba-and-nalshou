@@ -29,8 +29,12 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   hanging: Phaser.Geom.Rectangle | null = null
   climbing = false
   pushing = false
+  /** Seconds of lost control after a knock from a swift. */
+  stunned = 0
   /** Seconds during which a one-off animation (bark, sniff, dig, focus) holds the actor still. */
   busy = 0
+  /** While carried along the leader's trail: whether it is on the ground. Null when driven by physics. */
+  private carried: boolean | null = null
   private coyote = 0
   private buffer = 0
   private runTime = 0
@@ -49,7 +53,40 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   }
 
   get stats() { return STATS[this.who] }
-  get grounded() { return this.body.blocked.down || this.body.touching.down }
+  get grounded() { return this.carried ?? (this.body.blocked.down || this.body.touching.down) }
+
+  /** Hands the actor to the follower (no physics), or gives it back to the player. */
+  carry(on: boolean) {
+    if (!on && this.carried === null) return
+    const wasLow = this.low
+    this.place(this.x, this.y)
+    if (wasLow) this.shape(true)
+    if (!on) return
+    this.carried = true
+    this.body.enable = false
+    this.pushing = false
+  }
+
+  face(direction: 1 | -1) {
+    this.facing = direction
+    this.setFlipX(direction < 0)
+  }
+
+  /** Chooses the carried actor's shape and animation. */
+  pose(ground: boolean, low: boolean, speed: number, dy: number, still: number) {
+    this.carried = ground
+    if (low !== this.low) this.shape(low)
+    let name: string
+    if (!ground) name = dy < 0 ? 'jump' : 'fall'
+    else if (low) name = this.who === 'hiba' ? 'crouch' : 'crawl'
+    else if (speed) name = 'run'
+    // Nalshou sits down when there is a moment to rest.
+    else name = this.who === 'nalshou' && still > 1.6 ? 'sit' : 'idle'
+    this.play(`${this.who}-${name}`, true)
+    // Legs keep time with the ground covered.
+    this.anims.timeScale = name === 'run' ? Phaser.Math.Clamp(speed / this.stats.run, 0.55, 1.3) : 1
+  }
+
 
   private shape(low: boolean) {
     const s = this.stats, height = low ? s.lowHeight : s.height
@@ -65,9 +102,12 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   }
 
   place(x: number, y: number) {
+    this.carried = null
+    this.anims.timeScale = 1
     this.hanging = null
     this.climbing = false
-    this.busy = 0
+    this.busy = this.stunned = 0
+    this.body.setGravityY(0)
     this.scene.tweens.killTweensOf(this)
     this.body.setAllowGravity(true)
     this.body.enable = true
@@ -91,6 +131,11 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.coyote = ground ? COYOTE : this.coyote - dt
     this.buffer = intent.jump ? BUFFER : this.buffer - dt
 
+    if (this.stunned > 0) {
+      this.stunned -= dt
+      return
+    }
+
     if (this.busy > 0) {
       this.busy -= dt
       this.body.setVelocityX(0)
@@ -106,8 +151,11 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.runTime = intent.move && !this.low ? this.runTime + (ground ? dt : 0) : 0
     const top = this.low ? s.low : this.runTime > 0.45 ? s.sprint : s.run
     const target = intent.move * top
-    const step = (ground ? s.accel : s.accel * 0.8) * dt
     const vx = this.body.velocity.x
+    // Turning round is snappier than setting off, so changes of direction feel immediate.
+    const turning = intent.move !== 0 && vx * intent.move < 0
+    const stopping = intent.move === 0 && ground
+    const step = (ground ? s.accel : s.accel * 0.8) * (turning ? 1.8 : stopping ? 2.2 : 1) * dt
     this.body.setVelocityX(Math.abs(target - vx) <= step ? target : vx + Math.sign(target - vx) * step)
 
     if (this.buffer > 0 && this.coyote > 0 && !this.low) {
@@ -120,6 +168,9 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
       this.body.setVelocityY(this.body.velocity.y * 0.5)
       this.cut = true
     }
+    // A little float at the top of a held jump gives time to aim the landing.
+    const apex = !ground && intent.jumpHeld && Math.abs(this.body.velocity.y) < 70
+    this.body.setGravityY(apex ? -GRAVITY * 0.3 : 0)
 
     if (this.who === 'hiba' && !ground && intent.move && this.body.velocity.y > -60 && this.grabWait <= 0) {
       this.tryGrab(intent.move)
@@ -137,6 +188,7 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     })
     if (!ledge) return
     this.hanging = ledge
+    b.setGravityY(0)
     this.hangTime = 0
     this.facing = dir
     this.setFlipX(dir < 0)
