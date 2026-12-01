@@ -607,6 +607,172 @@
       },
       "title": "Victory chime (all achievements)",
       "description": "Shared success sound: puzzle solved, collectible, checkpoint, level complete and any achievement. Supplied by the project owner; see CREDITS.md."
+    },
+    {
+      "id": "dm-ev-sky",
+      "type": "image",
+      "title": "Evening: background sky",
+      "description": "Not generated: image generation was unavailable. Optional prompt for replacing the script-made evening art; the game does not use this node.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, no anti-aliasing, no blur. Wide 16:9 background layer: the sky over Damascus at deep dusk turning into night, rich indigo and violet at the top fading to a warm coral and amber glow at the bottom, small stars, a thin crescent moon in the upper left, a few soft long clouds. Opaque sky only, fills the whole image: no buildings, no mountains, no characters, no text.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "style-pixel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm-ev-city",
+      "type": "image",
+      "title": "Evening: background old city",
+      "description": "Not generated: image generation was unavailable. Optional prompt for replacing the script-made evening art; the game does not use this node.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, no anti-aliasing, no blur. Wide 16:9 parallax background layer matching the composition style of the reference: a distant skyline of old Damascus at night, dark blue and violet flat-roofed stone houses with many tiny warm lit windows, domes, slender minarets with small green lights, cypress silhouettes, and behind them a mountain sprinkled with tiny lights. The city occupies the lower 60 percent and reaches the bottom edge. Everything above the skyline is one perfectly flat solid magenta #FF00FF. No characters, no text. Never use magenta or pink on the subjects.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "style-pixel"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-bg-city"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm-ev-souq",
+      "type": "image",
+      "title": "Evening: background lantern lane",
+      "description": "Not generated: image generation was unavailable. Optional prompt for replacing the script-made evening art; the game does not use this node.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, no anti-aliasing, no blur. Wide 16:9 parallax background layer: a night market lane of old Damascus seen straight from the side, a continuous row of striped cream and dark stone arches and shuttered wooden shop fronts, warm glowing hanging lamps, strings of small lanterns, hanging carpets and brass pots, spice sacks, deep blue shadows with amber light pools. It occupies the lower 60 percent and reaches the bottom edge. Everything above the roofline is one perfectly flat solid magenta #FF00FF. No characters, no text. Never use magenta or pink on the subjects.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "style-pixel"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-bg-courtyard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm-ev-props",
+      "type": "image",
+      "title": "Evening: hazards and platforms",
+      "description": "Not generated: image generation was unavailable. Optional prompt for replacing the script-made evening art; the game does not use this node.",
+      "data": {
+        "prompt": "Modern detailed 16-bit pixel art for a 2D side-view platformer, chunky crisp square pixels, dark 1-pixel outline, no anti-aliasing, no blur. A sprite sheet laid out as an exact grid of 4 columns and 2 rows of equal cells, one item centred in each cell with wide magenta margins so nothing touches or crosses a cell edge. Eight separate game objects from old Damascus, strict side view, each complete and isolated. Row 1: a round wooden barrel seen exactly from its circular end with iron hoops, so it looks like a rolling wheel; a flat wide wooden lift platform made of thick planks with brass corner fittings, seen from the side, very wide and thin, no ropes; a flat wide low wooden river raft of lashed logs, seen from the side, very wide and thin; a flat wide cracked and splintered old wooden plank, very wide and thin. Row 2: a swift bird flying with wings raised, facing left; the same swift bird flying with wings lowered, facing left; a large ornate glowing brass and coloured glass hanging lamp with chain; a tall pointed stone city gateway arch with striped cream and dark stonework, open in the middle. The whole background is one perfectly flat solid magenta #FF00FF with no gradient, no floor, no shadows, no grid lines, no text and no labels. Never use magenta or pink on the subjects.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "16:9",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "style-pixel"
+          },
+          {
+            "type": "node",
+            "nodeId": "dm-props"
+          }
+        ]
+      }
+    },
+    {
+      "id": "damascus-evening-sky",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-sky",
+        "mediaType": "image"
+      },
+      "title": "Evening: night sky",
+      "description": "Production: drawn by script; fades in over the day sky in chapter 1."
+    },
+    {
+      "id": "damascus-evening-city",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-city",
+        "mediaType": "image"
+      },
+      "title": "Evening: night city",
+      "description": "Production: night recolour of the day layer with lit windows."
+    },
+    {
+      "id": "damascus-evening-courtyard",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-courtyard",
+        "mediaType": "image"
+      },
+      "title": "Evening: night courtyard",
+      "description": "Production: night recolour of the courtyard arcade."
+    },
+    {
+      "id": "damascus-evening-souq",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-souq",
+        "mediaType": "image"
+      },
+      "title": "Evening: night souq",
+      "description": "Production: night recolour of the souq."
+    },
+    {
+      "id": "damascus-evening-barrel",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-barrel",
+        "mediaType": "image"
+      },
+      "title": "Evening: rolling barrel",
+      "description": "Production: barrel hazard."
+    },
+    {
+      "id": "damascus-evening-swift",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-swift",
+        "mediaType": "image"
+      },
+      "title": "Evening: swift",
+      "description": "Production: two-frame swift hazard."
+    },
+    {
+      "id": "damascus-evening-glow",
+      "type": "asset",
+      "data": {
+        "assetId": "damascus-evening-glow",
+        "mediaType": "image"
+      },
+      "title": "Evening: lamp glow",
+      "description": "Production: additive light around lamps."
     }
   ],
   "edges": [],

@@ -1,6 +1,6 @@
 # Hiba & Nalshou — Game Design Document
 
-Version 0.6, 1 December 2026: Phaser with Capacitor chosen; playable Damascus prototype
+Version 0.7, 1 December 2026: the first level is now the tutorial; chapter 1 is a new, harder Damascus evening
 
 **How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
 
@@ -64,7 +64,7 @@ A Golden Retriever. Proposed personality: loyal, food-motivated, brave about eve
 
 ### Together (proposed)
 
-- The player controls one character and swaps at any time; the other follows and waits safely when told to.
+- The player controls one character and swaps at any time; the other follows and waits safely when told to. Following retraces the leader's own path a short step behind, jumping where the leader jumped; it never skips an unsolved puzzle. A swap asked for in mid-air happens on landing.
 - **Boost:** Nalshou stands against a wall as a step, or Hiba throws a ball to send Nalshou across to a switch.
 - **Leash anchor:** one holds while the other swings or climbs down.
 - Puzzles in the joined chapters need both ability sets.
@@ -85,7 +85,7 @@ A Golden Retriever. Proposed personality: loyal, food-motivated, brave about eve
 
 | # | Chapter | Played as | Setting and obstacles | New idea | Mini game |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Damascus | Together | Old city rooftops, courtyards, covered souq | Movement, swapping | **Mosaic:** assemble an inlaid wooden keepsake box |
+| 1 | Damascus | Together | Old city rooftops, courtyards, covered souq | Movement, swapping | **Mosaic:** assemble an inlaid wooden keepsake box (4 x 4; the tutorial has a 3 x 3 practice) |
 | 2 | Germany (Hamburg) | Together, then Hiba | Grey rail station, wet rooftops, freight yard | Boost and leash anchor | **Lost property:** match tags and clues to trace the crate |
 | 3 | Istanbul | Hiba | Ferries, market awnings, tram roofs | Leash swing | **Tea tray:** balance glasses on a rocking ferry |
 | 4 | Alexandria | Nalshou | Harbour, fish market, library gardens | Sprint, bark | **Scent trail:** pick the right smell among decoys |
@@ -223,7 +223,7 @@ Files are in `assets/damascus/`; frame ranges, sizes and scroll factors are in `
 | `assets/audio/jump-1.wav` to `-3.wav` | Three short jump sounds, mono; play one at random | Jumping | Made: AI-generated with Stability AI's Stable Audio; original kept in `assets/audio/source/` |
 | `assets/audio/dog-sniff.mp3` | Dog sniffing, 9.1 s stereo; play a short part or trim | Nalshou's sniff ability | Added, not trimmed; see `CREDITS.md` |
 | `assets/audio/victory-chime.mp3` | One shared success chime, 10.1 s stereo | Puzzle solved, collectible, checkpoint, level solved, any achievement | Added; see `CREDITS.md` |
-| Rolling goods and water surface | Moving hazards | Level hazards | Not made |
+| `evening/` | Night layers, barrel, swift, lamp glow | Chapter 1 scenery and hazards | Made by script; water is drawn in code |
 | Story scenes, map and title art | Opening, travel map, title screen | Presentation | Not made |
 
 ![Assembled test screen](../../assets/damascus/previews/scene.png)
@@ -262,7 +262,7 @@ Minimal HUD: active character portrait, collectible count and a context prompt, 
 
 ### Stack (established)
 
-Phaser 4, TypeScript and Vite, packaged as an Android app with Capacitor 8. The game previews in a browser during development and builds as an APK for device testing; an AAB is needed for Google Play. Level layout is currently data in `src/game/level.ts`; the Tiled map editor remains an option for later chapters.
+Phaser 4, TypeScript and Vite, packaged as an Android app with Capacitor 8. The game previews in a browser during development and builds as an APK for device testing; an AAB is needed for Google Play. Both level layouts are data in `src/game/level.ts`; the Tiled map editor remains an option for later chapters.
 
 | Task | Command |
 | --- | --- |
@@ -296,29 +296,45 @@ Project scripts call tools through `node` because the `&` in the folder name bre
 - Privacy policy, data safety form and content rating.
 - An audience that includes children brings Google Play's Families requirements, which also limit ads and tracking.
 
-## 10. Chapter 1 prototype
+## 10. Damascus: tutorial and chapter 1
 
-### What is playable
+The title screen offers both. The tutorial is suggested until it is finished and can be skipped. Each has its own save.
 
-| Part | Contents |
+### Tutorial: A Morning in the Courtyard
+
+The first prototype level, marked "Tutorial" on screen: courtyard, rooftops, pigeon crossing and souq, teaching jumping, swapping, crawling, pushing, barking, sniffing, digging and Focus. It ends with a 3 x 3 practice mosaic and points to chapter 1. The keepsake box is awarded in chapter 1, not here.
+
+### Chapter 1: The Last Evening
+
+Hiba and Nalshou cross the old city to collect Umm Karim's box on their last evening. Daylight fades to night along the way. The story text is a proposal.
+
+| Section | Challenge |
 | --- | --- |
-| Courtyard | Umm Karim's greeting, movement and jumping, first postcard |
-| Rooftops | Gaps; Nalshou crawls to a floor latch that opens a gate; Hiba pushes a crate so Nalshou can climb a wall |
-| Pigeon crossing | Nalshou barks to clear a blocked awning, then sniffs and digs up a paw tag |
-| Souq | High awning route for Nalshou; Hiba's Focus reveals a hidden ledge and postcard |
-| Ending | Both reach Umm Karim, mend the box lid in a 3 x 3 mosaic puzzle, and receive the keepsake |
+| Roofs and loose planks | Wider gaps, a higher roof, planks that fall shortly after being stepped on |
+| Cooper's lane | Rolling barrels; awnings give shelter |
+| Barada river | Two moving rafts over water |
+| Water gate | Co-operation: one stands on a plate to hold the gate, the other reaches a second plate to latch it |
+| Night souq | Crate to a high roof, a buried tag, then pigeons and Focus ledges over a gap |
+| Rooftop climb | Lift, diving swifts (a bark scatters them; Nalshou ducks under most), crumbling plank, moving platform |
+| North gate | A last barrel run and a 4 x 4 mosaic |
 
-Also in place: swapping, a following partner that can be told to wait, ledge grab, six lanterns as checkpoints, six collectibles, automatic saving, touch and keyboard controls, pause menu with music, sound and button size settings.
+Nine lanterns are checkpoints, and passing one in mid-jump counts. There are three postcard pieces and three paw tags. Mistakes only return the pair to the last lantern; the partner is never hit by hazards.
 
-### Not yet in the prototype
+### Presentation
 
-Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, map and album screens, story scenes, replaying mini games, rolling goods and water hazards, and an app icon. Boost and leash anchor belong to chapter 2.
+Camera look-ahead and easing, snappier turning, a short float at the top of a held jump, dust and landing sounds, fades between screens, title cards, typed dialogue, lamp glow, petals turning into fireflies, animated water, and synthesised crickets, water, barrels, swifts and impacts.
+
+Evening art is in `assets/damascus/evening/`, made by `tools/build-evening.mjs` from the daytime layers plus drawn sprites, because image generation was unavailable. Chapter 1 still uses the tutorial's music loop.
+
+### Not yet made
+
+Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, map and album screens, story scenes, replaying mini games, its own chapter 1 music, and an app icon. Boost and leash anchor belong to chapter 2.
 
 ### Verification on 1 December 2026
 
-- An automated run completed the chapter in the browser using the game's input actions, including every puzzle and all six collectibles.
-- The debug app installed and ran on an Android emulator: title, level, holding a touch button and the back gesture worked.
-- Not verified: a physical phone, frame rate, multi-finger touch, sound by ear, and play by a person.
+- An automated run completed the tutorial in the browser with all six collectibles.
+- Automated runs completed chapter 1 with all six collectibles: one run reached the last barrel lane, and after a checkpoint fix a run resumed on the final roofs finished the chapter. The automated player sometimes fell and retried.
+- Not verified: a new Android build, a physical phone, frame rate, multi-finger touch, sound by ear, and difficulty with a human player.
 
 ## 11. Scope and milestones
 
@@ -326,7 +342,7 @@ Moving and resizing individual buttons, vibration, text size, gamepad, Arabic, m
 | --- | --- | --- |
 | 1. Greybox prototype | Both characters, touch controls, swapping, one test level, installable test build | Moving each character on a real phone is fun without art |
 | 2. Art test | Pixel art chosen; test it on the Germany scene | Germany reads clearly |
-| 3. Vertical slice | Full Damascus chapter with art, sound and mosaic mini game | Playtesters finish it unaided |
+| 3. Vertical slice | Tutorial and full Damascus chapter with art, sound and mosaic mini game | Playtesters finish it unaided |
 | 4. Separation arc | Chapters 2–4 | Both solo play styles hold up |
 | 5. Full game | Chapters 5–11 | Playable from Damascus to Malta |
 | 6. Polish and release | Languages, accessibility, device testing, store listing, closed test on Google Play | Published on Google Play |

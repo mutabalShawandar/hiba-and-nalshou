@@ -1,8 +1,6 @@
 {
   "title": "Hiba & Nalshou",
-  "subtitle": "Chapter 1: Damascus",
-  "continue": "Continue",
-  "newJourney": "New journey",
+  "newJourney": "Erase progress",
   "confirmNew": "Tap again to erase progress",
   "titleHelp": "Keys: arrows or A D, Space jump, J ability, K interact, Tab swap, Esc pause",
   "paused": "Paused",
@@ -23,15 +21,15 @@
   "following": "{name} follows",
   "onlyHiba": "Only Hiba can pick up postcards.",
   "onlyNalshou": "Only Nalshou can pick up paw tags.",
-  "gateOpen": "Click! The gate is open.",
+  "gateOpen": "Click! The gate stays open.",
   "pigeonsGone": "The pigeons fly off. The awning is clear!",
   "dugUp": "Nalshou dug up a paw tag!",
   "nothingScent": "No new scent nearby.",
   "checkpoint": "Lantern lit",
   "needPartner": "Wait for each other. Bring {name} to Umm Karim.",
   "intro": [
-    "Good morning, Hiba! Good morning, Nalshou! The bakery road is blocked today.",
-    "Take the rooftops and meet me beyond the souq. I have something for your journey."
+    "Welcome, Hiba! Welcome, Nalshou! This morning is for practice.",
+    "Learn your way over the rooftops and meet me beyond the souq."
   ],
   "hintJump": "Press Jump to climb the steps. Hold it longer to jump higher.",
   "hintSwap": "Tap the portrait to swap. Hold it to make your friend wait or follow.",
@@ -39,20 +37,63 @@
   "hintCrate": "Too high for Nalshou. As Hiba, push the crate to the wall, then jump from it.",
   "hintPigeons": "Pigeons are crowding the awning. As Nalshou, press Bark.",
   "hintDig": "Something is buried. As Nalshou, sniff with Ability, then dig with the hand button.",
-  "hintSouq": ["The souq! The high awnings hide a prize for quick paws.", "And clever eyes find what others miss, Hiba. Look closely."],
+  "hintSouq": [
+    "The souq! The high awnings hide a prize for quick paws.",
+    "And clever eyes find what others miss, Hiba. Look closely."
+  ],
   "hintFocus": "Something is hidden here. As Hiba, press Focus.",
   "ending": [
-    "You made it! This box was my grandmother's. Its lid came loose.",
-    "Help me put the pattern back together, and it is yours."
+    "Wonderful! You two are ready for anything.",
+    "One last bit of practice: put this little pattern back together."
   ],
   "mosaicTitle": "Mend the keepsake box",
   "mosaicHelp": "Tap two pieces to swap them.",
   "mosaicDone": "Beautiful! The box is yours.",
   "skip": "Skip",
-  "complete": "Damascus complete!",
+  "complete": "Chapter 1 complete!",
   "keepsake": "Keepsake: Umm Karim's wooden box",
   "postcards": "Postcard pieces",
   "tags": "Paw tags",
   "playAgain": "Play again",
-  "toTitle": "Title"
+  "toTitle": "Title",
+  "subtitle": "A girl, her dog, and the long way home",
+  "tutorialTag": "TUTORIAL",
+  "tutorialTitle": "Tutorial: A Morning in the Courtyard",
+  "tutorialSub": "Practice the moves. The journey starts after this.",
+  "damascusTitle": "Chapter 1: The Last Evening",
+  "damascusSub": "Damascus, as the lamps come on",
+  "startTutorial": "Start tutorial",
+  "continueTutorial": "Continue tutorial",
+  "replayTutorial": "Replay tutorial (done)",
+  "startChapter": "Play Chapter 1",
+  "skipToChapter": "Skip to Chapter 1",
+  "continueChapter": "Continue Chapter 1",
+  "replayChapter": "Replay Chapter 1 (done)",
+  "gateHeld": "The plate holds the gate. Find a second plate beyond it.",
+  "slipped": "Careful! Back to the lantern.",
+  "splashed": "Splash! Back to the lantern.",
+  "bumped": "Bonk! Jump over the barrels.",
+  "mosaicPractice": "Practice: mend the pattern",
+  "tutorialDone": "Tutorial complete!",
+  "tutorialLearned": "You can jump, swap, crawl, push, bark, sniff, dig and focus.",
+  "tutorialNext": "Next, Chapter 1: harder jumps, moving platforms, rolling barrels, and no hand-holding.",
+  "dmIntro": [
+    "Your last evening in Damascus, my dears. Come to the north gate before you go.",
+    "My grandmother’s box is waiting there for you. Mind the old roofs!"
+  ],
+  "dmPlanks": "Loose planks! They give way a moment after you step on them. Keep moving.",
+  "dmBarrels": "Barrels from the cooper’s yard! Jump over them, or climb onto an awning.",
+  "dmRiver": "The Barada is high tonight. Wait for each raft to come close, then jump.",
+  "dmHalfway": [
+    "Halfway, and the lamps are lit! The water gate is stiff these days.",
+    "It takes two friends to pass it."
+  ],
+  "dmGate": "One of you stands on the first plate and the other goes through to the second. Tap the portrait to swap.",
+  "dmCrate": "A high roof. One of you can push, the other will need a step.",
+  "dmDark": "The lane has fallen away. Barking and Focus, from here, will show the way across.",
+  "dmSwifts": "Ride the lift up. The swifts are diving for home: Nalshou ducks under most, and a bark scatters them.",
+  "dmEnding": [
+    "There you are, under the stars! I saved this box for you.",
+    "Its lid came apart. Put the pattern back, and take a piece of home with you."
+  ]
 }

@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import { audio } from '../game/audio'
 import { Action, controls } from '../game/input'
-import { level } from '../game/level'
+import { LevelId } from '../game/level'
 import { saveSettings, settings } from '../game/save'
 import { button, label, t } from '../game/text'
 import type { LevelScene } from './LevelScene'
@@ -18,6 +18,9 @@ export class HudScene extends Phaser.Scene {
   private speech: { speaker: string; lines: string[]; index: number; age: number; done?: () => void } | null = null
   private menu?: Phaser.GameObjects.Container
   private resumeFrames = 0
+  private body?: Phaser.GameObjects.Text
+  private tag!: Phaser.GameObjects.Text
+  private card?: Phaser.GameObjects.Container
   /** Stops the press that opened the menu from closing it in the same frame. */
   private menuIsNew = false
 
@@ -40,6 +43,8 @@ export class HudScene extends Phaser.Scene {
     pad('ability', 'bark'); pad('interact', 'interact'); pad('swap', 'portrait-nalshou'); pad('pause', 'pause')
     this.counter = label(this, 0, 14, '', 12)
     this.message = label(this, 0, 44, '', 12).setAlpha(0)
+    this.tag = label(this, 0, 28, '', 9, '#8ff5ff')
+    this.card = undefined
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       // Register the tap itself, so one shorter than a frame is not lost.
       const pad = !this.speech && !this.menu && this.pads.find(p => this.touches(p, pointer))
@@ -65,6 +70,7 @@ export class HudScene extends Phaser.Scene {
     at('pause', w - 30 * k, 28 * k, 0.75)
     this.counter.setX(w / 2)
     this.message.setX(w / 2)
+    this.tag.setX(w / 2)
     if (this.speech) this.drawSpeech()
     if (this.menu) { this.closePause(); this.openPause() }
   }
@@ -93,12 +99,14 @@ export class HudScene extends Phaser.Scene {
     controls.set('touch', held)
 
     const got = (ids: { id: string }[]) => ids.filter(i => level_.progress.collected.includes(i.id)).length
-    this.counter.setText(`${t('postcards')} ${got(level.postcards)}/3   ${t('tags')} ${got(level.tags)}/3`)
+    this.counter.setText(`${t('postcards')} ${got(level_.def.postcards)}/${level_.def.postcards.length}   ${t('tags')} ${got(level_.def.tags)}/${level_.def.tags.length}`)
+    this.tag.setText(level_.def.id === 'tutorial' ? t('tutorialTag') : '')
     this.messageTime -= delta / 1000
     this.message.setAlpha(Phaser.Math.Clamp(this.messageTime * 2, 0, 1))
 
     if (this.speech) {
       this.speech.age += delta / 1000
+      this.type()
       if (controls.pressed('jump') || controls.pressed('interact')) this.advance()
     } else if (this.menu && !this.menuIsNew) {
       if (controls.pressed('pause')) this.closePause()
@@ -112,6 +120,18 @@ export class HudScene extends Phaser.Scene {
     return visible && Phaser.Math.Distance.Between(pointer.x, pointer.y, x, y) < 36 * scaleX
   }
 
+  /** The name card shown as a level begins. */
+  title(id: LevelId) {
+    this.card?.destroy()
+    const w = this.scale.width
+    const band = this.add.rectangle(0, 0, w, 66, 0x1f120c, 0.82)
+    const name = label(this, 0, -11, t(id === 'tutorial' ? 'tutorialTitle' : 'damascusTitle'), 22, '#ffe9a8')
+    const sub = label(this, 0, 17, t(id === 'tutorial' ? 'tutorialSub' : 'damascusSub'), 11)
+    const card = this.add.container(w / 2, 188, [band, name, sub]).setAlpha(0)
+    this.card = card
+    this.tweens.add({ targets: card, alpha: 1, duration: 450, hold: 1700, yoyo: true, onComplete: () => card.destroy() })
+  }
+
   toast(text: string) {
     this.message.setText(text)
     this.messageTime = 2.6
@@ -120,6 +140,9 @@ export class HudScene extends Phaser.Scene {
   dialogue(speaker: string, text: string[], done?: () => void) {
     this.speech = { speaker, lines: text, index: 0, age: 0, done }
     this.drawSpeech()
+    const box = this.box!
+    box.setAlpha(0).setY(96)
+    this.tweens.add({ targets: box, alpha: 1, y: 108, duration: 220, ease: 'Cubic.easeOut' })
   }
 
   private drawSpeech() {
@@ -131,11 +154,28 @@ export class HudScene extends Phaser.Scene {
     const body = label(this, 0, s.speaker ? 2 : -6, s.lines[s.index], 13).setWordWrapWidth(w - 28)
     const next = label(this, w / 2 - 10, 30, t('next'), 9, '#c9a87a').setOrigin(1, 0.5)
     this.box = this.add.container(this.scale.width / 2, 108, [panel, name, body, next])
+    this.body = body
+    this.type()
+  }
+
+  /** Reveals the current line. Hidden characters keep their space so the text never reflows. */
+  private type() {
+    const s = this.speech!
+    const full = s.lines[s.index], shown = Math.floor(s.age * 55)
+    const wrapped = this.body!.getWrappedText(full)
+    if (shown >= full.length) return void this.body!.setText(full).setAlpha(1)
+    let left = shown
+    this.body!.setText(wrapped.map(line => {
+      const part = line.slice(0, Math.max(0, left))
+      left -= line.length + 1
+      return part.padEnd(line.length, '\u00a0')
+    }))
   }
 
   private advance() {
     const s = this.speech
     if (!s || s.age < 0.35) return
+    if (s.age * 55 < s.lines[s.index].length) { s.age = s.lines[s.index].length / 55; return this.type() }
     s.index++
     s.age = 0
     if (s.index < s.lines.length) return this.drawSpeech()

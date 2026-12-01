@@ -217,6 +217,41 @@
       "name": "Victory chime (all achievements)",
       "path": "assets/audio/victory-chime.mp3",
       "description": "Shared success sound: puzzle solved, collectible, checkpoint, level complete and any achievement. Supplied by the project owner; see CREDITS.md."
+    },
+    "damascus-evening-sky": {
+      "name": "Evening: night sky",
+      "path": "assets/damascus/evening/sky.png",
+      "description": "Production: drawn by script; fades in over the day sky in chapter 1."
+    },
+    "damascus-evening-city": {
+      "name": "Evening: night city",
+      "path": "assets/damascus/evening/city.png",
+      "description": "Production: night recolour of the day layer with lit windows."
+    },
+    "damascus-evening-courtyard": {
+      "name": "Evening: night courtyard",
+      "path": "assets/damascus/evening/courtyard.png",
+      "description": "Production: night recolour of the courtyard arcade."
+    },
+    "damascus-evening-souq": {
+      "name": "Evening: night souq",
+      "path": "assets/damascus/evening/souq.png",
+      "description": "Production: night recolour of the souq."
+    },
+    "damascus-evening-barrel": {
+      "name": "Evening: rolling barrel",
+      "path": "assets/damascus/evening/barrel.png",
+      "description": "Production: barrel hazard."
+    },
+    "damascus-evening-swift": {
+      "name": "Evening: swift",
+      "path": "assets/damascus/evening/swift.png",
+      "description": "Production: two-frame swift hazard."
+    },
+    "damascus-evening-glow": {
+      "name": "Evening: lamp glow",
+      "path": "assets/damascus/evening/glow.png",
+      "description": "Production: additive light around lamps."
     }
   }
 }
