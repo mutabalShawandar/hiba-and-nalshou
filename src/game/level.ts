@@ -2,11 +2,11 @@
 export const TILE = 32
 export const GROUND = 9
 
-export type LevelId = 'tutorial' | 'damascus'
+export type LevelId = 'tutorial' | 'damascus' | 'petra'
 type Key = keyof typeof import('../i18n/en.json')
 
 export interface Block { x: number; y: number; w: number; h?: number; top: string; fill: string }
-export interface Ledge { x: number; y: number; w: number; look: 'awning' | 'wood-planks' }
+export interface Ledge { x: number; y: number; w: number; look: 'awning' | 'wood-planks' | 'sand-planks' }
 /** A platform that slides between its position and position + (dx, dy) once per period (seconds). */
 export interface Mover { x: number; y: number; w: number; dx: number; dy: number; period: number; phase: number }
 /** `latch` opens it for good. With `hold`, it is also open while someone stands on that plate. */
@@ -35,6 +35,10 @@ export interface LevelDef {
   swoops: Swoop[]
   gates: Gate[]
   /** While the leader is inside, the follower stays put. */
+  /** Walls too tall to jump. Hiba and Nalshou stand at the paw mark `x` for a leg up; once on top at `haul`, Hiba pulls Nalshou up by rope. `top` is the wall's top row, `wall` its left face (a tile column). */
+  /** A reckless night taxi: it starts when the leader passes `trigger`, appears at tile `from`, and Hiba trips near tile `trip`. */
+  taxi?: { trigger: number; trip: number; from: number }
+  boosts?: { x: number; haul: number; wall: number; top: number }[]
   tunnels: { from: number; to: number }[]
   crates: Crate[]
   flocks: Flock[]
@@ -53,6 +57,14 @@ export interface LevelDef {
   intro: Key
   ending: Key
   mosaic: 3 | 4
+  /** Who waits at the end (a name key) and the tint of their sprite. */
+  guide: Key
+  /** Teta's note, read the first time each pickup is found. */
+  notes?: Record<string, Key>
+  /** Sprite key of the friend who waits; defaults to Umm Karim. */
+  guideSprite?: string
+  /** Sandstone look: tints terrain and swaps the backdrop. */
+  desert?: boolean
 }
 
 const roof = (x: number, w: number, y = GROUND, h?: number): Block =>
@@ -116,6 +128,7 @@ const tutorial: LevelDef = {
   intro: 'intro',
   ending: 'ending',
   mosaic: 3,
+  guide: 'karim',
 }
 
 const damascus: LevelDef = {
@@ -198,6 +211,83 @@ const damascus: LevelDef = {
   intro: 'dmIntro',
   ending: 'dmEnding',
   mosaic: 4,
+  guide: 'karim',
 }
 
-export const LEVELS: Record<LevelId, LevelDef> = { tutorial, damascus }
+const sand = (x: number, w: number, y = GROUND, h?: number): Block =>
+  ({ x, y, w, h, top: 'sand-top', fill: 'sand-fill' })
+
+const petra: LevelDef = {
+  id: 'petra',
+  width: 284,
+  start: 4,
+  desert: true,
+  nightfall: { from: 150, to: 236 },
+  blocks: [
+    // The road in, then the first steps of the Siq.
+    sand(0, 20), sand(23, 5, 8), sand(31, 5, 7), sand(39, 6, 8),
+    // Ground beyond the crumbling steps, then the boulder lane.
+    sand(48, 22), sand(59, 3, 5), sand(84, 30),
+    // The crate wall and its high ledge.
+    sand(116, 34), sand(150, 10, 6),
+    // Two rope lifts and the rock between them.
+    sand(171, 3, 6), sand(187, 12, 6), sand(202, 6, 8),
+    // The last stretch to the Treasury.
+    sand(211, 70), sand(226, 3, 5),
+  ],
+  ledges: [
+    { x: 95, y: 7, w: 3, look: 'sand-planks' },
+    { x: 105, y: 7, w: 3, look: 'sand-planks' },
+  ],
+  hiddenLedges: [],
+  movers: [
+    { x: 161, y: 5.75, w: 3, dx: 5, dy: 0, period: 6, phase: 0 },
+    { x: 176, y: 5.75, w: 3, dx: 6, dy: 0, period: 5.5, phase: 0.5 },
+  ],
+  crumblers: [{ x: 72.5, y: 9, w: 2 }, { x: 77, y: 9, w: 2 }, { x: 81.5, y: 9, w: 2 }],
+  water: [],
+  rollers: [{ from: 112, to: 88, speed: 105, every: 3 }, { from: 281, to: 262, speed: 110, every: 3 }],
+  taxi: { trigger: 238, trip: 256, from: 230.5 },
+  boosts: [{ x: 56.5, haul: 60.5, wall: 59, top: 5 }, { x: 223.5, haul: 227.5, wall: 226, top: 5 }],
+  swoops: [],
+  gates: [],
+  tunnels: [],
+  crates: [{ x: 144, min: 141, wall: 150 }],
+  flocks: [],
+  digs: [{ x: 155, tag: 'tag-2' }],
+  postcards: [
+    { id: 'card-1', x: 77.8, y: 7.7 },
+    { id: 'card-2', x: 172.5, y: 3.2 },
+    { id: 'card-3', x: 33, y: 5.2 },
+  ],
+  tags: [
+    { id: 'tag-1', x: 96.5, y: 6.3 },
+    { id: 'tag-2', x: 155, y: 5.4 }, // buried
+    { id: 'tag-3', x: 205, y: 6.4 },
+  ],
+  lanterns: [18, 42, 52, 86, 100, 130, 154, 172, 190, 205, 220, 236, 262],
+  hints: [
+    { id: 'ptSiq', x: 12 }, { id: 'ptBoost', x: 53 }, { id: 'ptSteps', x: 66 }, { id: 'ptBoulders', x: 86 },
+    { id: 'ptCrate', x: 136 }, { id: 'ptDig', x: 152 }, { id: 'ptLifts', x: 158 }, { id: 'ptBoost2', x: 219 },
+  ],
+  karim: [{ x: 9 }, { x: 128, say: 'ptHalfway' }, { x: 274 }],
+  goal: 274,
+  door: 280,
+  souq: { from: -100, to: -100 },
+  balconies: [],
+  scenery: [
+    ['pt-palm', 2], ['pt-jars', 9.5], ['pt-stall', 14], ['pt-palm', 18], ['pt-tomb', 50], ['pt-jars', 53],
+    ['pt-brazier', 55], ['pt-palm', 65], ['pt-brazier', 87], ['pt-camel', 91], ['pt-palm', 109], ['pt-jars', 112],
+    ['pt-tomb', 119], ['pt-stall', 124.5], ['pt-palm', 134], ['pt-jars', 138], ['pt-brazier', 158], ['pt-palm', 192],
+    ['pt-jars', 196], ['pt-brazier', 203], ['pt-tomb', 214], ['pt-palm', 219], ['pt-camel', 233], ['pt-palm', 239],
+    ['pt-brazier', 249], ['pt-jars', 244],
+  ],
+  notes: { 'card-3': 'ptNote3', 'card-1': 'ptNote1', 'card-2': 'ptNote2' },
+  intro: 'ptIntro',
+  ending: 'ptEnding',
+  mosaic: 4,
+  guide: 'hamdan',
+  guideSprite: 'hamdan',
+}
+
+export const LEVELS: Record<LevelId, LevelDef> = { tutorial, damascus, petra }

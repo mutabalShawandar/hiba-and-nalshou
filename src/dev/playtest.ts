@@ -122,6 +122,27 @@ const damascusRoute = (): [string, Step][] => [
   ['last roof', go(240, [234])], ['drop', go(248.5)], ['last barrels', dodge(264)],
 ]
 
+const petraRoute = (): [string, Step][] => [
+  ['road', go(25, [19.6])], ['step 2', go(33, [27.6])], ['has card 3', has('card-3')], ['step 3', go(41, [35.6])],
+  ['down', go(50, [44.6])],
+  ['to paw mark', go(56.5)], ['settle together', wait(0.9)], ['leg up', go(60.5, [58.2])], ['settle on top', wait(0.4)],
+  ['haul', press('interact')], ['hauled', until(l => l['hauled'][0])], ['crumbling steps', go(86, [69.6, 74.3, 78.9, 83.1])], ['has card 1', has('card-1')],
+  ['boulder lane', dodge(114)], ['to the crate wall', go(118, [113.6])],
+  ['to crate', go(142.6)], ['push crate', go(148.4)], ['step back', go(146)], ['onto ledge', go(153, [147.4, 148.9])],
+  ['swap Nalshou', swapTo('nalshou')], ['back off', go(145)], ['Nalshou up', go(153, [147.2, 148.9])],
+  ['to mound', go(155)], ['settle', wait(0.4)], ['dig', press('interact')], ['digging', wait(1.6)], ['pick up tag', go(154.8)], ['has tag 2', has('tag-2')],
+  ['swap Hiba', swapTo('hiba')], ['ledge edge', go(159.6)], ['lift arrives', until(l => raft(0, l).x < 161.15)], ['board lift', go(162.3, [159.9])],
+  ['ride', until(l => raft(0, l).x > 165.7)], ['pier and postcard 2', go(172.8, [168.6])], ['reach for card', press('jump', 0.6)],
+  ['land', wait(0.8)], ['has card 2', has('card-2')], ['pier edge', go(173.4)], ['lift 2 arrives', until(l => raft(1, l).x < 176.2)],
+  ['board lift 2', go(177.4, [173.4])], ['ride 2', until(l => raft(1, l).x > 181.7)], ['ashore', go(190, [184.6])],
+  ['rock', go(204, [198.6])], ['down', go(214, [207.6])],
+  ['to paw mark 2', go(223.5)], ['settle together 2', wait(0.9)], ['leg up 2', go(227.5, [225.2])], ['settle on top 2', wait(0.4)],
+  ['haul 2', press('interact')], ['hauled 2', until(l => l['hauled'][1])], ['flee the taxi', (l, held) => { const p = l['taxi']?.phase; if (p === 'rev' || p === 'lunge') return true; held.add('right'); return false }],
+  ['wait for the lunge', wait(0.5)], ['bark at the taxi', press('ability', 0.15)],
+  ['taxi brakes', until(l => ['sorry', 'gone'].includes(l['taxi']?.phase ?? ''))], ['driver apologises', wait(4)],
+  ['to Hamdan', dodge(270)],
+]
+
 export function install(game: Phaser.Game) {
   const params = new URLSearchParams(location.search)
   const level = () => game.scene.getScene('level') as LevelScene
@@ -136,7 +157,7 @@ export function install(game: Phaser.Game) {
         story: game.scene.isActive('story') ? (({ shot, line }) => ({ shot, line }))(game.scene.getScene('story') as StoryScene) : null,
         level: game.scene.isActive('level') || game.scene.isPaused('level') ? level().snapshot() : null,
       }),
-      reset: () => { saveProgress('tutorial', newProgress()); saveProgress('damascus', newProgress()); markStorySeen(false); game.scene.stop('story'); game.scene.stop('hud'); game.scene.stop('mosaic'); game.scene.stop('level'); game.scene.start('title') },
+      reset: () => { saveProgress('tutorial', newProgress()); saveProgress('damascus', newProgress()); saveProgress('petra', newProgress()); markStorySeen(false); game.scene.stop('story'); game.scene.stop('hud'); game.scene.stop('mosaic'); game.scene.stop('level'); game.scene.start('title') },
     },
   })
   // ?mosaic opens the mini game directly for visual checks.
@@ -157,7 +178,8 @@ export function install(game: Phaser.Game) {
   }
   if (!params.has('autoplay')) return
 
-  const id: LevelId = params.get('autoplay') === 'damascus' ? 'damascus' : 'tutorial'
+  const asked = params.get('autoplay')
+  const id: LevelId = asked === 'damascus' || asked === 'petra' ? asked : 'tutorial'
   status = 'waiting'
   // Background test browsers throttle animation frames, so the bot drives the game on a steady 60 Hz clock.
   const frame = 1000 / 60
@@ -174,9 +196,15 @@ export function install(game: Phaser.Game) {
   clock.port2.postMessage(0)
   game.events.on(Phaser.Core.Events.PRE_STEP, () => {
     const dt = 1 / 60
+    // The first-launch story is not part of a level run.
+    if (status === 'waiting' && game.scene.isActive('story')) {
+      markStorySeen(true)
+      game.scene.getScene('story').scene.start('title')
+      return
+    }
     if (status === 'waiting' && game.scene.isActive('title')) {
       saveProgress(id, newProgress())
-      steps = id === 'damascus' ? damascusRoute() : route()
+      steps = id === 'petra' ? petraRoute() : id === 'damascus' ? damascusRoute() : route()
       // &from=<step>&lantern=<n> resumes a run at that step from that checkpoint, with earlier puzzles solved.
       const from = steps.findIndex(s => s[0] === params.get('from'))
       if (from >= 0) {

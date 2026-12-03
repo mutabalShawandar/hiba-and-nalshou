@@ -54,14 +54,15 @@
   "dugUp": "Nalshou dug up a paw tag!",
   "nothingScent": "No new scent nearby.",
   "checkpoint": "Lantern lit",
-  "needPartner": "Wait for each other. Bring {name} to Umm Karim.",
+  "needPartner": "Wait for each other. Bring {name} to {guide}.",
+  "needCollect": "Not yet! {count} postcard pieces or tags are still missing.",
   "intro": [
     "Welcome, Hiba! Welcome, Nalshou! This morning is for practice.",
     "Learn your way over the rooftops and meet me beyond the souq."
   ],
   "hintJump": "Press Jump to climb the steps. Hold it longer to jump higher.",
   "hintSwap": "Tap the portrait to swap. Hold it to make your friend wait or follow.",
-  "hintTunnel": "Only someone small can open this gate. As Nalshou, hold Down to crawl under the wall.",
+  "hintTunnel": "Only someone small can open this gate. As Nalshou, tap Down to crawl under the wall, and tap it again to stand.",
   "hintCrate": "Too high for Nalshou. As Hiba, push the crate to the wall, then jump from it.",
   "hintPigeons": "Pigeons are crowding the awning. As Nalshou, press Bark.",
   "hintDig": "Something is buried. As Nalshou, sniff with Ability, then dig with the hand button.",
@@ -74,6 +75,9 @@
     "Wonderful! You two are ready for anything.",
     "One last bit of practice: put this little pattern back together."
   ],
+  "mosaicTitlePetra": "Mend the coffee pot lid",
+  "completePetra": "Chapter 2 complete!",
+  "keepsakePetra": "Keepsake: Hamdan's brass coffee pot",
   "mosaicTitle": "Mend the keepsake box",
   "mosaicHelp": "Tap two pieces to swap them.",
   "mosaicDone": "Beautiful! The box is yours.",
@@ -90,6 +94,34 @@
   "tutorialSub": "Practice the moves. The journey starts after this.",
   "damascusTitle": "Chapter 1: The Last Evening",
   "damascusSub": "Damascus, as the lamps come on",
+  "petraTitle": "Chapter 2: The Rose-Red City",
+  "petraSub": "Petra, through the Siq",
+  "startPetra": "Play Chapter 2",
+  "continuePetra": "Continue Chapter 2",
+  "replayPetra": "Replay Chapter 2 (done)",
+  "hamdan": "Hamdan",
+  "ptIntro": [
+    "Marhaba! I am Hamdan. Your grandmother's second card said: find the pink city, and ask for the man with the coffee pot.",
+    "Follow the Siq. The rock is old and the steps are older. Go slowly, and go together."
+  ],
+  "ptSiq": "The canyon is narrow. Jump the gaps between the rock steps.",
+  "ptBoost": "A wall too tall to jump! Stand together on the glowing paw mark and jump: Nalshou gives Hiba a leg up. Then, on top, press Interact to pull him up by the rope.",
+  "ptBoost2": "Another tall wall. The same trick: both friends on the paw mark, jump, then haul your friend up.",
+  "hauled": "Heave! Nalshou is up.",
+  "ptSteps": "These stones were loosened by centuries of feet. They crumble once stepped on, so keep moving.",
+  "ptBoulders": "Boulders roll down the lane! Jump them, or climb onto a ledge and let them pass.",
+  "ptHalfway": [
+    "Halfway! Sit, have coffee. Your Teta sat on this very rug, fifty years ago, and argued with my father about the price of everything.",
+    "She was lost, he said. Not in the canyon. Somewhere inside. By the end she was laughing. The Siq does that."
+  ],
+  "ptCrate": "A tall rock step. Push the crate against it, then climb.",
+  "ptDig": "Nalshou smells something buried up here. Stand close and dig.",
+  "ptLifts": "The old rope lifts still carry travellers across. Wait until one comes close, then step on.",
+  "ptEnding": [
+    "There it is, the Treasury, glowing in the last sun. Teta stood just here. My father said she stood for an hour without a word.",
+    "Then she turned and asked him to teach her to make coffee. She left this pot in our keeping, for you. Its lid is broken. Put the pattern back.",
+    "And the next card, the one she left with it, smells of rain and coal smoke. It has a train timetable on it. Whatever waits there, you have each other. Go gently."
+  ],
   "startTutorial": "Start tutorial",
   "continueTutorial": "Continue tutorial",
   "replayTutorial": "Replay tutorial (done)",
@@ -123,5 +155,24 @@
   "dmEnding": [
     "There you are, under the stars! Teta asked me to keep this safe for you.",
     "Its lid came apart. Put the pattern back, and take a piece of home with you."
-  ]
+  ],
+  "teta": "Teta",
+  "ptNote3": [
+    "Postcard, 1974, Petra: \"The Siq is so narrow that nobody can walk it alone. I learned that the first hour.\""
+  ],
+  "ptNote1": [
+    "\"Hamdan's father carried my bag and my fear. He said fear is lighter when two people hold it. I think he was right.\""
+  ],
+  "ptNote2": [
+    "\"I carved a small T into the rock where I rested. If the walls remember me, say hello from me.\""
+  ],
+  "taxiShout": "Headlights behind you! A taxi is racing down the road. Run!",
+  "taxiTrip": "Hiba stumbles! Nalshou: bark at the taxi, now!",
+  "taxi": "Too slow! Bark just as the taxi charges.",
+  "driver": "Taxi driver",
+  "taxiSorry": [
+    "WHOA! A dog! A dog that barks like a lion! Forgive me, madam, forgive me!",
+    "I only wanted to offer you a ride. Thirty dinars! No, free! No, I am going home. Good night, good night, hero dog!"
+  ],
+  "taxiHeroic": "Nalshou stood his ground. Hiba will not forget it."
 }

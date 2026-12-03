@@ -2,17 +2,19 @@ import Phaser from 'phaser'
 
 export type Who = 'hiba' | 'nalshou'
 
-export interface Intent { move: -1 | 0 | 1; down: boolean; jump: boolean; jumpHeld: boolean }
-export const idleIntent = (): Intent => ({ move: 0, down: false, jump: false, jumpHeld: false })
+export interface Intent { move: -1 | 0 | 1; down: boolean; downPressed: boolean; jump: boolean; jumpHeld: boolean }
+export const idleIntent = (): Intent => ({ move: 0, down: false, downPressed: false, jump: false, jumpHeld: false })
 
 export const GRAVITY = 1000
-const COYOTE = 0.1
-const BUFFER = 0.12
+/** Feel values that can be tuned live. */
+export const FEEL = { coyote: 0.1, buffer: 0.12, apexFloat: 0.3, shortHop: true }
+/** A press of Down held this long counts as holding, not tapping. */
+const HOLD = 0.3
 
 // Movement values from the design document (starting values to tune).
 export const STATS = {
-  hiba: { run: 150, sprint: 150, low: 55, accel: 1400, jump: 104, width: 18, height: 52, lowHeight: 30, frameW: 64, frameH: 80 },
-  nalshou: { run: 190, sprint: 230, low: 80, accel: 900, jump: 70, width: 34, height: 30, lowHeight: 18, frameW: 64, frameH: 48 },
+  hiba: { run: 150, sprint: 150, low: 75, accel: 1050, jump: 104, width: 18, height: 52, lowHeight: 30, frameW: 64, frameH: 80 },
+  nalshou: { run: 190, sprint: 230, low: 100, accel: 780, jump: 70, width: 34, height: 30, lowHeight: 18, frameW: 64, frameH: 48 },
 }
 
 export interface World {
@@ -31,6 +33,8 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   pushing = false
   /** Seconds of lost control after a knock from a swift. */
   stunned = 0
+  /** Multiplies jump height; set while a friend gives a leg up. */
+  boost = 1
   /** Seconds during which a one-off animation (bark, sniff, dig, focus) holds the actor still. */
   busy = 0
   /** While carried along the leader's trail: whether it is on the ground. Null when driven by physics. */
@@ -41,6 +45,10 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   private grabWait = 0
   private hangTime = 0
   private cut = false
+  /** Crouching stays on after a tap of Down, so moving and crawling need only one thumb. */
+  private crouchLatch = false
+  private downTime = 0
+  private wasDown = false
 
   constructor(scene: Phaser.Scene, readonly who: Who, x: number, y: number, private world: World, private onJump: () => void) {
     super(scene, x, y, who)
@@ -65,6 +73,7 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.carried = true
     this.body.enable = false
     this.pushing = false
+    this.crouchLatch = false
   }
 
   face(direction: 1 | -1) {
@@ -107,6 +116,7 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.hanging = null
     this.climbing = false
     this.busy = this.stunned = 0
+    this.crouchLatch = false
     this.body.setGravityY(0)
     this.scene.tweens.killTweensOf(this)
     this.body.setAllowGravity(true)
@@ -128,8 +138,8 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
 
     const s = this.stats
     const ground = this.grounded
-    this.coyote = ground ? COYOTE : this.coyote - dt
-    this.buffer = intent.jump ? BUFFER : this.buffer - dt
+    this.coyote = ground ? FEEL.coyote : this.coyote - dt
+    this.buffer = intent.jump ? FEEL.buffer : this.buffer - dt
 
     if (this.stunned > 0) {
       this.stunned -= dt
@@ -142,8 +152,22 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
       return
     }
 
-    if (intent.down && ground && !this.low) this.shape(true)
-    else if (this.low && (!intent.down || !ground) && this.canStand()) this.shape(false)
+    // A quick tap of Down switches crouching on or off; holding it still works while held.
+    if (intent.downPressed) this.crouchLatch = !this.crouchLatch
+    if (intent.down) this.downTime += dt
+    else {
+      if (this.wasDown && this.downTime >= HOLD) this.crouchLatch = false
+      this.downTime = 0
+    }
+    this.wasDown = intent.down
+    const wantLow = (this.crouchLatch || intent.down) && ground
+    if (wantLow && !this.low) this.shape(true)
+    else if (this.low && !wantLow && this.canStand()) this.shape(false)
+    // Jumping out of a crouch stands up first, when there is room.
+    if (this.low && intent.jump) {
+      this.crouchLatch = false
+      if (this.canStand()) this.shape(false)
+    }
 
     if (intent.move) this.facing = intent.move
     this.setFlipX(this.facing < 0)
@@ -155,22 +179,22 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     // Turning round is snappier than setting off, so changes of direction feel immediate.
     const turning = intent.move !== 0 && vx * intent.move < 0
     const stopping = intent.move === 0 && ground
-    const step = (ground ? s.accel : s.accel * 0.8) * (turning ? 1.8 : stopping ? 2.2 : 1) * dt
+    const step = (ground ? s.accel : s.accel * 0.8) * (turning ? 1.35 : stopping ? 1.4 : 1) * dt
     this.body.setVelocityX(Math.abs(target - vx) <= step ? target : vx + Math.sign(target - vx) * step)
 
     if (this.buffer > 0 && this.coyote > 0 && !this.low) {
-      this.body.setVelocityY(-Math.sqrt(2 * GRAVITY * (s.jump + 3)))
+      this.body.setVelocityY(-Math.sqrt(2 * GRAVITY * (s.jump + 3) * this.boost))
       this.buffer = this.coyote = 0
       this.cut = false
       this.onJump()
     }
-    if (!intent.jumpHeld && !this.cut && this.body.velocity.y < -140) {
+    if (FEEL.shortHop && !intent.jumpHeld && !this.cut && this.body.velocity.y < -140) {
       this.body.setVelocityY(this.body.velocity.y * 0.5)
       this.cut = true
     }
     // A little float at the top of a held jump gives time to aim the landing.
     const apex = !ground && intent.jumpHeld && Math.abs(this.body.velocity.y) < 70
-    this.body.setGravityY(apex ? -GRAVITY * 0.3 : 0)
+    this.body.setGravityY(apex ? -GRAVITY * FEEL.apexFloat : 0)
 
     if (this.who === 'hiba' && !ground && intent.move && this.body.velocity.y > -60 && this.grabWait <= 0) {
       this.tryGrab(intent.move)

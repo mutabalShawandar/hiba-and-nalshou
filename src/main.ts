@@ -4,6 +4,7 @@ import { Capacitor } from '@capacitor/core'
 import { GRAVITY } from './game/actor'
 import { audio } from './game/audio'
 import { controls } from './game/input'
+import { installTuning } from './game/tuning'
 import { BootScene } from './scenes/BootScene'
 import { TitleScene } from './scenes/TitleScene'
 import { LevelScene } from './scenes/LevelScene'
@@ -27,6 +28,7 @@ const game = new Phaser.Game({
   scene: [BootScene, TitleScene, StoryScene, LevelScene, HudScene, MosaicScene],
 })
 
+installTuning()
 audio.attach(game)
 game.events.on(Phaser.Core.Events.PRE_STEP, () => controls.step())
 

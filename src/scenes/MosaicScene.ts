@@ -23,6 +23,7 @@ export class MosaicScene extends Phaser.Scene {
     const level = this.scene.get('level') as LevelScene
     const grid = this.grid = level.def.mosaic
     const SIZE = 240 / grid
+    const sheet = level.def.desert ? 'mosaic-petra' : 'mosaic'
     const count = grid * grid
     this.cameras.main.fadeIn(400, 31, 18, 12)
     this.tiles = []
@@ -33,17 +34,17 @@ export class MosaicScene extends Phaser.Scene {
     while (this.order.some((piece, slot) => piece === slot))
 
     this.add.rectangle(0, 0, width, 360, 0x1f120c, 0.96).setOrigin(0)
-    label(this, width / 2, 28, t(grid === 3 ? 'mosaicPractice' : 'mosaicTitle'), 20, '#ffe9a8')
+    label(this, width / 2, 28, t(grid === 3 ? 'mosaicPractice' : level.def.desert ? 'mosaicTitlePetra' : 'mosaicTitle'), 20, '#ffe9a8')
     const help = label(this, width / 2, 52, t('mosaicHelp'), 12)
     const left = width / 2 - SIZE * 1.5, top = 76
     for (let slot = 0; slot < count; slot++) {
-      const tile = this.add.image(left + (slot % grid) * SIZE, top + Math.floor(slot / grid) * SIZE, 'mosaic', `${grid}-${this.order[slot]}`)
+      const tile = this.add.image(left + (slot % grid) * SIZE, top + Math.floor(slot / grid) * SIZE, sheet, `${grid}-${this.order[slot]}`)
         .setOrigin(0).setInteractive({ useHandCursor: true })
       tile.on('pointerup', () => this.pick(slot, help))
       this.tiles.push(tile)
     }
     this.marks = this.add.graphics()
-    this.add.image(left - 90, 140, 'mosaic', '__BASE').setDisplaySize(96, 96)
+    this.add.image(left - 90, 140, sheet, '__BASE').setDisplaySize(96, 96)
     this.time.delayedCall((grid === 3 ? 45 : 90) * 1000, () => {
       if (!this.solved) button(this, left + 240 + 70, 300, t('skip'), () => this.finish(help), 100)
     })
@@ -92,13 +93,13 @@ export class MosaicScene extends Phaser.Scene {
     saveProgress(def.id, progress)
     audio.success('full')
     this.add.rectangle(0, 0, width, 360, 0x1f120c).setOrigin(0).setInteractive()
-    label(this, width / 2, 52, t(tutorial ? 'tutorialDone' : 'complete'), 28, '#ffe9a8')
+    label(this, width / 2, 52, t(tutorial ? 'tutorialDone' : def.desert ? 'completePetra' : 'complete'), 28, '#ffe9a8')
     if (tutorial) {
       label(this, width / 2, 128, t('tutorialLearned'), 13).setWordWrapWidth(460)
       label(this, width / 2, 192, t('tutorialNext'), 13, '#8ff5ff').setWordWrapWidth(460)
     } else {
-      this.add.image(width / 2, 130, 'keepsake-box').setScale(3)
-      label(this, width / 2, 192, t('keepsake'), 13)
+      this.add.image(width / 2, 130, def.desert ? 'dallah' : 'keepsake-box').setScale(def.desert ? 1.5 : 3)
+      label(this, width / 2, 192, t(def.desert ? 'keepsakePetra' : 'keepsake'), 13)
     }
     const got = (ids: { id: string }[]) => `${ids.filter(i => progress.collected.includes(i.id)).length}/${ids.length}`
     label(this, width / 2, 232, `${t('postcards')} ${got(def.postcards)}     ${t('tags')} ${got(def.tags)}`, 13)
@@ -108,7 +109,8 @@ export class MosaicScene extends Phaser.Scene {
       if (next) { this.scene.start('level', { id: next }); this.scene.launch('hud') }
       else this.scene.start('title')
     }
-    button(this, width / 2 - 110, 290, t(tutorial ? 'startChapter' : 'playAgain'), () => leave('damascus'), 200)
+    const follow: LevelId | null = tutorial ? 'damascus' : def.id === 'damascus' ? 'petra' : null
+    button(this, width / 2 - 110, 290, t(tutorial ? 'startChapter' : follow ? 'startPetra' : 'playAgain'), () => leave(follow ?? def.id), 200)
     button(this, width / 2 + 110, 290, t('toTitle'), () => leave(null), 200)
   }
 }
