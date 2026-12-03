@@ -1,6 +1,7 @@
 import Phaser from 'phaser'
 import { Actor, idleIntent, Intent, Who, World } from '../game/actor'
 import { Atmosphere } from '../game/atmosphere'
+import { Taxi } from '../game/taxi'
 import { audio } from '../game/audio'
 import { Follower } from '../game/follower'
 import { Hazards, Platform } from '../game/hazards'
@@ -43,6 +44,8 @@ export class LevelScene extends Phaser.Scene implements World {
   private gates: GateState[] = []
   private crates: CrateImage[] = []
   private items: Item[] = []
+  private hauled: boolean[] = []
+  private taxi?: Taxi
   private lanterns: { image: Phaser.GameObjects.Image; light?: Phaser.GameObjects.Image }[] = []
   private flocks: FlockState[] = []
   private hiddenViews: Phaser.GameObjects.Container[] = []
@@ -96,8 +99,10 @@ export class LevelScene extends Phaser.Scene implements World {
     for (const b of def.blocks) {
       const x = px(b.x), y = px(b.y), w = px(b.w)
       const h = b.h ? px(b.h) : 384 - y
-      this.atmosphere.shade(this.add.tileSprite(x, y, w, Math.min(64, h), `tile-${b.top}`).setOrigin(0), 0xa49ccc)
-      if (h > 64) this.atmosphere.shade(this.add.tileSprite(x, y + 64, w, h - 64, `tile-${b.fill}`).setOrigin(0), 0x6c6498)
+      const top = this.add.tileSprite(x, y, w, Math.min(64, h), `tile-${b.top}`).setOrigin(0)
+      this.atmosphere.shade(top, 0xa49ccc)
+      const fill = h > 64 ? this.add.tileSprite(x, y + 64, w, h - 64, `tile-${b.fill}`).setOrigin(0) : undefined
+      if (fill) this.atmosphere.shade(fill, 0x6c6498)
       this.add.rectangle(x, y, w, h).setOrigin(0).setStrokeStyle(1, 0x3a2318)
       const zone = this.add.zone(x + w / 2, y + h / 2, w, h)
       solid.add(zone)
@@ -111,7 +116,7 @@ export class LevelScene extends Phaser.Scene implements World {
       this.atmosphere.shade(this.add.image(px(b.x), px(b.y), 'lattice-balcony').setOrigin(0.5, 0).setDepth(-1))
       this.atmosphere.glow(px(b.x), px(b.y) + 46, 0.9)
     }
-    this.atmosphere.shade(this.add.image(px(def.door), px(GROUND), 'arched-door').setOrigin(0.5, 1))
+    this.atmosphere.shade(this.add.image(px(def.door), px(GROUND), def.desert ? 'treasury' : 'arched-door').setOrigin(0.5, 1))
     this.atmosphere.glow(px(def.door), px(GROUND) - 40, 1.6)
 
     const ledge = (l: Ledge) => {
@@ -147,12 +152,24 @@ export class LevelScene extends Phaser.Scene implements World {
       this.flocks.push({ def: flock, view, birds })
     }
 
-    for (const m of def.movers) this.platforms.push(new Platform(this, m.x, m.y, m.w, 'wood-planks', false, m))
-    for (const c of def.crumblers) this.platforms.push(new Platform(this, c.x, c.y, c.w, 'wood-lattice', true))
+    for (const m of def.movers) this.platforms.push(new Platform(this, m.x, m.y, m.w, def.desert ? 'sand-planks' : 'wood-planks', false, m))
+    for (const c of def.crumblers) this.platforms.push(new Platform(this, c.x, c.y, c.w, def.desert ? 'sand-fill' : 'wood-lattice', true))
     this.platforms.forEach(p => p.step(0, 0, [], undefined as unknown as Actor))
 
     def.gates.forEach(g => this.createGate(g, solid))
     this.createItems()
+
+    this.hauled = []
+    this.taxi = undefined
+    for (const b of def.boosts ?? []) {
+      const floor = this.floorAt(b.x)
+      const ring = this.add.ellipse(px(b.x), floor - 3, 70, 12, 0xffd75a, 0.35).setDepth(1)
+      this.tweens.add({ targets: ring, alpha: 0.9, scaleX: 1.15, duration: 700, yoyo: true, repeat: -1 })
+      this.add.image(px(b.x), floor - 2, 'paw-tag').setOrigin(0.5, 1).setScale(1.3).setDepth(2)
+      const rope = this.add.graphics().setDepth(0)
+      rope.lineStyle(3, 0xd9a441, 1).lineBetween(px(b.haul) + 14, px(b.top) - 2, px(b.haul) + 14, px(b.top) + 70)
+      rope.fillStyle(0x5a3b1c, 1).fillRect(px(b.haul) + 10, px(b.top) - 4, 8, 4)
+    }
 
     def.lanterns.forEach((x, i) => {
       const lit = i <= this.progress.checkpoint
@@ -162,13 +179,13 @@ export class LevelScene extends Phaser.Scene implements World {
       this.lanterns.push({ image, light })
     })
     for (const k of def.karim) {
-      const karim = this.add.sprite(px(k.x), this.floorAt(k.x), 'umm-karim').setOrigin(0.5, 1).play('umm-karim-idle')
+      const karim = this.add.sprite(px(k.x), this.floorAt(k.x), def.guideSprite ?? 'umm-karim').setOrigin(0.5, 1).play(`${def.guideSprite ?? 'umm-karim'}-idle`)
       karim.setFlipX(true)
       this.atmosphere.shade(karim, 0xd0c4e8)
     }
 
     this.crates = def.crates.map((c, i) => {
-      const crate = this.physics.add.image(this.progress.crates[i] ?? px(c.x), this.floorAt(c.x), 'crate') as CrateImage
+      const crate = this.physics.add.image(this.progress.crates[i] ?? px(c.x), this.floorAt(c.x), def.desert ? 'crate-petra' : 'crate') as CrateImage
       crate.setOrigin(0.5, 1)
       crate.body.setSize(36, 34, false).setOffset((crate.width - 36) / 2, crate.height - 34)
       crate.body.setAllowGravity(false).setImmovable(true)
@@ -203,6 +220,21 @@ export class LevelScene extends Phaser.Scene implements World {
       },
     })
     this.follower.reset(this.partner, this.leader)
+    if (def.taxi) {
+      this.taxi = new Taxi(this, def.taxi, {
+        hiba: this.actors.hiba, dog: this.actors.nalshou, leader: () => this.leader,
+        floor: x => this.floorAt(x / TILE),
+        swapToDog: () => { if (this.active === 'hiba') this.swap() },
+        hold: on => { this.waiting = on },
+        say: (speaker, text, done) => this.say('taxi-done', speaker, text, done),
+        toast: text => this.hud.toast(text),
+        puff: (x, y, colour, spread) => this.puff(x, y, colour, spread),
+        shake: () => this.cameras.main.shake(220, 0.007),
+        fail: () => { this.taxi?.reset(); this.hurt('taxi') },
+        done: () => { this.hud.toast(t('taxiHeroic')); this.save() },
+      })
+      if (this.progress.seen.includes('taxi-done')) this.taxi.finished()
+    }
 
     const step = (delta: number) => this.worldStep(delta)
     const world = this.physics.world
@@ -224,7 +256,7 @@ export class LevelScene extends Phaser.Scene implements World {
     this.atmosphere.update(0, startX)
 
     if (cp < 0 && !this.progress.seen.includes(def.intro)) {
-      this.time.delayedCall(def.id === 'tutorial' ? 700 : 2600, () => this.say(def.intro, t('karim'), lines(def.intro)))
+      this.time.delayedCall(def.id === 'tutorial' ? 700 : 2600, () => this.say(def.intro, t(def.guide), lines(def.intro)))
     }
     this.time.delayedCall(0, () => this.hud.title(def.id))
   }
@@ -238,7 +270,7 @@ export class LevelScene extends Phaser.Scene implements World {
 
   private createGate(def: Gate, solid: Phaser.Physics.Arcade.StaticGroup) {
     const x = px(def.x), floor = this.floorAt(def.x)
-    const wall = this.add.tileSprite(0, -floor, TILE, floor - 96, 'tile-wood-lattice').setOrigin(0.5, 0)
+    const wall = this.add.tileSprite(0, -floor, TILE, floor - 96, this.def.desert ? 'tile-sand-fill' : 'tile-wood-lattice').setOrigin(0.5, 0)
     const door = this.add.image(0, 0, 'arched-door').setOrigin(0.5, 1)
     const view = this.add.container(x, floor, [wall, door])
     this.atmosphere.shade(wall)
@@ -301,6 +333,9 @@ export class LevelScene extends Phaser.Scene implements World {
   private blocked(partner: Actor, x: number, low: boolean) {
     const crosses = (tile: number) => (partner.x - px(tile)) * (x - px(tile)) < 0
     if (this.gates.some(g => !g.open && crosses(g.def.x))) return true
+    // Nalshou cannot climb a boost wall on his own, from either side.
+    if (partner.who === 'nalshou' && (this.def.boosts ?? []).some((b, i) => !this.hauled[i] && partner.y > px(b.top) + 40
+      && (partner.x - (px(b.wall) - 16)) * (x - (px(b.wall) - 16)) < 0)) return true
     if (partner.who === 'nalshou' && this.def.crates.some((c, i) => this.unsolved(this.crates[i], c) && crosses(c.wall))) return true
     if (this.def.flocks.some(f => !this.progress.flocks.includes(f.id) && crosses((f.from + f.to) / 2))) return true
     // Only someone small enough fits where the leader crawled.
@@ -340,10 +375,15 @@ export class LevelScene extends Phaser.Scene implements World {
     const leader = this.leader, partner = this.partner
     const intent: Intent = frozen || this.digging ? idleIntent() : {
       move: controls.held('left') === controls.held('right') ? 0 : controls.held('left') ? -1 : 1,
-      down: controls.held('down'), jump: controls.pressed('jump'), jumpHeld: controls.held('jump'),
+      down: controls.held('down'), downPressed: controls.pressed('down'), jump: controls.pressed('jump'), jumpHeld: controls.held('jump'),
     }
+    leader.boost = this.boosting() ? 1.6 : 1
     leader.drive(intent, dt)
     this.moveCrates(intent)
+    if (this.taxi && !this.hud.blocking && !this.falling) {
+      if (this.taxi.phase === 'idle' && leader.x > px(this.def.taxi!.trigger)) this.taxi.start()
+      this.taxi.update(dt)
+    }
     leader.animate()
     if (!this.falling) {
       this.follower.record(leader, dt)
@@ -366,10 +406,10 @@ export class LevelScene extends Phaser.Scene implements World {
   private moveCamera(dt: number) {
     const camera = this.cameras.main, leader = this.leader, width = this.scale.width
     const ahead = leader.facing * (Math.abs(leader.body.velocity.x) > 40 ? 90 : 40)
-    this.look = Phaser.Math.Linear(this.look, ahead, 1 - Math.exp(-dt * 2.2))
+    this.look = Phaser.Math.Linear(this.look, ahead, 1 - Math.exp(-dt * 1.3))
     const limit = px(this.def.width) - width
     const target = Phaser.Math.Clamp(leader.x + this.look - width / 2, 0, limit)
-    camera.scrollX = Phaser.Math.Linear(camera.scrollX, target, 1 - Math.exp(-dt * 7))
+    camera.scrollX = Phaser.Math.Linear(camera.scrollX, target, 1 - Math.exp(-dt * 3.8))
   }
 
   /** Dust underfoot and a soft thud on landing. */
@@ -447,6 +487,7 @@ export class LevelScene extends Phaser.Scene implements World {
 
   private ability() {
     const who = this.leader
+    if (who.who === 'nalshou' && this.taxi?.bark()) { who.perform('bark', 0.6); audio.bark(); this.ring(who.x, who.y - 20); return }
     if (who.who === 'nalshou') {
       const flock = this.flocks.find(f => !this.progress.flocks.includes(f.def.id)
         && Math.abs(who.x - px(f.def.awning.x + 1.5)) < 240)
@@ -476,9 +517,38 @@ export class LevelScene extends Phaser.Scene implements World {
       this.digging = dig
       this.digTime = 1.2
       this.leader.perform('dig', 1.2)
+    } else if (this.haulable() >= 0) {
+      this.haul(this.haulable())
     } else if (this.nearKarim(this.def.goal)) {
       this.finish()
     }
+  }
+
+  /** Hiba is at a paw mark with Nalshou beside her: her jump gets a leg up. */
+  private boosting() {
+    const hiba = this.actors.hiba, dog = this.actors.nalshou
+    if (this.active !== 'hiba' || !hiba.grounded || this.falling) return false
+    return (this.def.boosts ?? []).some(b =>
+      Math.abs(hiba.x - px(b.x)) < 60 && Math.abs(dog.x - px(b.x)) < 70 && Math.abs(dog.y - hiba.y) < 8)
+  }
+
+  /** The wall whose top Hiba stands on while Nalshou waits below, if any. */
+  private haulable() {
+    const hiba = this.actors.hiba, dog = this.actors.nalshou
+    if (this.active !== 'hiba' || !hiba.grounded) return -1
+    return (this.def.boosts ?? []).findIndex((b, i) => !this.hauled[i]
+      && Math.abs(hiba.x - px(b.haul)) < 50 && Math.abs(hiba.y - px(b.top)) < 8
+      && Math.abs(dog.x - px(b.x)) < 150 && dog.y > hiba.y + 40)
+  }
+
+  private haul(i: number) {
+    const b = this.def.boosts![i], dog = this.actors.nalshou
+    this.hauled[i] = true
+    this.puff(dog.x, dog.y - 10)
+    dog.place(px(b.haul) + 14, px(b.top))
+    this.puff(dog.x, dog.y - 10)
+    this.hud.toast(t('hauled'))
+    audio.success('medium')
   }
 
   private diggable() {
@@ -497,7 +567,7 @@ export class LevelScene extends Phaser.Scene implements World {
     if (!hiba) return false
     const crate = this.active === 'hiba'
       && this.crates.some(c => Math.abs(hiba.x - c.x) < 34 && Math.abs(hiba.y - c.y) < 6)
-    return crate || !!this.diggable() || this.nearKarim(this.def.goal)
+    return crate || !!this.diggable() || this.haulable() >= 0 || this.nearKarim(this.def.goal)
   }
 
   private updateTimers(dt: number) {
@@ -551,6 +621,8 @@ export class LevelScene extends Phaser.Scene implements World {
       this.puff(item.sprite.x, item.sprite.y, 0xffd75a, 30)
       audio.success('small')
       this.save()
+      const note = this.def.notes?.[item.id]
+      if (note && !this.progress.seen.includes(note)) this.say(note, t('teta'), lines(note))
     }
 
     this.def.lanterns.forEach((x, i) => {
@@ -577,7 +649,7 @@ export class LevelScene extends Phaser.Scene implements World {
       }
     }
     for (const k of this.def.karim) {
-      if (k.say && !this.progress.seen.includes(k.say) && this.nearKarim(k.x)) this.say(k.say, t('karim'), lines(k.say))
+      if (k.say && !this.progress.seen.includes(k.say) && this.nearKarim(k.x)) this.say(k.say, t(this.def.guide), lines(k.say))
     }
     if (this.nearKarim(this.def.goal) && leader.grounded && this.warned <= 0) this.finish()
   }
@@ -673,7 +745,7 @@ export class LevelScene extends Phaser.Scene implements World {
   }
 
   /** A mistake: a short fade, then back to the last lantern. */
-  private hurt(reason: 'slipped' | 'splashed' | 'bumped') {
+  private hurt(reason: 'slipped' | 'splashed' | 'bumped' | 'taxi') {
     if (this.falling) return
     this.falling = true
     if (reason === 'splashed') { audio.splash(); this.puff(this.leader.x, 336, 0xd8fbff, 34) }
@@ -698,6 +770,7 @@ export class LevelScene extends Phaser.Scene implements World {
     this.waiting = false
     this.airborne = 0
     this.hazards.clear()
+    this.taxi?.reset()
     this.platforms.forEach(p => p.restore())
     this.leader.place(x, y)
     this.partner.place(x - 32, y)
@@ -723,12 +796,18 @@ export class LevelScene extends Phaser.Scene implements World {
 
   private finish() {
     const partner = this.partner
+    // Every postcard piece and paw tag must be found before the chapter can end.
+    const missing = [...this.def.postcards, ...this.def.tags].filter(i => !this.progress.collected.includes(i.id))
+    if (missing.length) {
+      if (this.warned <= 0) { this.hud.toast(t('needCollect', { count: String(missing.length) })); this.warned = 4 }
+      return
+    }
     if (Math.abs(partner.x - this.leader.x) > 220) {
-      if (this.warned <= 0) { this.hud.toast(t('needPartner', { name: t(partner.who) })); this.warned = 4 }
+      if (this.warned <= 0) { this.hud.toast(t('needPartner', { name: t(partner.who), guide: t(this.def.guide) })); this.warned = 4 }
       return
     }
     this.warned = 4
-    this.say('', t('karim'), lines(this.def.ending), () => {
+    this.say('', t(this.def.guide), lines(this.def.ending), () => {
       this.ending = true
       this.cameras.main.fadeOut(500, 31, 18, 12)
       this.cameras.main.once('camerafadeoutcomplete', () => {

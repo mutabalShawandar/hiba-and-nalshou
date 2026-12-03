@@ -93,7 +93,8 @@ export class HudScene extends Phaser.Scene {
     const pointers = this.input.manager.pointers.filter(p => p.isDown)
     for (const pad of this.pads) {
       const down = !this.speech && !this.menu && pointers.some(p => this.touches(pad, p))
-      pad.image.setAlpha(down ? 1 : 0.8).setTint(down ? 0xffe9a8 : 0xffffff)
+      const crouching = pad.action === 'down' && level_.leader.low
+      pad.image.setAlpha(down || crouching ? 1 : 0.8).setTint(down || crouching ? 0xffe9a8 : 0xffffff)
       if (down) held.push(pad.action)
     }
     controls.set('touch', held)
@@ -125,8 +126,8 @@ export class HudScene extends Phaser.Scene {
     this.card?.destroy()
     const w = this.scale.width
     const band = this.add.rectangle(0, 0, w, 66, 0x1f120c, 0.82)
-    const name = label(this, 0, -11, t(id === 'tutorial' ? 'tutorialTitle' : 'damascusTitle'), 22, '#ffe9a8')
-    const sub = label(this, 0, 17, t(id === 'tutorial' ? 'tutorialSub' : 'damascusSub'), 11)
+    const name = label(this, 0, -11, t(`${id}Title` as 'tutorialTitle'), 22, '#ffe9a8')
+    const sub = label(this, 0, 17, t(`${id}Sub` as 'tutorialSub'), 11)
     const card = this.add.container(w / 2, 188, [band, name, sub]).setAlpha(0)
     this.card = card
     this.tweens.add({ targets: card, alpha: 1, duration: 450, hold: 1700, yoyo: true, onComplete: () => card.destroy() })

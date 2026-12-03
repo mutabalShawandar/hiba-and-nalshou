@@ -31,23 +31,27 @@ export class TitleScene extends Phaser.Scene {
     label(this, width / 2, 52, t('title'), 38, '#ffe9a8')
     label(this, width / 2, 88, t('subtitle'), 13)
 
-    const tutorial = loadProgress('tutorial'), chapter = loadProgress('damascus')
+    const tutorial = loadProgress('tutorial'), chapter = loadProgress('damascus'), second = loadProgress('petra')
     const tutorialDone = !!tutorial?.completed, started = inProgress(chapter)
-    this.suggested = started || tutorialDone ? 'damascus' : 'tutorial'
+    const petraStarted = inProgress(second)
+    this.suggested = petraStarted || chapter?.completed ? 'petra' : started || tutorialDone ? 'damascus' : 'tutorial'
 
     const tutorialText = t(tutorialDone ? 'replayTutorial' : inProgress(tutorial) ? 'continueTutorial' : 'startTutorial')
     const chapterText = t(started ? 'continueChapter' : chapter?.completed ? 'replayChapter' : tutorialDone ? 'startChapter' : 'skipToChapter')
     // The suggested level is listed first.
+    const petraText = t(petraStarted ? 'continuePetra' : second?.completed ? 'replayPetra' : 'startPetra')
     const order: [LevelId, string][] = [['tutorial', tutorialText], ['damascus', chapterText]]
-    if (this.suggested === 'damascus') order.reverse()
+    if (chapter?.completed || petraStarted) order.push(['petra', petraText])
+    const first = order.findIndex(([id]) => id === this.suggested)
+    order.unshift(...order.splice(first, 1))
     order.forEach(([id, text], i) => {
-      const b = button(this, width / 2, 140 + i * 42, text, () => this.play(id), 250)
+      const b = button(this, width / 2, 130 + i * 40, text, () => this.play(id), 250)
       if (i === 0) (b.list[0] as Phaser.GameObjects.Rectangle).setStrokeStyle(3, 0xffe9a8)
     })
 
     if (tutorial || chapter) {
       let confirmed = false
-      const erase = button(this, width / 2, 240, t('newJourney'), () => {
+      const erase = button(this, width / 2, 262, t('newJourney'), () => {
         if (!confirmed) {
           confirmed = true
           ;(erase.getData('caption') as Phaser.GameObjects.Text).setText(t('confirmNew'))
@@ -55,6 +59,7 @@ export class TitleScene extends Phaser.Scene {
         }
         saveProgress('tutorial', newProgress())
         saveProgress('damascus', newProgress())
+        saveProgress('petra', newProgress())
         markStorySeen(false)
         // A new journey opens with the story again.
         this.leave(() => this.scene.start('story', { next: 'tutorial' }))

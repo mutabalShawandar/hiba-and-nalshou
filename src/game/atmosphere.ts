@@ -20,6 +20,7 @@ export class Atmosphere {
   private shaded: { object: Tintable; to: number }[] = []
   private glows: Phaser.GameObjects.Image[] = []
   private motes: { dot: Phaser.GameObjects.Rectangle; seed: number }[] = []
+  private dark?: Phaser.GameObjects.Rectangle
   private waves!: Phaser.GameObjects.Graphics
   private time = 0
   private cricket = 1
@@ -31,16 +32,22 @@ export class Atmosphere {
       const sprite = scene.add.tileSprite(0, y, 860, 360, key).setOrigin(0).setScrollFactor(0).setDepth(depth)
       this.layers.push({ sprite, factor, kind, alpha })
     }
-    add('bg-sky', 0, 0.1, 'day', -20)
-    add('bg-city', -30, 0.25, 'day', -18)
-    add('bg-courtyard', 62, 0.5, 'day', -16)
-    add('bg-souq', 0, 0.5, 'souq', -14)
-    if (def.nightfall) {
+    if (def.desert) {
+      add('pt-canyon', 0, 0.3, 'day', -18)
+    } else {
+      add('bg-sky', 0, 0.1, 'day', -20)
+      add('bg-city', -30, 0.25, 'day', -18)
+      add('bg-courtyard', 62, 0.5, 'day', -16)
+      add('bg-souq', 0, 0.5, 'souq', -14)
+    }
+    if (def.nightfall && !def.desert) {
       add('ev-sky', 0, 0.05, 'night', -19)
       add('ev-city', -30, 0.25, 'night', -17)
       add('ev-courtyard', 62, 0.5, 'night', -15)
       add('ev-souq', 0, 0.5, 'souq', -13)
     }
+    // Night over the desert is a deep blue wash.
+    if (def.desert && def.nightfall) this.dark = scene.add.rectangle(0, 0, 1280, 360, 0x0a0f2e).setOrigin(0).setScrollFactor(0).setDepth(5).setAlpha(0)
     this.waves = scene.add.graphics().setDepth(3)
     for (let i = 0; i < 34; i++) {
       const dot = scene.add.rectangle(Math.random() * 860, Math.random() * 320, 2, 2, 0xfff2d2).setScrollFactor(0).setDepth(9)
@@ -49,12 +56,12 @@ export class Atmosphere {
   }
 
   /** Scenery that darkens towards `to` as night falls. */
-  shade(object: Tintable, to = 0x8a84b8) { this.shaded.push({ object, to }); this.applied = -1 }
+  shade(object: Tintable, to = 0x8a84b8) { if (this.def.desert) return; this.shaded.push({ object, to }); this.applied = -1 }
 
   /** A pool of light that appears after dusk. */
   glow(x: number, y: number, size = 1) {
     if (!this.def.nightfall) return
-    const image = this.scene.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setScale(size).setDepth(1).setAlpha(0)
+    const image = this.scene.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setScale(size).setDepth(this.def.desert ? 6 : 1).setAlpha(0)
     image.setData('seed', Math.random() * 10)
     this.glows.push(image)
     return image
@@ -69,6 +76,7 @@ export class Atmosphere {
     const inSouq = leaderX > px(this.def.souq.from) && leaderX < px(this.def.souq.to)
     this.souqAmount = Phaser.Math.Clamp(this.souqAmount + (inSouq ? 1.5 : -1.5) * dt, 0, 1)
 
+    this.dark?.setAlpha(this.night * 0.55)
     const scroll = this.scene.cameras.main.scrollX
     for (const l of this.layers) {
       l.sprite.tilePositionX = Math.round(scroll * l.factor)
