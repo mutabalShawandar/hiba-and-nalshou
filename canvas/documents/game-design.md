@@ -1,6 +1,6 @@
 # Hiba & Nalshou — Game Design Document
 
-Version 0.9, 3 December 2026: chapter 2 is Petra (Jordan), built with placeholder scripted art; Germany moves later. Down now toggles crawling; movement has more weight. Version 0.8: the reason for the journey is decided and an opening cinematic tells it
+Version 0.9.1, 3 December 2026: quality pass on chapters 1 and 2, first step: Petra's ground is redrawn as banded sandstone under a sand lip (`tools/build-petra-ground.mjs`), and both chapters gain a soft vignette, contact shadows under the characters and a lighter dialogue panel; Petra also gains slanting light shafts. Version 0.9: chapter 2 is Petra (Jordan), built with placeholder scripted art; Germany moves later. Down now toggles crawling; movement has more weight. Version 0.8: the reason for the journey is decided and an opening cinematic tells it
 
 **How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
 

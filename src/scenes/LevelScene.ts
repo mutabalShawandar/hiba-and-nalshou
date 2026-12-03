@@ -62,6 +62,7 @@ export class LevelScene extends Phaser.Scene implements World {
   private look = 0
   private airborne = 0
   private dust = 0
+  private shadows: Phaser.GameObjects.Ellipse[] = []
 
   constructor() { super('level') }
 
@@ -201,6 +202,9 @@ export class LevelScene extends Phaser.Scene implements World {
     }).setDepth(5)
     this.actors = { hiba: make('hiba', startX), nalshou: make('nalshou', startX - 32) }
     this.actors.hiba.setDepth(6)
+    // Soft contact shadows keep both characters planted on the ground.
+    this.shadows = [this.actors.hiba, this.actors.nalshou].map((a, i) =>
+      this.add.ellipse(a.x, a.y, i === 0 ? 30 : 36, 7, 0x1a0a0c, 0.35).setDepth(4))
     for (const actor of Object.values(this.actors)) {
       this.physics.add.collider(actor, solid)
       this.physics.add.collider(actor, oneWay)
@@ -398,6 +402,10 @@ export class LevelScene extends Phaser.Scene implements World {
       this.checkWorld()
     }
     this.feel(dt)
+    ;[this.actors.hiba, this.actors.nalshou].forEach((a, i) => {
+      const s = this.shadows[i]
+      s.setPosition(a.x, a.y - 1).setAlpha(a.grounded ? 0.32 : 0.1).setVisible(a.visible)
+    })
     this.moveCamera(dt)
     this.atmosphere.update(dt, this.cameras.main.scrollX + this.scale.width / 2)
   }

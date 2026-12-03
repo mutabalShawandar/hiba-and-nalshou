@@ -150,7 +150,7 @@ export class HudScene extends Phaser.Scene {
     const s = this.speech!
     const w = Math.min(520, this.scale.width - 140)
     this.box?.destroy()
-    const panel = this.add.rectangle(0, 0, w, 84, 0x2a1710, 0.94).setStrokeStyle(2, 0xe0a93c)
+    const panel = this.add.rectangle(0, 0, w, 84, 0x2a1710, 0.88).setStrokeStyle(2, 0xe0a93c)
     const name = label(this, -w / 2 + 12, -30, s.speaker, 12, '#ffd75a').setOrigin(0, 0.5)
     const body = label(this, 0, s.speaker ? 2 : -6, s.lines[s.index], 13).setWordWrapWidth(w - 28)
     const next = label(this, w / 2 - 10, 30, t('next'), 9, '#c9a87a').setOrigin(1, 0.5)
