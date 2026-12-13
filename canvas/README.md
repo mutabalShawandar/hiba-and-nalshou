@@ -5,11 +5,10 @@ The canvas edits ordinary project files. Documents are Markdown, and media files
 | File | Content |
 | --- | --- |
 | index.json | Board IDs/names, document and table IDs/titles, and mainDocumentId |
-| boards/<id>.json | Node IDs, optional titles/descriptions, content and references |
+| boards/<id>.json | Node IDs, positions, text/document/table/group sizes, optional titles/descriptions, content and references; a node without a position is placed automatically |
 | documents/<id>.md | Canonical document body |
 | tables/<id>.json | Typed columns and rows with stable IDs; cells keyed by column ID |
 | assets.json | Asset IDs, names, project-relative file paths, descriptions and generation prompts |
-| editor/<id>.json | Positions, text/document/table node dimensions and canvas viewport; missing node positions are filled automatically |
 | schemas/ | Exact persisted file contracts |
 | jobs.json | Generation history managed by the application |
 

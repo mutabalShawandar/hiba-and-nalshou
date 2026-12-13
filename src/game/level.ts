@@ -36,8 +36,10 @@ export interface LevelDef {
   gates: Gate[]
   /** While the leader is inside, the follower stays put. */
   /** Walls too tall to jump. Hiba and Nalshou stand at the paw mark `x` for a leg up; once on top at `haul`, Hiba pulls Nalshou up by rope. `top` is the wall's top row, `wall` its left face (a tile column). */
-  /** A reckless night taxi: it starts when the leader passes `trigger`, appears at tile `from`, and Hiba trips near tile `trip`. */
-  taxi?: { trigger: number; trip: number; from: number }
+  /** The night taxi boss fight: it starts when the leader passes tile `trigger` and fights between tiles `left` and `right`. */
+  taxi?: { trigger: number; left: number; right: number }
+  /** Secret rooms behind tomb doors: `x` is the door's tile, `egg` the room that opens. */
+  tombs?: { x: number; egg: 1 | 2 | 3 }[]
   boosts?: { x: number; haul: number; wall: number; top: number }[]
   tunnels: { from: number; to: number }[]
   crates: Crate[]
@@ -227,13 +229,13 @@ const petra: LevelDef = {
     // The road in, then the first steps of the Siq.
     sand(0, 20), sand(23, 5, 8), sand(31, 5, 7), sand(39, 6, 8),
     // Ground beyond the crumbling steps, then the boulder lane.
-    sand(48, 22), sand(59, 3, 5), sand(84, 30),
+    sand(48, 22), sand(59, 3, 6), sand(84, 30),
     // The crate wall and its high ledge.
     sand(116, 34), sand(150, 10, 6),
     // Two rope lifts and the rock between them.
     sand(171, 3, 6), sand(187, 12, 6), sand(202, 6, 8),
     // The last stretch to the Treasury.
-    sand(211, 70), sand(226, 3, 5),
+    sand(211, 70), sand(226, 3, 6),
   ],
   ledges: [
     { x: 95, y: 7, w: 3, look: 'sand-planks' },
@@ -247,8 +249,9 @@ const petra: LevelDef = {
   crumblers: [{ x: 72.5, y: 9, w: 2 }, { x: 77, y: 9, w: 2 }, { x: 81.5, y: 9, w: 2 }],
   water: [],
   rollers: [{ from: 112, to: 88, speed: 105, every: 3 }, { from: 281, to: 262, speed: 110, every: 3 }],
-  taxi: { trigger: 238, trip: 256, from: 230.5 },
-  boosts: [{ x: 56.5, haul: 60.5, wall: 59, top: 5 }, { x: 223.5, haul: 227.5, wall: 226, top: 5 }],
+  taxi: { trigger: 236, left: 231, right: 272 },
+  tombs: [{ x: 50, egg: 1 }, { x: 119, egg: 2 }, { x: 214, egg: 3 }],
+  boosts: [{ x: 56.5, haul: 60.5, wall: 59, top: 6 }, { x: 223.5, haul: 227.5, wall: 226, top: 6 }],
   swoops: [],
   gates: [],
   tunnels: [],

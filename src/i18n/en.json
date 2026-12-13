@@ -39,6 +39,20 @@
     "So they would follow the cards, one city at a time, until one felt like home.",
     "First, a morning to practise. Then a last visit to Umm Karim, who is keeping something for Hiba."
   ],
+  "road1": [
+    "They left Umm Karim's at first light, Teta's wooden box wrapped in Hiba's scarf.",
+    "The second card pointed south: past the border, into the red hills of Jordan."
+  ],
+  "road2": [
+    "The road was long, and the nights were cold and wide with stars.",
+    "“A pink city, Nalshou. Teta wrote: ask for the man with the coffee pot.”"
+  ],
+  "road3": [
+    "On the third evening the cliffs turned to rose, and a narrow gorge split the rock.",
+    "Somewhere beyond it, Teta had once stood very still. They went in together."
+  ],
+  "mapDamascus": "Damascus",
+  "mapPetra": "Petra",
   "cardWords": "“Home is where you will know to stop.”",
   "cardSigned": "Teta",
   "musicCredit": "Music: “under the stars loop” by ShadyDave (freesound.org/s/325108), CC BY 4.0",
@@ -62,7 +76,7 @@
   ],
   "hintJump": "Press Jump to climb the steps. Hold it longer to jump higher.",
   "hintSwap": "Tap the portrait to swap. Hold it to make your friend wait or follow.",
-  "hintTunnel": "Only someone small can open this gate. As Nalshou, tap Down to crawl under the wall, and tap it again to stand.",
+  "hintTunnel": "Only someone small can open this gate. As Nalshou, hold the stick down (or the Down key) and move to crawl under the wall.",
   "hintCrate": "Too high for Nalshou. As Hiba, push the crate to the wall, then jump from it.",
   "hintPigeons": "Pigeons are crowding the awning. As Nalshou, press Bark.",
   "hintDig": "Something is buried. As Nalshou, sniff with Ability, then dig with the hand button.",
@@ -105,8 +119,8 @@
     "Follow the Siq. The rock is old and the steps are older. Go slowly, and go together."
   ],
   "ptSiq": "The canyon is narrow. Jump the gaps between the rock steps.",
-  "ptBoost": "A wall too tall to jump! Stand together on the glowing paw mark and jump: Nalshou gives Hiba a leg up. Then, on top, press Interact to pull him up by the rope.",
-  "ptBoost2": "Another tall wall. The same trick: both friends on the paw mark, jump, then haul your friend up.",
+  "ptBoost": "A tall wall. As Hiba, run and jump to climb onto it. Nalshou can't make the jump, so once you're on top, press Interact to haul him up by the rope.",
+  "ptBoost2": "Another tall wall. Up you go, Hiba, then press Interact to haul Nalshou up by the rope.",
   "hauled": "Heave! Nalshou is up.",
   "ptSteps": "These stones were loosened by centuries of feet. They crumble once stepped on, so keep moving.",
   "ptBoulders": "Boulders roll down the lane! Jump them, or climb onto a ledge and let them pass.",
@@ -166,9 +180,27 @@
   "ptNote2": [
     "\"I carved a small T into the rock where I rested. If the walls remember me, say hello from me.\""
   ],
-  "taxiShout": "Headlights behind you! A taxi is racing down the road. Run!",
-  "taxiTrip": "Hiba stumbles! Nalshou: bark at the taxi, now!",
-  "taxi": "Too slow! Bark just as the taxi charges.",
+  "taxiShout": "Headlights! A reckless taxi is roaring down the road.",
+  "taxiAdvice": "Jump over it, or swap to Nalshou and bark as it charges!",
+  "taxiHit": "The taxi skids! {count} of {total}",
+  "taxi": "Run over! Jump the taxi, or bark as it charges.",
+  "secretFound": "Secret room found! {count} of 3",
+  "tombLeave": "tap to go back out",
+  "tomb1": [
+    "Beside the lamp, a small T is carved in the rock, with a heart and the year 1974.",
+    "Hiba traces it with one finger. Nalshou sniffs the stone, then sits down very close to her.",
+    "\"Hello from me, Teta,\" she whispers. The walls remember."
+  ],
+  "tomb2": [
+    "Bats! A hundred of them, hanging in neat rows.",
+    "Nalshou barks. The cave barks back. Then back again, and again, and a hundred bats leave at once.",
+    "Hiba has leaves in her hair. Nalshou looks extremely pleased with himself."
+  ],
+  "tomb3": [
+    "A tiny cup stands alone on a ledge, with a folded note.",
+    "\"For the girl who laughs at everything. Come back for coffee. Hamdan's father.\"",
+    "Hiba reads the note twice, and decides that she will."
+  ],
   "driver": "Taxi driver",
   "taxiSorry": [
     "WHOA! A dog! A dog that barks like a lion! Forgive me, madam, forgive me!",

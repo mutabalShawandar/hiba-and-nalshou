@@ -8,8 +8,6 @@ export const idleIntent = (): Intent => ({ move: 0, down: false, downPressed: fa
 export const GRAVITY = 1000
 /** Feel values that can be tuned live. */
 export const FEEL = { coyote: 0.1, buffer: 0.12, apexFloat: 0.3, shortHop: true }
-/** A press of Down held this long counts as holding, not tapping. */
-const HOLD = 0.3
 
 // Movement values from the design document (starting values to tune).
 export const STATS = {
@@ -46,9 +44,6 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   private hangTime = 0
   private cut = false
   /** Crouching stays on after a tap of Down, so moving and crawling need only one thumb. */
-  private crouchLatch = false
-  private downTime = 0
-  private wasDown = false
 
   constructor(scene: Phaser.Scene, readonly who: Who, x: number, y: number, private world: World, private onJump: () => void) {
     super(scene, x, y, who)
@@ -73,7 +68,6 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.carried = true
     this.body.enable = false
     this.pushing = false
-    this.crouchLatch = false
   }
 
   face(direction: 1 | -1) {
@@ -116,7 +110,6 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     this.hanging = null
     this.climbing = false
     this.busy = this.stunned = 0
-    this.crouchLatch = false
     this.body.setGravityY(0)
     this.scene.tweens.killTweensOf(this)
     this.body.setAllowGravity(true)
@@ -152,20 +145,11 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
       return
     }
 
-    // A quick tap of Down switches crouching on or off; holding it still works while held.
-    if (intent.downPressed) this.crouchLatch = !this.crouchLatch
-    if (intent.down) this.downTime += dt
-    else {
-      if (this.wasDown && this.downTime >= HOLD) this.crouchLatch = false
-      this.downTime = 0
-    }
-    this.wasDown = intent.down
-    const wantLow = (this.crouchLatch || intent.down) && ground
+    const wantLow = intent.down && ground
     if (wantLow && !this.low) this.shape(true)
     else if (this.low && !wantLow && this.canStand()) this.shape(false)
     // Jumping out of a crouch stands up first, when there is room.
     if (this.low && intent.jump) {
-      this.crouchLatch = false
       if (this.canStand()) this.shape(false)
     }
 

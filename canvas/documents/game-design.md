@@ -1,6 +1,6 @@
 # Hiba & Nalshou — Game Design Document
 
-Version 0.9.1, 3 December 2026: quality pass on chapters 1 and 2, first step: Petra's ground is redrawn as banded sandstone under a sand lip (`tools/build-petra-ground.mjs`), and both chapters gain a soft vignette, contact shadows under the characters and a lighter dialogue panel; Petra also gains slanting light shafts. Version 0.9: chapter 2 is Petra (Jordan), built with placeholder scripted art; Germany moves later. Down now toggles crawling; movement has more weight. Version 0.8: the reason for the journey is decided and an opening cinematic tells it
+Version 0.9.4, 12 December 2026: Petra polish. The paw-mark "boost" (both friends springing Hiba up a wall) is removed; instead Hiba jumps the wall alone and hauls Nalshou up by rope, over a shorter (3-tile) wall. Scenery props gain soft contact shadows so they stop reading as floating on the sand lip, and the camel has a slow idle (it breathes and shifts its weight). Version 0.9.3, 12 December 2026: a travel cinematic now plays between chapter 1 and chapter 2 (the "Play Chapter 2" button on the Damascus mosaic). It is the first transition scene: three staged shots — an illustrated map with an ink route drawing itself from Damascus south to Petra, a starlit desert camp, and the rose-coloured mouth of the Siq — leading into Hamdan's intro. Built in code (`src/game/interludeShots.ts`), reusing the opening cinematic's player, which is now a generic "reel" system (`src/game/reels.ts`, `StoryScene`); captions are in `src/i18n/en.json` (`road1`–`road3`). Version 0.9.2, 3 December 2026: the Petra taxi is now a three-round boss fight (it revs and charges; jump over it, or bark as Nalshou to make it skid; three skids end it), and the three tomb doors in Petra open secret rooms as an easter egg. Version 0.9.1: quality pass on chapters 1 and 2, first step: Petra's ground is redrawn as banded sandstone under a sand lip (`tools/build-petra-ground.mjs`), and both chapters gain a soft vignette, contact shadows under the characters and a lighter dialogue panel; Petra also gains slanting light shafts. Version 0.9: chapter 2 is Petra (Jordan), built with placeholder scripted art; Germany moves later. Crouching is held, not toggled, and touch movement is a floating stick; movement has more weight. Version 0.8: the reason for the journey is decided and an opening cinematic tells it
 
 **How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
 
@@ -105,7 +105,7 @@ The shots are staged in the game from the Damascus art, with the tin and cards d
 | # | Chapter | Played as | Setting and obstacles | New idea | Mini game |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Damascus | Together | Old city rooftops, courtyards, covered souq | Movement, swapping | **Mosaic:** assemble an inlaid wooden keepsake box (4 x 4; the tutorial has a 3 x 3 practice) |
-| 2 | Petra (Jordan) | Together | Siq canyon steps, rolling boulders, rope lifts, the Treasury | **Night taxi (built):** dusk falls over the last stretch, a reckless taxi chases the pair, Hiba stumbles and Nalshou's bark stops it: his first heroic moment. **Boost (built):** both friends on a paw mark give Hiba a leg up over a tall wall, then she hauls Nalshou up by rope. The leash anchor comes later | **Mosaic:** mend the brass coffee pot (dallah) lid (4 x 4, reused until a new mini game exists) |
+| 2 | Petra (Jordan) | Together | Siq canyon steps, rolling boulders, rope lifts, the Treasury | **Night taxi (built):** dusk falls over the last stretch, a reckless taxi chases the pair, Hiba stumbles and Nalshou's bark stops it: his first heroic moment. **Rope wall (built):** a wall only Hiba can scale: she runs and jumps up onto it alone, then hauls Nalshou up by rope (he dangles and kicks his way to the top). The earlier "paw mark" leg-up/boost was removed in favour of this. The leash anchor comes later | **Mosaic:** mend the brass coffee pot (dallah) lid (4 x 4, reused until a new mini game exists) |
 | 3 | Germany (Hamburg) | Together, then Hiba | Grey rail station, wet rooftops, freight yard | Boost and leash anchor | **Lost property:** match tags and clues to trace the crate |
 | 4 | Istanbul | Hiba | Ferries, market awnings, tram roofs | Leash swing | **Tea tray:** balance glasses on a rocking ferry |
 | 5 | Alexandria | Nalshou | Harbour, fish market, library gardens | Sprint, bark | **Scent trail:** pick the right smell among decoys |
@@ -151,8 +151,8 @@ Touch is the main input. Mini games use taps, drags and swipes.
 
 | Action | Touch | Gamepad (optional) |
 | --- | --- | --- |
-| Move | Left and right buttons, lower left | Stick or D-pad |
-| Crouch or crawl | Down button, lower left | Stick or D-pad down |
+| Move | Floating stick, lower left (push down to crouch or crawl) | Stick or D-pad |
+| Crouch or crawl | Hold the stick down | Stick or D-pad down |
 | Jump | Large button, lower right | A |
 | Ability (bark, focus) | Button beside Jump | X |
 | Interact (push, swing, fetch, dig) | Context button, shown only when usable | B |

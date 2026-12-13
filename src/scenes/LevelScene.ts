@@ -63,6 +63,8 @@ export class LevelScene extends Phaser.Scene implements World {
   private airborne = 0
   private dust = 0
   private shadows: Phaser.GameObjects.Ellipse[] = []
+  private entering = false
+  private hoisting = false
 
   constructor() { super('level') }
 
@@ -88,7 +90,7 @@ export class LevelScene extends Phaser.Scene implements World {
     this.swapQueued = 0
     this.clock = this.focusTime = this.digTime = this.swapHeld = this.warned = this.look = this.airborne = this.dust = 0
     this.digging = null
-    this.ending = this.falling = false
+    this.ending = this.falling = this.entering = this.hoisting = false
 
     const def = this.def
     this.physics.world.setBounds(0, -200, px(def.width), 760, true, true, false, false)
@@ -111,7 +113,14 @@ export class LevelScene extends Phaser.Scene implements World {
     }
 
     for (const [name, x] of def.scenery) {
-      this.atmosphere.shade(this.add.image(px(x), this.floorAt(x), name).setOrigin(0.5, 1), 0xaaa0cc)
+      const base = this.floorAt(x)
+      const w = (this.textures.get(name).getSourceImage() as HTMLImageElement).width
+      // A soft contact shadow (drawn first, so it sits under the prop) plants it on the sand.
+      this.add.ellipse(px(x), base - 1, w * 0.82, Math.max(6, w * 0.16), 0x1a0a0c, 0.28)
+      const img = this.add.image(px(x), base, name).setOrigin(0.5, 1)
+      this.atmosphere.shade(img, 0xaaa0cc)
+      // The camel breathes and shifts its weight so it is not a frozen statue.
+      if (name === 'pt-camel') this.animateProp(img)
     }
     for (const b of def.balconies) {
       this.atmosphere.shade(this.add.image(px(b.x), px(b.y), 'lattice-balcony').setOrigin(0.5, 0).setDepth(-1))
@@ -163,10 +172,7 @@ export class LevelScene extends Phaser.Scene implements World {
     this.hauled = []
     this.taxi = undefined
     for (const b of def.boosts ?? []) {
-      const floor = this.floorAt(b.x)
-      const ring = this.add.ellipse(px(b.x), floor - 3, 70, 12, 0xffd75a, 0.35).setDepth(1)
-      this.tweens.add({ targets: ring, alpha: 0.9, scaleX: 1.15, duration: 700, yoyo: true, repeat: -1 })
-      this.add.image(px(b.x), floor - 2, 'paw-tag').setOrigin(0.5, 1).setScale(1.3).setDepth(2)
+      // A rope left coiled over the wall top: Hiba climbs up alone, then hauls Nalshou up by it.
       const rope = this.add.graphics().setDepth(0)
       rope.lineStyle(3, 0xd9a441, 1).lineBetween(px(b.haul) + 14, px(b.top) - 2, px(b.haul) + 14, px(b.top) + 70)
       rope.fillStyle(0x5a3b1c, 1).fillRect(px(b.haul) + 10, px(b.top) - 4, 8, 4)
@@ -228,8 +234,6 @@ export class LevelScene extends Phaser.Scene implements World {
       this.taxi = new Taxi(this, def.taxi, {
         hiba: this.actors.hiba, dog: this.actors.nalshou, leader: () => this.leader,
         floor: x => this.floorAt(x / TILE),
-        swapToDog: () => { if (this.active === 'hiba') this.swap() },
-        hold: on => { this.waiting = on },
         say: (speaker, text, done) => this.say('taxi-done', speaker, text, done),
         toast: text => this.hud.toast(text),
         puff: (x, y, colour, spread) => this.puff(x, y, colour, spread),
@@ -331,6 +335,13 @@ export class LevelScene extends Phaser.Scene implements World {
     return tops.length ? Math.min(...tops) : px(GROUND)
   }
 
+  /** A slow idle for a static prop: it breathes and gently rocks on its feet. */
+  private animateProp(img: Phaser.GameObjects.Image) {
+    img.setOrigin(0.5, 1)
+    this.tweens.add({ targets: img, scaleY: 1.045, scaleX: 0.985, duration: 1900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' })
+    this.tweens.add({ targets: img, angle: -1.6, duration: 2700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 500 })
+  }
+
   private unsolved(crate: CrateImage, def: Crate) { return crate.x < px(def.wall) - 40 }
 
   /** True when moving the partner to `x` would skip an unsolved puzzle. */
@@ -381,15 +392,17 @@ export class LevelScene extends Phaser.Scene implements World {
       move: controls.held('left') === controls.held('right') ? 0 : controls.held('left') ? -1 : 1,
       down: controls.held('down'), downPressed: controls.pressed('down'), jump: controls.pressed('jump'), jumpHeld: controls.held('jump'),
     }
-    leader.boost = this.boosting() ? 1.6 : 1
     leader.drive(intent, dt)
     this.moveCrates(intent)
     if (this.taxi && !this.hud.blocking && !this.falling) {
       if (this.taxi.phase === 'idle' && leader.x > px(this.def.taxi!.trigger)) this.taxi.start()
       this.taxi.update(dt)
+      // The road is closed until the driver gives up.
+      const wall = px(this.def.taxi!.right) + 40
+      if (this.taxi.active && leader.x > wall) { leader.x = wall; leader.body.setVelocityX(0) }
     }
     leader.animate()
-    if (!this.falling) {
+    if (!this.falling && !this.hoisting) {
       this.follower.record(leader, dt)
       this.follower.move(partner, leader, dt, this.waiting)
     }
@@ -527,17 +540,54 @@ export class LevelScene extends Phaser.Scene implements World {
       this.leader.perform('dig', 1.2)
     } else if (this.haulable() >= 0) {
       this.haul(this.haulable())
+    } else if (this.nearTomb() >= 0) {
+      this.enterTomb(this.nearTomb())
     } else if (this.nearKarim(this.def.goal)) {
       this.finish()
     }
   }
 
-  /** Hiba is at a paw mark with Nalshou beside her: her jump gets a leg up. */
-  private boosting() {
-    const hiba = this.actors.hiba, dog = this.actors.nalshou
-    if (this.active !== 'hiba' || !hiba.grounded || this.falling) return false
-    return (this.def.boosts ?? []).some(b =>
-      Math.abs(hiba.x - px(b.x)) < 60 && Math.abs(dog.x - px(b.x)) < 70 && Math.abs(dog.y - hiba.y) < 8)
+  /** The tomb door the leader stands at, if any. */
+  private nearTomb() {
+    if (!this.leader.grounded || this.taxi?.active) return -1
+    return (this.def.tombs ?? []).findIndex(b => Math.abs(this.leader.x - px(b.x)) < 30)
+  }
+
+  /** Opens a secret room behind a tomb door. */
+  private enterTomb(i: number) {
+    if (this.entering) return
+    this.entering = true
+    const egg = this.def.tombs![i].egg
+    controls.clear()
+    this.save()
+    this.cameras.main.fadeOut(300, 10, 6, 8)
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.pause('hud')
+      this.scene.setVisible(false, 'hud')
+      this.scene.pause()
+      this.scene.setVisible(false)
+      this.scene.launch('tomb', { egg })
+    })
+  }
+
+  /** Called by the tomb room when the player walks back out. */
+  leaveTomb(egg: number) {
+    this.entering = false
+    const id = `egg-${egg}`
+    const fresh = !this.progress.seen.includes(id)
+    if (fresh) this.progress.seen.push(id)
+    this.scene.setVisible(true)
+    this.scene.setVisible(true, 'hud')
+    this.scene.resume('hud')
+    this.scene.resume()
+    this.cameras.main.fadeIn(300, 10, 6, 8)
+    this.warned = 2
+    if (fresh) {
+      const found = [1, 2, 3].filter(n => this.progress.seen.includes(`egg-${n}`)).length
+      this.hud.toast(t('secretFound', { count: String(found) }))
+      audio.success('medium')
+      this.save()
+    }
   }
 
   /** The wall whose top Hiba stands on while Nalshou waits below, if any. */
@@ -549,14 +599,43 @@ export class LevelScene extends Phaser.Scene implements World {
       && Math.abs(dog.x - px(b.x)) < 150 && dog.y > hiba.y + 40)
   }
 
+  /** Hiba hauls Nalshou up the wall by rope: he dangles, kicks and sways up to the top. */
   private haul(i: number) {
-    const b = this.def.boosts![i], dog = this.actors.nalshou
+    const b = this.def.boosts![i], dog = this.actors.nalshou, hiba = this.actors.hiba
     this.hauled[i] = true
-    this.puff(dog.x, dog.y - 10)
-    dog.place(px(b.haul) + 14, px(b.top))
-    this.puff(dog.x, dog.y - 10)
-    this.hud.toast(t('hauled'))
-    audio.success('medium')
+    this.hoisting = true
+    const ropeX = px(b.haul) + 14, topY = px(b.top)
+    dog.body.enable = false
+    dog.body.setVelocity(0, 0)
+    dog.play('nalshou-jump', true)
+    dog.setFlipX(false)
+    hiba.perform('push', 1.5)
+    const rope = this.add.graphics().setDepth(7)
+    const sway = { t: 0 }
+    const hoist = { y: dog.y, x: dog.x }
+    this.tweens.add({ targets: hoist, x: ropeX, duration: 250, ease: 'Sine.easeOut' })
+    this.tweens.add({
+      targets: hoist, y: topY, duration: 1250, delay: 250, ease: 'Sine.easeInOut',
+      onUpdate: () => {
+        sway.t += 0.16
+        dog.setPosition(hoist.x + Math.sin(sway.t) * 3, hoist.y)
+        dog.setAngle(Math.sin(sway.t * 0.9) * 9)
+        // Legs kick as he is pulled; a little dust shakes loose from the wall.
+        dog.play(Math.floor(sway.t * 2) % 2 ? 'nalshou-jump' : 'nalshou-fall', true)
+        rope.clear().lineStyle(3, 0xd9a441, 1).lineBetween(hiba.x + 8, hiba.y - 30, dog.x, dog.y - 26)
+        if (Math.random() < 0.2) this.puff(px(b.wall) + 4, dog.y - 20, 0xd8c4a0, 6)
+      },
+      onComplete: () => {
+        rope.destroy()
+        dog.setAngle(0)
+        dog.place(ropeX, topY)
+        dog.perform('happy', 0.9)
+        this.puff(dog.x, dog.y - 10)
+        this.hoisting = false
+        this.hud.toast(t('hauled'))
+        audio.success('medium')
+      },
+    })
   }
 
   private diggable() {
@@ -575,7 +654,7 @@ export class LevelScene extends Phaser.Scene implements World {
     if (!hiba) return false
     const crate = this.active === 'hiba'
       && this.crates.some(c => Math.abs(hiba.x - c.x) < 34 && Math.abs(hiba.y - c.y) < 6)
-    return crate || !!this.diggable() || this.haulable() >= 0 || this.nearKarim(this.def.goal)
+    return crate || !!this.diggable() || this.haulable() >= 0 || this.nearTomb() >= 0 || this.nearKarim(this.def.goal)
   }
 
   private updateTimers(dt: number) {

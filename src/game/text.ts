@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import en from '../i18n/en.json'
 
-type Key = keyof typeof en
+export type Key = keyof typeof en
 
 export function t(key: Key, vars: Record<string, string> = {}): string {
   const value = en[key]

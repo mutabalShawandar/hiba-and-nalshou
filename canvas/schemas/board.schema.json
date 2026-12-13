@@ -11,7 +11,7 @@
   ],
   "properties": {
     "version": {
-      "const": 1
+      "const": 2
     },
     "viewport": {
       "type": "object",
@@ -87,6 +87,35 @@
                 "type": {
                   "const": "group"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -151,6 +180,35 @@
                 "type": {
                   "const": "table"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -206,6 +264,35 @@
                 },
                 "type": {
                   "const": "file"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
                 },
                 "parentId": {
                   "type": "string",
@@ -269,6 +356,35 @@
                 },
                 "type": {
                   "const": "document"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
                 },
                 "parentId": {
                   "type": "string",
@@ -350,6 +466,35 @@
                 "type": {
                   "const": "text"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -397,16 +542,30 @@
                         }
                       }
                     },
-                    "reasoningLevel": {
-                      "enum": [
-                        "off",
-                        "minimal",
-                        "low",
-                        "medium",
-                        "high",
-                        "xhigh",
-                        "max"
-                      ]
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [],
+                      "properties": {
+                        "reasoningLevel": {
+                          "enum": [
+                            "off",
+                            "minimal",
+                            "low",
+                            "medium",
+                            "high",
+                            "xhigh",
+                            "max"
+                          ]
+                        },
+                        "nativeReasoningLevel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "description": "A coding agent model's own effort, instead of reasoningLevel."
+                        }
+                      },
+                      "description": "Settings for the node's model."
                     },
                     "references": {
                       "type": "array",
@@ -463,6 +622,35 @@
                 "type": {
                   "const": "image"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -481,8 +669,7 @@
                   "additionalProperties": false,
                   "required": [
                     "prompt",
-                    "resolution",
-                    "aspectRatio",
+                    "params",
                     "images"
                   ],
                   "properties": {
@@ -492,63 +679,14 @@
                     "backgroundRemoval": {
                       "const": true
                     },
-                    "presetId": {
-                      "enum": [
-                        "free",
-                        "character-sheet",
-                        "quick-reskin",
-                        "continuous-sequence",
-                        "consistent-sequence",
-                        "side-view-character",
-                        "rpg-character",
-                        "multi-angle",
-                        "portrait",
-                        "monster",
-                        "animal",
-                        "scene",
-                        "terrain",
-                        "tileset",
-                        "building",
-                        "prop",
-                        "icon"
-                      ]
-                    },
-                    "promptExpanded": {
-                      "type": "boolean"
-                    },
-                    "effectBasePrompt": {
-                      "type": "string"
-                    },
-                    "effectColor": {
-                      "enum": [
-                        "original",
-                        "ice-blue",
-                        "electric-purple",
-                        "toxic-green",
-                        "gold"
-                      ]
-                    },
-                    "effectRhythm": {
-                      "enum": [
-                        "sample",
-                        "quick",
-                        "extended"
-                      ]
+                    "transparentBackground": {
+                      "const": true
                     },
                     "pixelStyle": {
                       "enum": [
                         "coarse",
                         "classic",
                         "detailed"
-                      ]
-                    },
-                    "actionDescription": {
-                      "type": "string"
-                    },
-                    "materialStyle": {
-                      "enum": [
-                        "pixel",
-                        "general"
                       ]
                     },
                     "sourceInput": {
@@ -608,27 +746,48 @@
                         }
                       }
                     },
-                    "resolution": {
-                      "enum": [
-                        "512",
-                        "1K",
-                        "2K",
-                        "4K"
-                      ]
-                    },
-                    "aspectRatio": {
-                      "enum": [
-                        "1:1",
-                        "2:3",
-                        "3:2",
-                        "3:4",
-                        "4:3",
-                        "4:5",
-                        "5:4",
-                        "9:16",
-                        "16:9",
-                        "21:9"
-                      ]
+                    "params": {
+                      "type": "object",
+                      "required": [
+                        "resolution",
+                        "aspectRatio"
+                      ],
+                      "maxProperties": 18,
+                      "propertyNames": {
+                        "pattern": "^[a-z][a-zA-Z0-9]{0,63}$"
+                      },
+                      "properties": {
+                        "resolution": {
+                          "enum": [
+                            "512",
+                            "1K",
+                            "2K",
+                            "4K"
+                          ]
+                        },
+                        "aspectRatio": {
+                          "enum": [
+                            "1:1",
+                            "2:3",
+                            "3:2",
+                            "3:4",
+                            "4:3",
+                            "4:5",
+                            "5:4",
+                            "9:16",
+                            "16:9",
+                            "21:9"
+                          ]
+                        }
+                      },
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "description": "resolution and aspectRatio, then the selected model's own settings by key, as inspect_media_models lists them; only those changed from their defaults."
                     },
                     "images": {
                       "type": "array",
@@ -715,6 +874,35 @@
                 "type": {
                   "const": "video"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -733,9 +921,7 @@
                   "additionalProperties": false,
                   "required": [
                     "prompt",
-                    "resolution",
-                    "aspectRatio",
-                    "duration",
+                    "params",
                     "references"
                   ],
                   "properties": {
@@ -780,35 +966,47 @@
                         }
                       }
                     },
-                    "resolution": {
-                      "enum": [
-                        "480p",
-                        "720p",
-                        "768p",
-                        "1080p",
-                        "1K",
-                        "2K",
-                        "4K"
-                      ]
-                    },
-                    "aspectRatio": {
-                      "enum": [
-                        "adaptive",
-                        "21:9",
-                        "16:9",
-                        "4:3",
-                        "3:2",
-                        "1:1",
-                        "2:3",
-                        "3:4",
-                        "9:16",
-                        "9:21"
-                      ]
-                    },
-                    "duration": {
-                      "type": "integer",
-                      "minimum": 1,
-                      "maximum": 30
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "resolution",
+                        "aspectRatio",
+                        "duration"
+                      ],
+                      "properties": {
+                        "resolution": {
+                          "enum": [
+                            "480p",
+                            "720p",
+                            "768p",
+                            "1080p",
+                            "1K",
+                            "2K",
+                            "4K"
+                          ]
+                        },
+                        "aspectRatio": {
+                          "enum": [
+                            "adaptive",
+                            "21:9",
+                            "16:9",
+                            "4:3",
+                            "3:2",
+                            "1:1",
+                            "2:3",
+                            "3:4",
+                            "9:16",
+                            "9:21"
+                          ]
+                        },
+                        "duration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 30
+                        }
+                      },
+                      "description": "Settings for the node's model."
                     },
                     "references": {
                       "type": "array",
@@ -943,6 +1141,35 @@
                 "type": {
                   "const": "audio"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -963,141 +1190,6 @@
                     "prompt"
                   ],
                   "properties": {
-                    "voiceId": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 256,
-                      "pattern": "^[A-Za-z0-9_-]+$"
-                    },
-                    "voiceKind": {
-                      "enum": [
-                        "preset",
-                        "cloned"
-                      ]
-                    },
-                    "voiceModel": {
-                      "enum": [
-                        "standard",
-                        "expressive"
-                      ]
-                    },
-                    "language": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 40
-                    },
-                    "autoLanguage": {
-                      "type": "boolean"
-                    },
-                    "dialect": {
-                      "enum": [
-                        "beijing",
-                        "dongbei",
-                        "henan",
-                        "shaanxi",
-                        "shanghai",
-                        "sichuan",
-                        "tianjin",
-                        "yue"
-                      ]
-                    },
-                    "style": {
-                      "type": "string",
-                      "maxLength": 2000
-                    },
-                    "speed": {
-                      "type": "number",
-                      "minimum": -50,
-                      "maximum": 100
-                    },
-                    "pitch": {
-                      "type": "integer",
-                      "minimum": -12,
-                      "maximum": 12
-                    },
-                    "volume": {
-                      "type": "integer",
-                      "minimum": -50,
-                      "maximum": 100
-                    },
-                    "ssml": {
-                      "type": "string",
-                      "maxLength": 10000
-                    },
-                    "pronunciation": {
-                      "type": "array",
-                      "maxItems": 5000,
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "word",
-                          "replacement"
-                        ],
-                        "properties": {
-                          "word": {
-                            "type": "string",
-                            "minLength": 1,
-                            "maxLength": 9,
-                            "pattern": "^[^\\s/]+$"
-                          },
-                          "replacement": {
-                            "type": "string",
-                            "minLength": 1,
-                            "maxLength": 200
-                          }
-                        }
-                      }
-                    },
-                    "silenceMs": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 30000
-                    },
-                    "sectionId": {
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 120
-                    },
-                    "output": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "format": {
-                          "enum": [
-                            "mp3",
-                            "wav",
-                            "ogg_opus"
-                          ]
-                        },
-                        "sampleRate": {
-                          "enum": [
-                            8000,
-                            16000,
-                            22050,
-                            24000,
-                            32000,
-                            40000,
-                            44100,
-                            48000
-                          ]
-                        },
-                        "channels": {
-                          "enum": [
-                            1,
-                            2
-                          ]
-                        },
-                        "bitRate": {
-                          "enum": [
-                            16000,
-                            32000,
-                            64000,
-                            160000
-                          ]
-                        }
-                      }
-                    },
                     "kind": {
                       "enum": [
                         "speech",
@@ -1147,16 +1239,159 @@
                         }
                       }
                     },
-                    "durationSeconds": {
-                      "type": "number",
-                      "minimum": 0.1,
-                      "maximum": 600
-                    },
-                    "loop": {
-                      "type": "boolean"
-                    },
-                    "instrumental": {
-                      "type": "boolean"
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [],
+                      "properties": {
+                        "voiceId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256,
+                          "pattern": "^[A-Za-z0-9_-]+$"
+                        },
+                        "voiceKind": {
+                          "enum": [
+                            "preset",
+                            "cloned"
+                          ]
+                        },
+                        "voiceModel": {
+                          "enum": [
+                            "standard",
+                            "expressive"
+                          ]
+                        },
+                        "language": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "autoLanguage": {
+                          "type": "boolean"
+                        },
+                        "dialect": {
+                          "enum": [
+                            "beijing",
+                            "dongbei",
+                            "henan",
+                            "shaanxi",
+                            "shanghai",
+                            "sichuan",
+                            "tianjin",
+                            "yue"
+                          ]
+                        },
+                        "style": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "speed": {
+                          "type": "number",
+                          "minimum": -50,
+                          "maximum": 100
+                        },
+                        "pitch": {
+                          "type": "integer",
+                          "minimum": -12,
+                          "maximum": 12
+                        },
+                        "volume": {
+                          "type": "integer",
+                          "minimum": -50,
+                          "maximum": 100
+                        },
+                        "ssml": {
+                          "type": "string",
+                          "maxLength": 10000
+                        },
+                        "pronunciation": {
+                          "type": "array",
+                          "maxItems": 5000,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "word",
+                              "replacement"
+                            ],
+                            "properties": {
+                              "word": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 9,
+                                "pattern": "^[^\\s/]+$"
+                              },
+                              "replacement": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            }
+                          }
+                        },
+                        "silenceMs": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 30000
+                        },
+                        "sectionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "output": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "mp3",
+                                "wav",
+                                "ogg_opus"
+                              ]
+                            },
+                            "sampleRate": {
+                              "enum": [
+                                8000,
+                                16000,
+                                22050,
+                                24000,
+                                32000,
+                                40000,
+                                44100,
+                                48000
+                              ]
+                            },
+                            "channels": {
+                              "enum": [
+                                1,
+                                2
+                              ]
+                            },
+                            "bitRate": {
+                              "enum": [
+                                16000,
+                                32000,
+                                64000,
+                                160000
+                              ]
+                            }
+                          }
+                        },
+                        "durationSeconds": {
+                          "type": "number",
+                          "minimum": 0.1,
+                          "maximum": 600
+                        },
+                        "loop": {
+                          "type": "boolean"
+                        },
+                        "instrumental": {
+                          "type": "boolean"
+                        }
+                      },
+                      "description": "Settings for the node's model."
                     },
                     "assetId": {
                       "type": "string",
@@ -1195,6 +1430,35 @@
                 "type": {
                   "const": "model-3d"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -1212,9 +1476,7 @@
                   "type": "object",
                   "additionalProperties": false,
                   "required": [
-                    "targetPolycount",
-                    "texture",
-                    "pbr",
+                    "params",
                     "images"
                   ],
                   "properties": {
@@ -1307,10 +1569,26 @@
                         }
                       }
                     },
-                    "options": {
+                    "params": {
                       "type": "object",
                       "additionalProperties": false,
+                      "required": [
+                        "targetPolycount",
+                        "texture",
+                        "pbr"
+                      ],
                       "properties": {
+                        "targetPolycount": {
+                          "type": "integer",
+                          "minimum": 48,
+                          "maximum": 2000000
+                        },
+                        "texture": {
+                          "type": "boolean"
+                        },
+                        "pbr": {
+                          "type": "boolean"
+                        },
                         "pose": {
                           "enum": [
                             "a-pose",
@@ -1350,18 +1628,8 @@
                         "animateInPlace": {
                           "type": "boolean"
                         }
-                      }
-                    },
-                    "targetPolycount": {
-                      "type": "integer",
-                      "minimum": 48,
-                      "maximum": 2000000
-                    },
-                    "texture": {
-                      "type": "boolean"
-                    },
-                    "pbr": {
-                      "type": "boolean"
+                      },
+                      "description": "Settings for the node's model."
                     },
                     "images": {
                       "type": "array",
@@ -1444,6 +1712,35 @@
                 "type": {
                   "const": "animate-3d"
                 },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
                 "parentId": {
                   "type": "string",
                   "minLength": 1,
@@ -1461,7 +1758,7 @@
                   "type": "object",
                   "additionalProperties": false,
                   "required": [
-                    "heightMeters",
+                    "params",
                     "actionIds"
                   ],
                   "properties": {
@@ -1525,10 +1822,18 @@
                         }
                       }
                     },
-                    "options": {
+                    "params": {
                       "type": "object",
                       "additionalProperties": false,
+                      "required": [
+                        "heightMeters"
+                      ],
                       "properties": {
+                        "heightMeters": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100
+                        },
                         "pose": {
                           "enum": [
                             "a-pose",
@@ -1568,12 +1873,8 @@
                         "animateInPlace": {
                           "type": "boolean"
                         }
-                      }
-                    },
-                    "heightMeters": {
-                      "type": "number",
-                      "exclusiveMinimum": 0,
-                      "maximum": 100
+                      },
+                      "description": "Settings for the node's model."
                     },
                     "actionIds": {
                       "type": "array",
@@ -1629,6 +1930,35 @@
                 },
                 "type": {
                   "const": "plugin"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
                 },
                 "parentId": {
                   "type": "string",
@@ -1770,6 +2100,35 @@
                 },
                 "type": {
                   "const": "asset"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "description": "Where the node sits; a node without one is placed beside the others."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
+                },
+                "height": {
+                  "type": "number",
+                  "minimum": 100,
+                  "maximum": 4096,
+                  "description": "Text, document, table and group nodes only; other nodes size to their content."
                 },
                 "parentId": {
                   "type": "string",

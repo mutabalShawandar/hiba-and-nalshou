@@ -106,8 +106,10 @@ export class MosaicScene extends Phaser.Scene {
     const leave = (next: LevelId | null) => {
       this.scene.stop('level')
       this.scene.stop('hud')
-      if (next) { this.scene.start('level', { id: next }); this.scene.launch('hud') }
-      else this.scene.start('title')
+      if (!next) return void this.scene.start('title')
+      // The journey from Damascus to Petra plays as a travel cinematic first.
+      if (def.id === 'damascus' && next === 'petra') return void this.scene.start('story', { reel: 'road', next })
+      this.scene.start('level', { id: next }); this.scene.launch('hud')
     }
     const follow: LevelId | null = tutorial ? 'damascus' : def.id === 'damascus' ? 'petra' : null
     button(this, width / 2 - 110, 290, t(tutorial ? 'startChapter' : follow ? 'startPetra' : 'playAgain'), () => leave(follow ?? def.id), 200)

@@ -136,10 +136,16 @@ const petraRoute = (): [string, Step][] => [
   ['land', wait(0.8)], ['has card 2', has('card-2')], ['pier edge', go(173.4)], ['lift 2 arrives', until(l => raft(1, l).x < 176.2)],
   ['board lift 2', go(177.4, [173.4])], ['ride 2', until(l => raft(1, l).x > 181.7)], ['ashore', go(190, [184.6])],
   ['rock', go(204, [198.6])], ['down', go(214, [207.6])],
+  ['enter the tomb', press('interact', 0.1)], ['secret room read', until(l => l.progress.seen.includes('egg-3'))], ['back out', wait(0.8)],
   ['to paw mark 2', go(223.5)], ['settle together 2', wait(0.9)], ['leg up 2', go(227.5, [225.2])], ['settle on top 2', wait(0.4)],
-  ['haul 2', press('interact')], ['hauled 2', until(l => l['hauled'][1])], ['flee the taxi', (l, held) => { const p = l['taxi']?.phase; if (p === 'rev' || p === 'lunge') return true; held.add('right'); return false }],
-  ['wait for the lunge', wait(0.5)], ['bark at the taxi', press('ability', 0.15)],
-  ['taxi brakes', until(l => ['sorry', 'gone'].includes(l['taxi']?.phase ?? ''))], ['driver apologises', wait(4)],
+  ['haul 2', press('interact')], ['hauled 2', until(l => l['hauled'][1])], ['into the road', go(241)], ['swap for the fight', swapTo('nalshou')],
+  ['bark at every charge', (l, held) => {
+    const taxi = l['taxi']
+    if (!taxi || ['sorry', 'gone'].includes(taxi.phase)) return true
+    if (taxi.stoppable && (l.leader.x - taxi.car.x) * taxi.dir < 260) held.add('ability')
+    return false
+  }],
+  ['taxi gives up', until(l => ['sorry', 'gone'].includes(l['taxi']?.phase ?? ''))], ['driver apologises', wait(4)],
   ['to Hamdan', dodge(270)],
 ]
 
@@ -168,12 +174,13 @@ export function install(game: Phaser.Game) {
       game.scene.getScene('title').scene.start('mosaic')
     })
   }
-  // ?story=<shot> opens the cinematic at one shot for visual checks.
+  // ?story=<shot> opens a cinematic at one shot for visual checks; &reel=road picks the interlude.
   if (params.has('story')) {
     game.events.on(Phaser.Core.Events.PRE_STEP, function open() {
       if (!game.scene.isActive('title')) return
       game.events.off(Phaser.Core.Events.PRE_STEP, open)
-      game.scene.getScene('title').scene.start('story', { shot: Number(params.get('story')) })
+      const reel = (params.get('reel') ?? undefined) as 'opening' | 'road' | undefined
+      game.scene.getScene('title').scene.start('story', { reel, shot: Number(params.get('story')) })
     })
   }
   if (!params.has('autoplay')) return
@@ -238,6 +245,11 @@ export function install(game: Phaser.Game) {
           tiles[swapPick].emit('pointerup')
         } else { status = 'done'; log.push('mosaic solved') }
       }
+      return
+    }
+    // Secret rooms close on a tap, so tap on and off.
+    if (game.scene.isActive('tomb')) {
+      controls.set('bot', Math.floor((time += dt) * 2) % 2 ? ['interact'] : [])
       return
     }
     if (!game.scene.isActive('level') || !level().actors) return

@@ -11,6 +11,12 @@ interface Pad { action: Action; image: Phaser.GameObjects.Image }
 /** Touch controls, counters, dialogue and the pause menu. */
 export class HudScene extends Phaser.Scene {
   private pads: Pad[] = []
+  /** The movement stick: it appears under the thumb, and rests at `home` when untouched. */
+  private stick = { id: -1, x: 0, y: 0, dx: 0, dy: 0 }
+  private home = { x: 84, y: 284 }
+  private stickBase!: Phaser.GameObjects.Arc
+  private stickKnob!: Phaser.GameObjects.Arc
+  private stickArrows: Phaser.GameObjects.Text[] = []
   private counter!: Phaser.GameObjects.Text
   private message!: Phaser.GameObjects.Text
   private messageTime = 0
@@ -39,8 +45,13 @@ export class HudScene extends Phaser.Scene {
     const pad = (action: Action, frame: string) => {
       this.pads.push({ action, image: this.add.image(0, 0, 'controls', frame) })
     }
-    pad('left', 'left'); pad('right', 'right'); pad('down', 'down'); pad('jump', 'jump')
+    pad('jump', 'jump')
     pad('ability', 'bark'); pad('interact', 'interact'); pad('swap', 'portrait-nalshou'); pad('pause', 'pause')
+    this.stick = { id: -1, x: 0, y: 0, dx: 0, dy: 0 }
+    this.stickBase = this.add.circle(0, 0, 44, 0x2a1710, 0.35).setStrokeStyle(3, 0xe0a93c, 0.8)
+    this.stickKnob = this.add.circle(0, 0, 20, 0xe0a93c, 0.85).setStrokeStyle(2, 0x5a3420)
+    // Arrows around the ring show that left, right and down are all on the stick.
+    this.stickArrows = ['◀', '▶', '▼'].map(c => label(this, 0, 0, c, 10, '#ffe9a8').setAlpha(0.7))
     this.counter = label(this, 0, 14, '', 12)
     this.message = label(this, 0, 44, '', 12).setAlpha(0)
     this.tag = label(this, 0, 28, '', 9, '#8ff5ff')
@@ -49,6 +60,10 @@ export class HudScene extends Phaser.Scene {
       // Register the tap itself, so one shorter than a frame is not lost.
       const pad = !this.speech && !this.menu && this.pads.find(p => this.touches(p, pointer))
       if (pad) controls.tap(pad.action)
+      // A touch on the left of the screen grabs the stick wherever it lands.
+      else if (!this.speech && !this.menu && this.stick.id < 0 && pointer.x < this.scale.width * 0.45 && pointer.y > 100) {
+        this.stick = { id: pointer.id, x: pointer.x, y: pointer.y, dx: 0, dy: 0 }
+      }
       this.advance()
     })
     this.scale.on('resize', this.layout, this)
@@ -60,9 +75,7 @@ export class HudScene extends Phaser.Scene {
     const w = this.scale.width, k = settings.largeButtons ? 1.2 : 1
     const at = (action: Action, x: number, y: number, size = 1) =>
       this.pads.find(p => p.action === action)!.image.setPosition(Math.round(x), Math.round(y)).setScale(k * size)
-    at('left', 40 * k, 360 - 38 * k)
-    at('right', 112 * k, 360 - 38 * k)
-    at('down', 182 * k, 360 - 34 * k, 0.88)
+    this.home = { x: 84 * k, y: 360 - 76 * k }
     at('jump', w - 40 * k, 360 - 40 * k, 1.08)
     at('ability', w - 114 * k, 360 - 34 * k)
     at('interact', w - 62 * k, 360 - 110 * k, 0.92)
@@ -93,10 +106,10 @@ export class HudScene extends Phaser.Scene {
     const pointers = this.input.manager.pointers.filter(p => p.isDown)
     for (const pad of this.pads) {
       const down = !this.speech && !this.menu && pointers.some(p => this.touches(pad, p))
-      const crouching = pad.action === 'down' && level_.leader.low
-      pad.image.setAlpha(down || crouching ? 1 : 0.8).setTint(down || crouching ? 0xffe9a8 : 0xffffff)
+      pad.image.setAlpha(down ? 1 : 0.8).setTint(down ? 0xffe9a8 : 0xffffff)
       if (down) held.push(pad.action)
     }
+    this.updateStick(held, pointers, !!(this.speech || this.menu), level_.leader.low)
     controls.set('touch', held)
 
     const got = (ids: { id: string }[]) => ids.filter(i => level_.progress.collected.includes(i.id)).length
@@ -114,6 +127,35 @@ export class HudScene extends Phaser.Scene {
     }
     this.menuIsNew = false
     if (this.resumeFrames > 0 && !this.speech && !this.menu) this.resumeFrames--
+  }
+
+  /** Turns the stick's offset into left, right and down. Sliding the thumb round switches at once. */
+  private updateStick(held: Action[], pointers: Phaser.Input.Pointer[], locked: boolean, crouching: boolean) {
+    const s = this.stick, RADIUS = 44
+    const pointer = s.id >= 0 && !locked ? pointers.find(p => p.id === s.id) : undefined
+    if (!pointer) s.id = -1
+    if (pointer) {
+      let dx = pointer.x - s.x, dy = pointer.y - s.y
+      const len = Math.hypot(dx, dy)
+      // Dragging past the ring pulls the ring along, so the thumb never runs out of room.
+      if (len > RADIUS) {
+        s.x += (dx / len) * (len - RADIUS); s.y += (dy / len) * (len - RADIUS)
+        dx = pointer.x - s.x; dy = pointer.y - s.y
+      }
+      s.dx = dx; s.dy = dy
+      if (dx < -12) held.push('left')
+      else if (dx > 12) held.push('right')
+      // Down needs a clear pull, and dominates a mostly vertical drag.
+      if (dy > 20 && dy > Math.abs(dx) * 0.6) held.push('down')
+    } else { s.dx = s.dy = 0 }
+    const active = s.id >= 0
+    const cx = active ? s.x : this.home.x, cy = active ? s.y : this.home.y
+    const glow = active ? 1 : 0.55
+    this.stickBase.setPosition(cx, cy).setAlpha(glow)
+    this.stickKnob.setPosition(cx + s.dx, cy + s.dy).setAlpha(active ? 1 : 0.6)
+      .setFillStyle(crouching && active ? 0xffe9a8 : 0xe0a93c, 0.9)
+    const spots = [[-31, 0], [31, 0], [0, 31]]
+    this.stickArrows.forEach((a, i) => a.setPosition(cx + spots[i][0], cy + spots[i][1]).setAlpha(glow * 0.7))
   }
 
   private touches(pad: Pad, pointer: Phaser.Input.Pointer) {

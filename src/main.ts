@@ -11,6 +11,7 @@ import { LevelScene } from './scenes/LevelScene'
 import { HudScene } from './scenes/HudScene'
 import { MosaicScene } from './scenes/MosaicScene'
 import { StoryScene } from './scenes/StoryScene'
+import { TombScene } from './scenes/TombScene'
 
 // Height is always 360; wider screens show more scenery.
 const widthFor = () => {
@@ -25,7 +26,7 @@ const game = new Phaser.Game({
   pixelArt: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: widthFor(), height: 360 },
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: GRAVITY } } },
-  scene: [BootScene, TitleScene, StoryScene, LevelScene, HudScene, MosaicScene],
+  scene: [BootScene, TitleScene, StoryScene, LevelScene, HudScene, MosaicScene, TombScene],
 })
 
 installTuning()
