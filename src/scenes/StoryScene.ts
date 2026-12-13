@@ -2,17 +2,19 @@ import Phaser from 'phaser'
 import { audio } from '../game/audio'
 import { controls } from '../game/input'
 import { LevelId } from '../game/level'
+import { REELS, Reel, ReelId } from '../game/reels'
 import { markStorySeen } from '../game/save'
-import { drawShot, SHOTS } from '../game/storyShots'
 import { button, label, lines, t } from '../game/text'
 
 const TYPE_SPEED = 42
 const DARK = [14, 8, 12] as const
 
-/** The opening cinematic: a few staged shots with typed captions, advanced by tapping, skippable at any time. */
+/** A cinematic: a few staged shots with typed captions, advanced by tapping, skippable at any time.
+ * Which reel plays (the opening, a between-chapters interlude, …) is chosen by `init`. */
 export class StoryScene extends Phaser.Scene {
   /** The level to start afterwards; without one the story returns to the title. */
   private next?: LevelId
+  private reel: Reel = REELS.opening
   shot = 0
   line = 0
   private age = 0
@@ -23,7 +25,8 @@ export class StoryScene extends Phaser.Scene {
 
   constructor() { super('story') }
 
-  init(data: { next?: LevelId; shot?: number }) {
+  init(data: { reel?: ReelId; next?: LevelId; shot?: number }) {
+    this.reel = REELS[data.reel ?? 'opening']
     this.next = data.next
     this.shot = data.shot ?? 0
     this.line = 0
@@ -32,7 +35,7 @@ export class StoryScene extends Phaser.Scene {
   create() {
     this.leaving = false
     controls.clear()
-    audio.startMusic('storyMusic')
+    audio.startMusic(this.reel.music)
     this.input.on('pointerup', (_: Phaser.Input.Pointer, over: unknown[]) => {
       // Taps on the Skip button belong to the button.
       if (!over.length) this.advance()
@@ -50,7 +53,7 @@ export class StoryScene extends Phaser.Scene {
     this.type()
   }
 
-  private get captions() { return lines(SHOTS[this.shot]) }
+  private get captions() { return lines(this.reel.shots[this.shot]) }
 
   /** Builds the current shot from scratch. */
   private show() {
@@ -59,7 +62,7 @@ export class StoryScene extends Phaser.Scene {
     this.children.removeAll(true)
     this.changing = false
     const { width } = this.scale
-    drawShot(this, this.shot)
+    this.reel.draw(this, this.shot)
 
     // Cinema bars; the lower one holds the caption.
     this.add.rectangle(0, 0, width, 18, 0x0e080c).setOrigin(0).setDepth(20)
@@ -100,7 +103,7 @@ export class StoryScene extends Phaser.Scene {
       this.age = 0
       return
     }
-    if (this.shot + 1 >= SHOTS.length) return this.finish()
+    if (this.shot + 1 >= this.reel.shots.length) return this.finish()
     this.changing = true
     this.cameras.main.fadeOut(450, ...DARK)
     this.cameras.main.once('camerafadeoutcomplete', () => {
@@ -113,7 +116,7 @@ export class StoryScene extends Phaser.Scene {
   private finish() {
     if (this.leaving) return
     this.leaving = true
-    markStorySeen(true)
+    if (this.reel.marksSeen) markStorySeen(true)
     const go = () => {
       if (!this.next) return void this.scene.start('title')
       this.scene.start('level', { id: this.next })

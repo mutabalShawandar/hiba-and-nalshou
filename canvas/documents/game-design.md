@@ -1,6 +1,6 @@
 # Hiba & Nalshou — Game Design Document
 
-Version 0.8, 1 December 2026: the reason for the journey is decided and an opening cinematic tells it
+Version 0.9.4, 12 December 2026: Petra polish. The paw-mark "boost" (both friends springing Hiba up a wall) is removed; instead Hiba jumps the wall alone and hauls Nalshou up by rope, over a shorter (3-tile) wall. Scenery props gain soft contact shadows so they stop reading as floating on the sand lip, and the camel has a slow idle (it breathes and shifts its weight). Version 0.9.3, 12 December 2026: a travel cinematic now plays between chapter 1 and chapter 2 (the "Play Chapter 2" button on the Damascus mosaic). It is the first transition scene: three staged shots — an illustrated map with an ink route drawing itself from Damascus south to Petra, a starlit desert camp, and the rose-coloured mouth of the Siq — leading into Hamdan's intro. Built in code (`src/game/interludeShots.ts`), reusing the opening cinematic's player, which is now a generic "reel" system (`src/game/reels.ts`, `StoryScene`); captions are in `src/i18n/en.json` (`road1`–`road3`). Version 0.9.2, 3 December 2026: the Petra taxi is now a three-round boss fight (it revs and charges; jump over it, or bark as Nalshou to make it skid; three skids end it), and the three tomb doors in Petra open secret rooms as an easter egg. Version 0.9.1: quality pass on chapters 1 and 2, first step: Petra's ground is redrawn as banded sandstone under a sand lip (`tools/build-petra-ground.mjs`), and both chapters gain a soft vignette, contact shadows under the characters and a lighter dialogue panel; Petra also gains slanting light shafts. Version 0.9: chapter 2 is Petra (Jordan), built with placeholder scripted art; Germany moves later. Crouching is held, not toggled, and touch movement is a floating stick; movement has more weight. Version 0.8: the reason for the journey is decided and an opening cinematic tells it
 
 **How to read this document:** the points under *Established* are decided. Everything else is a **proposal** for review, including the route, the story beats, abilities, mini games and technical choices. Open decisions are listed at the end.
 
@@ -105,12 +105,13 @@ The shots are staged in the game from the Damascus art, with the tin and cards d
 | # | Chapter | Played as | Setting and obstacles | New idea | Mini game |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Damascus | Together | Old city rooftops, courtyards, covered souq | Movement, swapping | **Mosaic:** assemble an inlaid wooden keepsake box (4 x 4; the tutorial has a 3 x 3 practice) |
-| 2 | Germany (Hamburg) | Together, then Hiba | Grey rail station, wet rooftops, freight yard | Boost and leash anchor | **Lost property:** match tags and clues to trace the crate |
-| 3 | Istanbul | Hiba | Ferries, market awnings, tram roofs | Leash swing | **Tea tray:** balance glasses on a rocking ferry |
-| 4 | Alexandria | Nalshou | Harbour, fish market, library gardens | Sprint, bark | **Scent trail:** pick the right smell among decoys |
-| 5 | Kyoto | Hiba | Temple steps, bamboo, lantern streets | Focus | **Origami:** repeat a folding sequence |
-| 6 | Marrakech | Nalshou | Rooftops, dye yards, narrow lanes | Crawl, dig | **Treasure dig:** find buried items with limited tries |
-| 7 | Rio de Janeiro | Hiba | Hillside stairs, cable cars, wind | Gliding on gusts | **Kite flight:** steer through rings to send a message |
+| 2 | Petra (Jordan) | Together | Siq canyon steps, rolling boulders, rope lifts, the Treasury | **Night taxi (built):** dusk falls over the last stretch, a reckless taxi chases the pair, Hiba stumbles and Nalshou's bark stops it: his first heroic moment. **Rope wall (built):** a wall only Hiba can scale: she runs and jumps up onto it alone, then hauls Nalshou up by rope (he dangles and kicks his way to the top). The earlier "paw mark" leg-up/boost was removed in favour of this. The leash anchor comes later | **Mosaic:** mend the brass coffee pot (dallah) lid (4 x 4, reused until a new mini game exists) |
+| 3 | Germany (Hamburg) | Together, then Hiba | Grey rail station, wet rooftops, freight yard | Boost and leash anchor | **Lost property:** match tags and clues to trace the crate |
+| 4 | Istanbul | Hiba | Ferries, market awnings, tram roofs | Leash swing | **Tea tray:** balance glasses on a rocking ferry |
+| 5 | Alexandria | Nalshou | Harbour, fish market, library gardens | Sprint, bark | **Scent trail:** pick the right smell among decoys |
+| 6 | Kyoto | Hiba | Temple steps, bamboo, lantern streets | Focus | **Origami:** repeat a folding sequence |
+| 7 | Marrakech | Nalshou | Rooftops, dye yards, narrow lanes | Crawl, dig | **Treasure dig:** find buried items with limited tries |
+| 8 | Rio de Janeiro | Hiba | Hillside stairs, cable cars, wind | Gliding on gusts | **Kite flight:** steer through rings to send a message |
 | 8 | Lisbon | Nalshou | Steep streets, trams, docks | Fetch under time pressure | **Fetch:** catch and deliver along a busy street |
 | 9 | Venice | Hiba and Nalshou, reunion | Canals, bridges, fog | Cooperation across distance | **Call and answer:** match each other's rhythm |
 | 10 | Sicily | Together | Lemon groves, hill towns, volcano paths | All abilities combined | **Lemon catch:** Hiba shakes, Nalshou catches |
@@ -125,13 +126,14 @@ Hiba meets a new friend in each level they play (established). The names and rol
 | Chapter | Friend | Who they are | How they help | Keepsake |
 | --- | --- | --- | --- | --- |
 | 1 Damascus | Umm Karim | A neighbourhood baker | Shows the rooftop way and teaches the first jumps | Wooden keepsake box |
-| 2 Germany | Frau Weber | A quiet clerk at the lost-property office | Finds where the crate was sent | Bright red umbrella |
-| 3 Istanbul | Deniz | A tea seller on the ferries | Teaches the leash swing and gets Hiba across the water | Tea glass |
-| 5 Kyoto | Aiko | A paper-craft student | Helps Hiba notice small clues with Focus | Paper crane |
-| 7 Rio de Janeiro | Bia | A young kite maker | Teaches gliding and sends word across the hills | Small kite |
-| 9 Venice | Marco | A boat builder | Guides Hiba through the fog towards a familiar bark | Carved oar charm |
-| 10 Sicily | Nonna Rosa | A lemon grower | Shelters the pair and opens the hill route | Lemon-painted tile |
-| 11 Malta | Karmen | A neighbour who paints balconies | Helps find the door that becomes home | Door key |
+| 2 Petra | Hamdan | A Bedouin guide who runs a coffee stall in the Siq; his father once guided Teta (1974) | Leads the way through the canyon, tells how Teta arrived lost and left laughing, and points to the next card (rain, coal smoke, a train timetable: Germany) | Brass coffee pot (dallah) |
+| 3 Germany | Frau Weber | A quiet clerk at the lost-property office | Finds where the crate was sent | Bright red umbrella |
+| 4 Istanbul | Deniz | A tea seller on the ferries | Teaches the leash swing and gets Hiba across the water | Tea glass |
+| 6 Kyoto | Aiko | A paper-craft student | Helps Hiba notice small clues with Focus | Paper crane |
+| 8 Rio de Janeiro | Bia | A young kite maker | Teaches gliding and sends word across the hills | Small kite |
+| 10 Venice | Marco | A boat builder | Guides Hiba through the fog towards a familiar bark | Carved oar charm |
+| 11 Sicily | Nonna Rosa | A lemon grower | Shelters the pair and opens the hill route | Lemon-painted tile |
+| 12 Malta | Karmen | A neighbour who paints balconies | Helps find the door that becomes home | Door key |
 
 - Each friend appears early, joins in at least one level moment (holding a platform, giving a ride or pointing out a path) and shares the mini game where it fits.
 - Friends never take over the controls or solve the whole puzzle.
@@ -149,8 +151,8 @@ Touch is the main input. Mini games use taps, drags and swipes.
 
 | Action | Touch | Gamepad (optional) |
 | --- | --- | --- |
-| Move | Left and right buttons, lower left | Stick or D-pad |
-| Crouch or crawl | Down button, lower left | Stick or D-pad down |
+| Move | Floating stick, lower left (push down to crouch or crawl) | Stick or D-pad |
+| Crouch or crawl | Hold the stick down | Stick or D-pad down |
 | Jump | Large button, lower right | A |
 | Ability (bark, focus) | Button beside Jump | X |
 | Interact (push, swing, fetch, dig) | Context button, shown only when usable | B |

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "values": [
+    { "id": "hiba.runSpeed", "label": "Hiba run speed", "value": 150, "min": 80, "max": 260, "step": 5 },
+    { "id": "hiba.jumpHeight", "label": "Hiba jump height", "value": 104, "min": 50, "max": 180, "step": 2 },
+    { "id": "hiba.acceleration", "label": "Hiba acceleration", "value": 1050, "min": 300, "max": 2400, "step": 50 },
+    { "id": "nalshou.runSpeed", "label": "Nalshou run speed", "value": 190, "min": 80, "max": 300, "step": 5 },
+    { "id": "nalshou.sprintSpeed", "label": "Nalshou sprint speed", "value": 230, "min": 100, "max": 380, "step": 5 },
+    { "id": "nalshou.jumpHeight", "label": "Nalshou jump height", "value": 70, "min": 30, "max": 140, "step": 2 },
+    { "id": "feel.coyoteTime", "label": "Late-jump grace (s)", "value": 0.1, "min": 0, "max": 0.3, "step": 0.01 },
+    { "id": "feel.jumpBuffer", "label": "Early-jump buffer (s)", "value": 0.12, "min": 0, "max": 0.3, "step": 0.01 },
+    { "id": "feel.apexFloat", "label": "Float at jump peak", "value": 0.3, "min": 0, "max": 0.8, "step": 0.05 },
+    { "id": "feel.shortHop", "label": "Release to hop lower", "value": true }
+  ]
+}

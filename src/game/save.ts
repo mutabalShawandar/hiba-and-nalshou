@@ -21,6 +21,7 @@ export interface Settings { music: boolean; sound: boolean; largeButtons: boolea
 const PROGRESS: Record<LevelId, string> = {
   tutorial: 'hiba-nalshou.progress.v1',
   damascus: 'hiba-nalshou.damascus.v1',
+  petra: 'hiba-nalshou.petra.v1',
 }
 const SETTINGS = 'hiba-nalshou.settings.v1'
 const STORY = 'hiba-nalshou.story.v1'

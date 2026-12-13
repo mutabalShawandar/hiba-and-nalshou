@@ -21,7 +21,8 @@ An early prototype, in development.
 | Opening cinematic | Playable on first launch; painted art still to come |
 | Tutorial: A Morning in the Courtyard | Playable |
 | Chapter 1: The Last Evening (Damascus) | Playable |
-| Chapters 2 to 11 | Planned, see the [design document](canvas/documents/game-design.md) |
+| Chapter 2: The Rose-Red City (Petra) | Playable |
+| Chapters 3 onwards | Planned, see the [design document](canvas/documents/game-design.md) |
 
 Not yet tested on a physical phone.
 
@@ -39,6 +40,8 @@ Not yet tested on a physical phone.
 - **An opening story** in six scenes before the tutorial, which can be skipped.
 - **Two characters, one journey.** Swap between Hiba and Nalshou at any time; the other follows your path.
 - **Different abilities.** Hiba climbs ledges, pushes crates and uses Focus to reveal hidden things. Nalshou crawls, barks, sniffs and digs.
+- **Teamwork in Petra.** Stand together on a glowing paw mark and jump for a leg up over walls too tall to climb, then haul your friend up by rope.
+- **Nalshou's first heroic moment.** As night falls over Petra, a reckless taxi chases the pair, Hiba stumbles, and only Nalshou's bark stops it in time.
 - **Puzzles for two.** Hold a gate for your friend, build a step, clear a way across.
 - **A Damascus evening** that turns from day to night as you cross the city, with moving rafts, loose planks, rolling barrels and diving swifts.
 - **Kind challenge.** No lives and no game over: a mistake returns you to the last lantern.

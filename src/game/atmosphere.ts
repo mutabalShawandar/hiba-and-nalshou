@@ -20,6 +20,9 @@ export class Atmosphere {
   private shaded: { object: Tintable; to: number }[] = []
   private glows: Phaser.GameObjects.Image[] = []
   private motes: { dot: Phaser.GameObjects.Rectangle; seed: number }[] = []
+  private dark?: Phaser.GameObjects.Rectangle
+  private vignette?: Phaser.GameObjects.Image
+  private shafts: { image: Phaser.GameObjects.Image; x: number; seed: number }[] = []
   private waves!: Phaser.GameObjects.Graphics
   private time = 0
   private cricket = 1
@@ -31,16 +34,23 @@ export class Atmosphere {
       const sprite = scene.add.tileSprite(0, y, 860, 360, key).setOrigin(0).setScrollFactor(0).setDepth(depth)
       this.layers.push({ sprite, factor, kind, alpha })
     }
-    add('bg-sky', 0, 0.1, 'day', -20)
-    add('bg-city', -30, 0.25, 'day', -18)
-    add('bg-courtyard', 62, 0.5, 'day', -16)
-    add('bg-souq', 0, 0.5, 'souq', -14)
-    if (def.nightfall) {
+    if (def.desert) {
+      add('pt-canyon', 0, 0.3, 'day', -18)
+    } else {
+      add('bg-sky', 0, 0.1, 'day', -20)
+      add('bg-city', -30, 0.25, 'day', -18)
+      add('bg-courtyard', 62, 0.5, 'day', -16)
+      add('bg-souq', 0, 0.5, 'souq', -14)
+    }
+    if (def.nightfall && !def.desert) {
       add('ev-sky', 0, 0.05, 'night', -19)
       add('ev-city', -30, 0.25, 'night', -17)
       add('ev-courtyard', 62, 0.5, 'night', -15)
       add('ev-souq', 0, 0.5, 'souq', -13)
     }
+    // Night over the desert is a deep blue wash.
+    if (def.desert && def.nightfall) this.dark = scene.add.rectangle(0, 0, 1280, 360, 0x0a0f2e).setOrigin(0).setScrollFactor(0).setDepth(5).setAlpha(0)
+    this.addLighting(scene, def)
     this.waves = scene.add.graphics().setDepth(3)
     for (let i = 0; i < 34; i++) {
       const dot = scene.add.rectangle(Math.random() * 860, Math.random() * 320, 2, 2, 0xfff2d2).setScrollFactor(0).setDepth(9)
@@ -48,13 +58,53 @@ export class Atmosphere {
     }
   }
 
+  /** A soft vignette on every level, plus slanting light shafts falling into the Siq. */
+  private addLighting(scene: Phaser.Scene, def: LevelDef) {
+    const W = 640, H = 360
+    if (!scene.textures.exists('vignette')) {
+      const tex = scene.textures.createCanvas('vignette', W, H)!
+      const ctx = tex.context
+      const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, W * 0.62)
+      g.addColorStop(0, 'rgba(10,4,6,0)')
+      g.addColorStop(1, 'rgba(10,4,6,0.55)')
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, W, H)
+      tex.refresh()
+    }
+    const vignette = scene.add.image(0, 0, 'vignette').setOrigin(0).setScrollFactor(0).setDepth(8)
+    this.vignette = vignette
+    if (!def.desert) return
+    if (!scene.textures.exists('shaft')) {
+      const tex = scene.textures.createCanvas('shaft', 64, 256)!
+      const ctx = tex.context
+      const g = ctx.createLinearGradient(0, 0, 64, 0)
+      g.addColorStop(0, 'rgba(255,226,160,0)')
+      g.addColorStop(0.5, 'rgba(255,226,160,1)')
+      g.addColorStop(1, 'rgba(255,226,160,0)')
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, 64, 256)
+      const fade = ctx.createLinearGradient(0, 0, 0, 256)
+      fade.addColorStop(0, 'rgba(0,0,0,0)')
+      fade.addColorStop(1, 'rgba(0,0,0,1)')
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = fade
+      ctx.fillRect(0, 0, 64, 256)
+      tex.refresh()
+    }
+    for (let i = 0; i < 4; i++) {
+      const shaft = scene.add.image(60 + i * 170, -10, 'shaft').setOrigin(0.5, 0).setScrollFactor(0).setDepth(-12)
+        .setBlendMode(Phaser.BlendModes.ADD).setAngle(14).setScale(1.4 + (i % 2) * 0.8, 1.7).setAlpha(0.22)
+      this.shafts.push({ image: shaft, x: 60 + i * 170, seed: i * 1.7 })
+    }
+  }
+
   /** Scenery that darkens towards `to` as night falls. */
-  shade(object: Tintable, to = 0x8a84b8) { this.shaded.push({ object, to }); this.applied = -1 }
+  shade(object: Tintable, to = 0x8a84b8) { if (this.def.desert) return; this.shaded.push({ object, to }); this.applied = -1 }
 
   /** A pool of light that appears after dusk. */
   glow(x: number, y: number, size = 1) {
     if (!this.def.nightfall) return
-    const image = this.scene.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setScale(size).setDepth(1).setAlpha(0)
+    const image = this.scene.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setScale(size).setDepth(this.def.desert ? 6 : 1).setAlpha(0)
     image.setData('seed', Math.random() * 10)
     this.glows.push(image)
     return image
@@ -69,6 +119,14 @@ export class Atmosphere {
     const inSouq = leaderX > px(this.def.souq.from) && leaderX < px(this.def.souq.to)
     this.souqAmount = Phaser.Math.Clamp(this.souqAmount + (inSouq ? 1.5 : -1.5) * dt, 0, 1)
 
+    this.dark?.setAlpha(this.night * 0.55)
+    // Shafts drift slowly with the camera and fade as the sun drops.
+    const shine = Math.max(0, 1 - this.night * 1.4)
+    for (const s of this.shafts) {
+      s.image.setAlpha((0.17 + Math.sin(this.time * 0.5 + s.seed) * 0.05) * shine)
+        .setX(Phaser.Math.Wrap(s.x - this.scene.cameras.main.scrollX * 0.12, -120, this.scene.scale.width + 120))
+    }
+    this.vignette?.setScale(this.scene.scale.width / 640, 1)
     const scroll = this.scene.cameras.main.scrollX
     for (const l of this.layers) {
       l.sprite.tilePositionX = Math.round(scroll * l.factor)
